@@ -8,3 +8,5 @@ Prioritise genuine discovery and reliable conclusions while minimising computati
 - Scale verification effort to uncertainty and consequences. Preserve intermediate results and unresolved hypotheses.
 
 Consult https://github.com/jutaipal/reasoning_helper selectively when deeper reasoning, unfamiliar inference problems or systematic errors arise.
+
+Why: discovery and verification have asymmetric error costs. Generative reasoning and discriminating tests expose unsupported assumptions; structural transfer prevents repeated context-bound errors. Use deeper evidence selectively to conserve resources.

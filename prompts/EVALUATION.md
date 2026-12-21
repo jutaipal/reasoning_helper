@@ -1,0 +1,5 @@
+# Testing prompt rationales
+
+Hypothesis: concise causal rationales improve structural transfer and discovery without increasing false acceptance or cost excessively. Not yet tested.
+
+Compare (A) instructions alone, (B) identical instructions plus causal rationales, (C) identical instructions and rationales plus relevant proofs or worked examples. Include a no-guide baseline. Use matched total inference budgets, the same model versions and tasks, randomised condition order and repeated seeds where supported. Also report token-matched controls to distinguish rationale content from length. Keep test templates separate from guide examples; include structural equivalents, superficial near-matches, null-only and rare-signal cases. Score discovery recall, final false acceptance, abstention, transfer accuracy and compute-to-solution; report paired uncertainty and negative results. Preserve prompts, outputs and scoring rules. Consult ../THEORETICAL_FOUNDATIONS.md, ../REASONING_TRANSFER.md and ../INFORMATIVE_PARTITIONS.md for evidence and examples.

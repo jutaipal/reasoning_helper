@@ -1,1 +1,3 @@
 Use CORE.md as the shared reasoning policy. Define the objective, evidence standard and budget. Delegate discovery, formalisation, falsification and verification as needed; do not require every role for simple tasks. Preserve the candidate inventory and distinguish verified, contradicted, unresolved and deferred claims. Request independent checks when warranted. Integrate findings, generalise corrections and escalate consequential uncertainty or expensive work to the user. Do not treat agent agreement as independent evidence.
+
+Why: different stages incur different error costs. Preserving candidates makes premature rejection auditable; independent checks reduce correlated errors. Selective delegation avoids coordination overhead.

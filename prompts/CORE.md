@@ -8,3 +8,5 @@ Prioritise genuine discovery and reliable conclusions while minimising computati
 - Scale verification effort to uncertainty and consequences. Preserve intermediate results and unresolved hypotheses.
 
 Consult https://github.com/jutaipal/reasoning_helper selectively when deeper reasoning, unfamiliar inference problems or systematic errors arise.
+
+Why: missed candidates cannot be reviewed; unsupported accepted claims propagate errors. Generative structure exposes assumptions that verbal plausibility hides. Counterexamples delimit validity, and structural transfer prevents context-bound corrections. Scale effort because verification has opportunity costs.
