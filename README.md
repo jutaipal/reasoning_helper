@@ -22,6 +22,15 @@ Discovery and verification require different objectives. Early exploration shoul
 
 Layers describe functions, not necessarily different agents or models. Iterate: verification or falsification can identify missing possibilities, trigger new exploration and improve heuristics. Escalate reasoning effort according to uncertainty and downstream consequences. More careful reasoning may reduce total computation by preventing costly pursuit of invalid approaches; this is a testable hypothesis, not an established general law.
 
+## Prioritise errors by layer
+
+- **Lower-level agents: avoid false negatives.** Premature closure, omitted possible worlds, false dichotomies, assumed necessary trade-offs, non-detection treated as disproof, and over-restrictive screens are especially damaging because a true discovery may never reach a reviewer.
+- **Higher-level agents: avoid false positives.** Invalid causal and statistical inference, wrong denominators, independence assumptions, data leakage, unjustified extrapolation, and treating consensus as proof can turn candidates into false conclusions.
+- **Both:** errors in representation (types versus tokens, quantifiers, joint outcome spaces, aggregation and operation order) should be checked early and formally audited later. Some failures generate both error types.
+- **Human oversight:** route consequential unresolved choices or conflicting independent validation to a human with a compact evidence packet. Keep an auditable inventory of hypotheses not accepted; inability to verify is not evidence against.
+
+See [REASONING_LAYERS.md](REASONING_LAYERS.md) for stage-specific gates, review authority, human escalation and metrics. [FAILURE_MODES.md](FAILURE_MODES.md) groups all 32 concerns by primary priority. The categories are operational, not mutually exclusive.
+
 ## Principal reasoning concerns
 
 - **Cardinality versus multiplicity:** Number of objects versus number of distinct kinds (e.g. UMIs).
@@ -38,10 +47,13 @@ Layers describe functions, not necessarily different agents or models. Iterate: 
 
 ## Operational use
 
-Start with [AGENTS.md](AGENTS.md). Retrieve [CHECKLIST.md](CHECKLIST.md) or [FAILURE_MODES.md](FAILURE_MODES.md) when relevant rather than loading all notes routinely. See [TRADEOFFS.md](TRADEOFFS.md) for mathematical work and [REFERENCES.md](REFERENCES.md) for initial literature pointers.
+Start with [AGENTS.md](AGENTS.md). Retrieve [CHECKLIST.md](CHECKLIST.md) or [FAILURE_MODES.md](FAILURE_MODES.md) when relevant rather than loading all notes routinely. See [TRADEOFFS.md](TRADEOFFS.md) for mathematical work and [REFERENCES.md](REFERENCES.md) for annotated literature on human and AI reasoning and further reading.
 
 ## Research programme
 
 Compare heuristic-only, conventional review and layered reasoning under matched computational budgets. Use unseen, semantically varied scientific problems, including rare valid mechanisms, tempting false hypotheses, and noise-only inputs. Measure discovery recall, false acceptance, false rejection, abstention, time, tokens, total compute and undetected errors. Record failures by layer and test ablations. Avoid treating agreement between agents as ground truth.
 
+The distinction between rapid default responses and higher-order reasoning is related to dual-process accounts; the mental-model literature motivates checking alternatives, and signal detection theory motivates explicit error costs. These do not themselves establish optimality of this architecture.
+
 Status: preliminary operational guide and research programme; effectiveness and originality are not yet established.
+

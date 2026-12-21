@@ -1,12 +1,21 @@
 # Reasoning protocol
 
-Apply proportionately to consequential claims; do not turn simple tasks into lengthy rituals.
+Apply proportionately to consequential tasks. See REASONING_LAYERS.md for the full policy and FAILURE_MODES.md for targeted checks.
 
-1. **Explore for recall.** Generate diverse hypotheses, including rare and unconventional mechanisms. Tolerate false positives; do not discard candidates merely because they are unfamiliar, weakly supported or hard to verify.
-2. **Formalise before committing resources.** Specify objects versus kinds, units, joint outcomes, quantifiers, assumptions and what must follow if a candidate is correct. Check missing quadrants, reverse implications and countermodels.
-3. **Challenge hidden assumptions.** Never infer specificity from sensitivity, no effect from non-significance, mechanism from association, independence from convenience, or necessary trade-offs from unoptimised systems.
-4. **Falsify independently.** Higher-level review may veto an inference using a proof, counterexample or discriminating evidence; shared model consensus is not independent evidence. Seek alternatives and tests that could overturn even the preferred hypothesis.
-5. **Verify conservatively.** Label claims verified within stated assumptions, contradicted with reasons, or unresolved. Lack of verification is not falsification. Keep unresolved candidates accessible; do not propagate them downstream as established facts.
-6. **Iterate and preserve evidence.** Return failed candidates and missing cases to exploration. Record assumptions, raw results, negative findings, reasons for rejection and conditions for reconsideration. Review before expensive or irreversible actions; escalate reasoning when downstream errors would be costly.
+## Lower-level discovery: prioritise avoiding false negatives
 
-For details, consult CHECKLIST.md and FAILURE_MODES.md on demand. For scientific tests, use independent validation, leakage-resistant splits, appropriate nulls, baselines and reproducible seeds. Never silently suppress errors.
+- Generate diverse plausible candidates, including rare mechanisms, alternatives and unexpected outcomes. Tolerate provisional false positives. Do not use final acceptance standards to gate exploration.
+- Formalise enough to identify missing cases, objects versus kinds, joint outcomes, quantifiers, assumptions and possible improvements. Do not assume equilibrium, independence or non-significance means no effect.
+- Preserve weakly supported or low-power-screened candidates as unresolved/deferred, not disproven. Rank for limited review without silently deleting alternatives. Consult category A and C of FAILURE_MODES.md.
+
+## Higher-level review: prioritise avoiding false positives
+
+- Formalise claims and test implications, joint distributions, counterexamples and alternative mechanisms independently. Check evidence scope, selection, leakage, sensitivity, specificity, base rates, causal identifiability and dependence.
+- Veto unsupported *acceptance*, not the existence of a hypothesis. Label verified within scope, contradicted with evidence, unresolved, or deferred. Lack of proof is not disproof; model consensus is not an independent check.
+- Require evidence proportionate to consequences, using formal proofs, executable tests, independently designed experiments and appropriate nulls. Consult category B and C of FAILURE_MODES.md.
+- Escalate consequential unresolved decisions, conflicting independent evidence, expensive or irreversible actions, and ambiguous objectives to a human. Present alternatives, expected cost, uncertainties and proposed discriminating tests. Do not make human judgement a substitute for evidence.
+
+## Feedback and memory
+
+Record candidate provenance, assumptions, negative results, reasons for rejection, conditions for reconsideration and stage of loss. Send missing cases and failed formalisation back to exploration. Review before costly execution; never silently suppress errors. Use independent splits, reproducible seeds and baselines when relevant. Measure both discovery recall and false final acceptance.
+
