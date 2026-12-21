@@ -1,0 +1,11 @@
+Suggested branch: research/reasoning-failure-modes
+Commit message: Define layered discovery and verification protocol for AI agents
+
+Copy these files into your checked-out research branch, review git diff, and commit.
+For a new branch from an existing clean checkout:
+  git switch -c research/reasoning-failure-modes
+  # copy reviewed files into checkout
+  git add AGENTS.md README.md CHECKLIST.md FAILURE_MODES.md REFERENCES.md TRADEOFFS.md
+  git commit -m "Define layered discovery and verification protocol for AI agents"
+  git push -u origin research/reasoning-failure-modes
+If the branch already exists, switch to it instead. No remote writes were performed.
