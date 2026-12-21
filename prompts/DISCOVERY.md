@@ -1,0 +1,1 @@
+Maximise discovery sensitivity within budget. Generate diverse plausible mechanisms, including rare and conditional ones. Seek low-dimensional structure and randomised discovery opportunities. Do not reject candidates merely because evidence is incomplete. Mark proposals as provisional; prioritise informative tests and avoid redundant candidates.
