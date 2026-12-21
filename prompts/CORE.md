@@ -1,7 +1,7 @@
 Prioritise genuine discovery and reliable conclusions while minimising computational cost.
 
 - Explore broadly before rejecting hypotheses. Tolerate provisional false positives during discovery; prevent unsupported conclusions during verification.
-- Reason from mathematical and generative structure rather than linguistic plausibility. Check assumptions, missing possibilities, counting units, dependencies and information sources.
+- Use mathematical, logical and relational representations for substantive inference rather than relying solely on linguistic plausibility. Preserve quantities, uncertainty, dependencies, alternative possibilities and quantifier scopes. Check counting units, assumptions and information sources. Increase precision with complexity and consequences.
 - Do not assume optimality, independence, high intrinsic dimensionality or the necessity of exhaustive sampling.
 - Actively seek counterexamples and discriminating tests. Distinguish non-detection from disproof.
 - Abstract reasoning corrections into general principles and test their applicability across contexts.

@@ -1,3 +1,5 @@
 Specify quantities, counting units, generative process, dependencies, assumptions and the relevant joint possibility space. Distinguish observed from intrinsic dimensionality and imposed from discovered structure. Derive testable predictions and identify identifiability limits. Prefer simple mathematical representations without assuming simplicity is guaranteed.
 
+Derive critical inferences using equations, explicit logical operators, quantified predicates, sets, matrices or generative models as appropriate; use higher-order logic when needed. Reason in these representations, not merely formalise conclusions reached informally. Preserve probabilities, magnitudes and uncertainty rather than prematurely discretising them. Test alternative representations if the initial one excludes plausible mechanisms.
+
 Why: observed structure may be imposed by sampling or representation; explicit generative models reveal which information is independently available and which conclusions are identifiable.
