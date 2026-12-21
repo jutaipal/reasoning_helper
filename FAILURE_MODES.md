@@ -1,6 +1,6 @@
 # Reasoning failure modes
 
-Categorised by where the principal downstream harm occurs: missed discoveries (false negatives), unsupported accepted claims (false positives), or both. Stable IDs F01–F32 retain the previous catalogue numbering. These are operational priorities, not mutually exclusive psychological categories or measured rates. All layers should know the rules relevant to their task; do not require exhaustive expensive verification before a candidate can be proposed.
+Categorised by where the principal downstream harm occurs: missed discoveries (false negatives), unsupported accepted claims (false positives), or both. Stable IDs F01–F32 retain the previous catalogue numbering; F33–F35 add dimensionality, perturbation design and imposed-information concerns. These are operational priorities, not mutually exclusive psychological categories or measured rates. All layers should know the rules relevant to their task; do not require exhaustive expensive verification before a candidate can be proposed.
 
 ## A. Discovery: prevent false negatives (highest priority for lower-level agents)
 
@@ -25,6 +25,11 @@ These errors can prevent true hypotheses from ever reaching review. The agent sh
 - **F12.** **Survivorship and publication bias.** Inferring mechanism or success rates from visible successes while missing failed trials, unpublished negatives or discarded model runs. **Check:** account for the selection process and denominator.
   - **Priority rationale:** Unseen failures or mechanisms disappear from the evidence base.
 
+- **F33.** **Ambient versus intrinsic dimensionality.** Assuming that every input variable or possible interaction requires separate inference because the ambient problem is high-dimensional. **Check:** seek sparse, low-order, modular or latent representations; compare mechanism discovery and prediction under matched sampling budgets. Preserve rare supported residual mechanisms and test dense/unstructured alternatives.
+  - **Priority rationale:** Treating all dimensions as essential causes premature rejection of promising search strategies.
+- **F34.** **One-factor-at-a-time dogma.** Rejecting simultaneous randomised or factorial perturbations as inherently unable to identify mechanisms. OFAT may miss interactions invisible at its baseline; randomised designs can estimate effects when coverage, identifiability and signal-to-noise suffice. **Check:** compare random/factorial/multi-context and single-variable designs; perform targeted validation of discoveries. Do not mistake randomisation for guaranteed identification.
+  - **Priority rationale:** Real interactions and reusable general rules may never be tested.
+
 ## B. Verification: prevent false positives (highest priority for higher-level agents)
 
 These errors can turn attractive but invalid ideas into accepted conclusions. Review demands formally valid inference and evidence appropriate to the claim; agreement or plausibility alone is insufficient. Retain unresolved candidates rather than rejecting them on missing evidence.
@@ -33,8 +38,8 @@ These errors can turn attractive but invalid ideas into accepted conclusions. Re
   - **Priority rationale:** Association is promoted to mechanism.
 - **F04.** **Ecological fallacy.** Inferring individual-level associations from group-level summaries (and the converse error, atomistic fallacy). **Check:** specify aggregation level; test conclusions with appropriately matched individual data. *Established.*
   - **Priority rationale:** Group-level observations become unsupported individual claims.
-- **F08.** **Unjustified independence.** Treating correlated reads, replicates, genes, experiments, samples or model predictions as independent evidence. **Check:** identify independent sampling units and preserve dependencies in uncertainty estimates and permutation schemes. *Established.*
-  - **Priority rationale:** Shared evidence is counted multiple times.
+- **F08.** **Independence as an unjustified default.** Treating independence as a methodological convention rather than a mathematical hypothesis. Real variables, samples and model errors frequently have common origins or constraints. Even tiny positive average covariance can destroy nominal precision at large n. **Check:** identify the asserted factorisation, its justification and consequences if it fails. Use dependence-aware inference, blocked/clustered resampling, appropriate experimental units and sensitivity analysis; do not infer independence from zero correlation. Independence may be a useful designed or approximate property. *Established statistical concern; universality of dependence is not assumed.*
+  - **Priority rationale:** Multiple dependent observations may be mistakenly treated as independent evidence.
 - **F11.** **Selection/collider bias.** Conditioning on inclusion in a dataset can induce an association that does not exist in the population. **Check:** draw a causal diagram and test how selection occurs.
   - **Priority rationale:** Selection-induced association is accepted as real.
 - **F13.** **Pseudoreplication.** Treating technical replicates or nested samples as independent biological replicates. **Check:** specify experimental unit; use hierarchical modelling or cluster-aware inference.
@@ -60,14 +65,17 @@ These errors can turn attractive but invalid ideas into accepted conclusions. Re
 - **F31.** **Correlated reviewer errors.** Agreement between agents with shared priors or training is not proof; use external evidence, formal verification or independent tests.
   - **Priority rationale:** Correlated judgement is treated as independent corroboration.
 
+- **F35.** **Rediscovery of analysis-imposed information.** Generalising F03 beyond sequence analysis: features used to select, cluster, label, align or constrain objects may reappear in the output without supplying new evidence about the world. **Check:** track provenance of each claimed feature; reconstruct the mechanism-free generative model and run the entire adaptive analysis on appropriate null data; compare independently measured consequences. Conditioning-induced patterns can be real properties of the selected population without demonstrating the proposed mechanism.
+  - **Priority rationale:** A representation's built-in assumptions can be reported as empirical discoveries.
+
 ## C. Both: structural representation errors (check early, audit formally at review)
 
 These failures can either omit a true possibility or manufacture a false one. Discovery should use quick explicit representations without over-filtering; verification should check the representation itself and its implications.
 
 - **F01.** **UMI / objects versus kinds (type–token confusion).** Confusing the number of observed objects, molecules or reads with the number of distinct types or mechanisms. Unique molecular identifiers estimate distinct original molecules under specific experimental assumptions; they do not directly count distinct sequence classes or biological mechanisms. **Check:** explicitly define the identity relation and denominator for each count. *Illustrative domain-specific observation.*
   - **Priority rationale:** Wrong counting units can omit genuine types or inflate their support.
-- **F03.** **Diagonal versus multinomial representation (Jolma et al., Cell Fig. 1b).** Mistaking a simplified diagonal or independent-position model for an adequate joint multinomial description when interactions matter. **Check:** examine which joint outcomes the model excludes; compare likelihood or predictive fit on held-out observations. The exact paper/figure interpretation should be independently checked before presenting it as established. *Project observation requiring source verification.*
-  - **Priority rationale:** Excluded joint outcomes hide mechanisms; an incorrect joint model also invents patterns.
+- **F03.** **Conditional representation / imposed structure (Jolma et al., Cell 2013 Fig. 1B).** In a seed-matched set, counting bases fixed by the matching procedure as independent evidence for specificity is circular. The BARHL2 seed alignment looks specific even in the input library; the multinomial variable-position counts remove this particular imposed structure. **Check:** reconstruct how each observation entered the representation; use conditional counts or a matched null that repeats selection and preprocessing. An alignment can still be appropriate if evaluated against a matched null. *Figure supplied by project author; analytic null example in THEORETICAL_FOUNDATIONS.md.*
+  - **Priority rationale:** An imposed pattern can become a false discovery or mask real conditional variation.
 - **F05.** **Type I / Type II confusion and pathway coverage.** High precision or recovery of known positives does not imply high recall of unknown positives; absence of observed false positives says little about false negatives. Conversely, recovering all known pathway components does not, by itself, validate every additional candidate from the same assay. **Check:** distinguish sensitivity, specificity, positive predictive value, false discovery rate and sampling bias; calibrate on independently adjudicated labels. Not identical to failure to apply Bayes' rule, though base-rate neglect can compound it. *Established.*
   - **Priority rationale:** Confusing error rates can suppress discoveries or validate false positives.
 - **F10.** **Irrelevant-context heuristic transfer.** Extending an approximation beyond the conditions that make it valid; for instance, an infinite decimal such as 8.888… is not equal to 9, despite superficial similarity to the mathematically exact identity 8.999… = 9. **Check:** state the exact transformation, limiting argument or invariant needed to generalise. *Project illustration.*
@@ -81,6 +89,17 @@ These failures can either omit a true possibility or manufacture a false one. Di
 - **F29.** **Invalid composition.** Individually valid statements or locally optimal actions need not compose into a jointly valid or globally optimal result. Test interactions and constraints.
   - **Priority rationale:** Ignored interactions can conceal real mechanisms or validate incorrect combinations.
 
+- **F36. Context-bound correction / failure of structural transfer.** A correct rule is accepted in one example but the original erroneous heuristic returns in another formally equivalent setting. **Check:** extract the invariant, map entities and assumptions, and test novel isomorphic and non-isomorphic cases. See REASONING_TRANSFER.md. **Priority:** both; discovery false negatives and verification false positives. *Project observation; related to established transfer and analogy research.*
+
+## D. Statistical aggregation and informative partitions
+
+- **F37. Individual reliability fallacy (lower).** Rejecting a population estimator because individual observations are noisy. **Check:** derive estimator uncertainty separately from observation uncertainty; assess bias and covariance.
+- **F38. Assumed completeness requirement (lower).** Assuming each group or molecule must be exhaustively observed before aggregate inference is useful. **Check:** derive sampling probabilities and uncertainty for the target estimand; compare incomplete random sampling with exhaustive coverage.
+- **F39. Failure to recognise informational partitions (both).** Treating labels identifying shared latent objects as useless overhead, without considering the partition they reveal. **Check:** compare labelled and unlabelled observation models at fixed cost and at reduced depth; account for collisions and label errors.
+- **F40. Confusing random and systematic error (higher).** Assuming errors necessarily compound, or conversely that all errors average away. **Check:** calculate bias and covariance of the actual estimator; test shared errors and systematic bias.
+
+- **F41. Confusing observed dimensionality with generative complexity (both).** Many measured dimensions or possible interactions do not imply many independently encoded mechanisms. **Check:** distinguish ambient and intrinsic dimension, identify information sources, and test simpler generative explanations. Kolmogorov complexity and minimum description length motivate this check; exact Kolmogorov complexity is uncomputable. Whether AI is less susceptible than humans is untested.
+
 ## Reporting template
 
 - **Claim:** precise, falsifiable statement.
@@ -93,4 +112,5 @@ These failures can either omit a true possibility or manufacture a false one. Di
 
 
 For human escalation, candidate lifecycle and error measurement, see REASONING_LAYERS.md. Relevant literature is in REFERENCES.md.
+
 

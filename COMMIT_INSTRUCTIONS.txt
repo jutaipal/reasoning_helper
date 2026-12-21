@@ -1,14 +1,4 @@
-Update based on GitHub main commit 0fc14e174224db3f8ff69dadabe4954127bd45da. The ZIP contains only updated guide files. No tradeoffs/ files are modified.
-Recommended new branch: research/reasoning-failure-modes
-Suggested commit: Prioritise discovery false negatives and verification false positives
-From a clean clone:
-  git switch main
-  git pull --ff-only
-  git switch -c research/reasoning-failure-modes
-  # extract the ZIP into the repository root and inspect changes
-  git add AGENTS.md README.md CHECKLIST.md FAILURE_MODES.md REFERENCES.md REASONING_LAYERS.md
-  git diff --cached
-  git commit -m "Prioritise discovery false negatives and verification false positives"
-  git push -u origin research/reasoning-failure-modes
-For existing branches, switch to the branch instead of creating it. No rewriting main is needed. The old COMMIT.txt can remain untouched; these instructions are for delivery only.
+Extract into existing repository root after v6. Review git diff.
 
+git add README.md FAILURE_MODES.md AGENTS.md CHECKLIST.md COMMIT_INSTRUCTIONS.txt
+git commit -m "Distinguish observed dimensionality from generative complexity"

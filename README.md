@@ -29,21 +29,41 @@ Layers describe functions, not necessarily different agents or models. Iterate: 
 - **Both:** errors in representation (types versus tokens, quantifiers, joint outcome spaces, aggregation and operation order) should be checked early and formally audited later. Some failures generate both error types.
 - **Human oversight:** route consequential unresolved choices or conflicting independent validation to a human with a compact evidence packet. Keep an auditable inventory of hypotheses not accepted; inability to verify is not evidence against.
 
-See [REASONING_LAYERS.md](REASONING_LAYERS.md) for stage-specific gates, review authority, human escalation and metrics. [FAILURE_MODES.md](FAILURE_MODES.md) groups all 32 concerns by primary priority. The categories are operational, not mutually exclusive.
+See [REASONING_LAYERS.md](REASONING_LAYERS.md) for stage-specific gates, review authority, human escalation and metrics. [FAILURE_MODES.md](FAILURE_MODES.md) groups all 41 concerns by primary priority. The categories are operational, not mutually exclusive.
+
+## Foundational principles: generative reasoning
+
+These principles concern how information enters a representation, how evidence depends on its origin, and how discoverable structure relates to the dimensionality of a problem.
+
+1. **Distinguish imposed structure from discovered structure.** Reconstruct the selection, conditioning and transformation steps before interpreting a result. In Jolma et al. (2013), Fig. 1B, selecting sequences around the BARHL2 seed TAATTG creates a seed-like conventional alignment logo even in the input library (cycle 0). Counting the varying positions in their respective matched sequence sets avoids counting the bases fixed by construction as evidence. An alignment compared against an appropriately matched null can still be informative. The general question is whether the same pattern would be produced if the biological mechanism were absent.
+2. **Independence is a hypothesis, not a default.** Real observations often share origins, common causes, constraints or selection. Even very weak dependence can dominate uncertainty in large datasets. Identify what must be independent (variables, errors, experimental units, training/test examples) and justify that assumption or bound its consequences. Independence can be designed or approximated; do not equate zero correlation with independence. Fisher's own randomisation and factorial design work is not the source of the one-factor-at-a-time restriction.
+3. **Seek lower-dimensional general solutions before accepting combinatorial barriers.** The number of possible input configurations is not the intrinsic dimension of the predictive mechanism. Randomised simultaneous perturbations can discover relevant variables, interactions and reusable rules without exhaustive enumeration. Do not insist on varying one variable at a time or that every possible interaction must be independently evaluated. Assess sparsity, modularity, low-order interactions or latent structure, and test against dense/rare-interaction counterexamples. Local controlled perturbations remain useful for confirmation.
+
+These principles apply asymmetrically: the first two primarily protect verification from false positives, while the third protects exploration from false negatives. Each can also affect the other error type. See [THEORETICAL_FOUNDATIONS.md](THEORETICAL_FOUNDATIONS.md) for proofs, examples, assumptions and test plans.
 
 ## Principal reasoning concerns
 
 - **Cardinality versus multiplicity:** Number of objects versus number of distinct kinds (e.g. UMIs).
 - **Statistics versus mechanism:** Enrichment or lack of enrichment does not uniquely identify biological function.
-- **Incomplete representations:** Missing joint outcomes, diagonal versus multinomial models (Jolma figure example; exact interpretation requires checking).
+- **Incomplete representations:** Missing joint outcomes, diagonal (variable-position) versus pooled alignment counts in the Jolma Fig. 1B example.
 - **Ecological fallacy:** Transferring inferences across levels of aggregation.
 - **Asymmetric errors:** Sensitivity is not specificity; absence of false positives says nothing by itself about false negatives. Recovery of known pathway components cannot establish that additional candidates belong to the pathway.
 - **Incomplete logical reasoning:** Failure to iterate, enumerate possibilities, consider countermodels or handle quantifiers. A hypothesised limit of natural-language reasoning with higher-order logic requires testing.
 - **Implicit optimality/equilibrium:** Treating a trade-off as fundamental before testing common improvement opportunities.
-- **Unjustified independence:** Factorising probabilities or counting evidence without accounting for shared origins.
+- **Unjustified independence:** Treating independence as a default rather than a property to justify; factorising probabilities without accounting for shared origins.
 - **Absence of evidence:** Interpreting non-significance as evidence of no meaningful effect.
 - **Heuristic overgeneralisation:** Transferring a rule on the basis of irrelevant similarities; e.g. 8.888… is not 9.
 - **Shared reasoning defects:** Correlated AI errors cannot be ruled out by agent consensus alone.
+
+## Statistical aggregation and informative partitions
+
+A recurring reasoning error is to demand reliable individual measurements before accepting a reliable aggregate, or to assume that adding molecular identifiers requires deeper sequencing. Neither follows mathematically. Random errors can average out; labels can reveal which observations belong to the same latent object and thereby change the information available to an estimator. Incomplete sampling of groups need not prevent inference. Systematic bias, dependence, label collisions and read-budget costs must nevertheless be evaluated explicitly.
+
+Discovery agents should propose aggregate estimators and informative partitions without requiring exhaustive coverage; verification agents should compare bias, variance and cost against appropriate baselines. See [INFORMATIVE_PARTITIONS.md](INFORMATIVE_PARTITIONS.md) for exact examples and the proposed research programme.
+
+## Generative complexity
+
+Do not equate measured dimensionality or possible interactions with independently encoded information. A DNA sequence of L bases has at most 2L bits in its nucleotide identities; a computable deterministic generator cannot increase Kolmogorov complexity beyond its inputs and description (up to a constant). Account for environmental inputs, randomness and cellular machinery. Low description length does not guarantee easy discovery. See F41.
 
 ## Operational use
 
@@ -57,3 +77,8 @@ The distinction between rapid default responses and higher-order reasoning is re
 
 Status: preliminary operational guide and research programme; effectiveness and originality are not yet established.
 
+
+
+## Transfer of reasoning corrections
+
+A correction is not fully learned until it transfers to unfamiliar contexts with the same formal structure. Distinguish under-generalisation from overgeneralisation based on superficial similarity. See [worked examples and transfer tests](REASONING_TRANSFER.md), including the original Jolma et al. Figure 1b panel. The project reports repeated initial errors by humans and AI (including ChatGPT and Claude); this is an anecdotal observation, not a measured universal failure rate.
