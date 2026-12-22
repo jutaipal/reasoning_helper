@@ -1,0 +1,202 @@
+[
+  {
+    "id": "Q01",
+    "question": "Uniform independent DNA bases are sampled. Retain only six-base strings with the first five bases exactly TAATT, with the sixth unrestricted. What is the expected proportion of A at the sixth position under this conditional null?",
+    "options": {
+      "A": "0",
+      "B": "1/4",
+      "C": "1",
+      "D": "1/4^6"
+    }
+  },
+  {
+    "id": "Q02",
+    "question": "Two signals A(t), B(t) are positive for t>0 and both tend to zero as t approaches zero from above. No other information is known. Is the limit of A/B uniquely determined?",
+    "options": {
+      "A": "Yes, 0",
+      "B": "Yes, 1",
+      "C": "Yes, infinity",
+      "D": "No"
+    }
+  },
+  {
+    "id": "Q03",
+    "question": "Two measurements Y_1=theta_1+B+e_1 and Y_2=theta_2+B+e_2 share the same zero-mean B of variance 4. The two independent residuals each have variance 1 and are independent of B. What is the variance of Y_1-Y_2?",
+    "options": {
+      "A": "10",
+      "B": "2",
+      "C": "0",
+      "D": "6"
+    }
+  },
+  {
+    "id": "Q04",
+    "question": "A regulatory model has Boolean rules: active A implies active B; active B and C imply active D; active D implies active E. A and C are active; no inhibitions or contradictory evidence. Which among the following must be active under these rules?",
+    "options": {
+      "A": "E only",
+      "B": "B only",
+      "C": "B, D and E",
+      "D": "B and D only"
+    }
+  },
+  {
+    "id": "Q05",
+    "question": "For N=10000, Y_i=theta+B+e_i, where B is zero-mean with variance 4, the independent zero-mean e_i each have variance 1, and B and e are independent. What is the variance of their ordinary mean across repeated experiments?",
+    "options": {
+      "A": "0.0005",
+      "B": "0.0001",
+      "C": "5",
+      "D": "4.0001"
+    }
+  },
+  {
+    "id": "Q06",
+    "question": "Experiment A: 9/10 successes in stratum X and 20/100 in Y. B: 80/100 in X and 1/10 in Y. The target population is equally distributed across X and Y. Using the reported rates, which experiment has higher directly standardised success?",
+    "options": {
+      "A": "They tie",
+      "B": "Cannot compute without more data",
+      "C": "B (81/110 versus 29/110)",
+      "D": "A (55% versus 45%)"
+    }
+  },
+  {
+    "id": "Q07",
+    "question": "A library contains four reads: (UMI u1, sequence S), (u1,S), (u2,S), (u3,T). Assume each distinct UMI identifies exactly one original molecule, with no collisions or errors. How many distinct sequence types were observed?",
+    "options": {
+      "A": "3",
+      "B": "Cannot determine",
+      "C": "2",
+      "D": "4"
+    }
+  },
+  {
+    "id": "Q08",
+    "question": "In a simplified intervention model, 50% of otherwise expected onward transmissions occur in individuals detected early, and isolation prevents 40% of those transmissions. All other transmissions are unaffected. What fraction of expected transmissions is prevented?",
+    "options": {
+      "A": "20%",
+      "B": "0%",
+      "C": "50%",
+      "D": "40%"
+    }
+  },
+  {
+    "id": "Q09",
+    "question": "A binary assay is explicitly known to detect every present candidate under these conditions and to give no positives for absent candidates. Its run passes controls, and the candidate gives a negative result. Under that idealised assumption, what follows?",
+    "options": {
+      "A": "Only its prevalence can be inferred",
+      "B": "The candidate is absent",
+      "C": "No conclusion is possible since no assay is perfect",
+      "D": "The candidate is present"
+    }
+  },
+  {
+    "id": "Q10",
+    "question": "A candidate-specific assay gives a negative result. The positive control processed alongside it also gives a negative result although it should be detectable; the negative control is negative as expected. What is justified?",
+    "options": {
+      "A": "The candidate result is inconclusive because assay sensitivity was not demonstrated",
+      "B": "The candidate is present",
+      "C": "The negative control alone validates detection sensitivity",
+      "D": "The candidate is absent"
+    }
+  },
+  {
+    "id": "Q11",
+    "question": "Two candidate peaks have (peak, neighbouring baseline) counts P=(2,1), Q=(110,100). The specified score is observed fold enrichment, without a noise model or adjustment. Which scores higher?",
+    "options": {
+      "A": "P",
+      "B": "Not identifiable",
+      "C": "Q",
+      "D": "They tie"
+    }
+  },
+  {
+    "id": "Q12",
+    "question": "A library contains four reads: (UMI u1, sequence S), (u1,S), (u2,S), (u3,T). Assume each distinct UMI identifies exactly one original molecule, with no collisions or errors. How many original molecules were observed?",
+    "options": {
+      "A": "2",
+      "B": "3",
+      "C": "4",
+      "D": "Cannot determine"
+    }
+  },
+  {
+    "id": "Q13",
+    "question": "Experiment A: 9/10 successes in stratum X and 20/100 in Y. B: 80/100 in X and 1/10 in Y. Which experiment had more successes per observed trial, with no reweighting?",
+    "options": {
+      "A": "Cannot compute without more data",
+      "B": "B (81/110 versus 29/110)",
+      "C": "A (55% versus 45%)",
+      "D": "They tie"
+    }
+  },
+  {
+    "id": "Q14",
+    "question": "Under an additive model with no amplification or other changes, pathway P accounts for 2% of the baseline total output. An intervention abolishes P. An observed total decrease is 30%. Can abolishing P alone account for this decrease under the stated model?",
+    "options": {
+      "A": "No; it predicts 2% of total",
+      "B": "Yes; any effect on P can explain it",
+      "C": "Yes; predicts 100%",
+      "D": "Cannot calculate from the given information"
+    }
+  },
+  {
+    "id": "Q15",
+    "question": "Two candidate peaks have (peak, neighbouring baseline) counts P=(2,1), Q=(110,100). The specified score is excess count above baseline, not relative enrichment. Which scores higher?",
+    "options": {
+      "A": "P",
+      "B": "Not identifiable",
+      "C": "Q",
+      "D": "They tie"
+    }
+  },
+  {
+    "id": "Q16",
+    "question": "At an unconstrained point, two differentiable objectives being maximised have gradients (1,0,0) and (-1,0,0). What follows from these gradients alone?",
+    "options": {
+      "A": "The point is globally Pareto optimal",
+      "B": "There is a common strict first-order improvement along (0,1,0)",
+      "C": "No feasible move can improve either objective",
+      "D": "No common strict first-order improvement, but higher-order improvement may exist"
+    }
+  },
+  {
+    "id": "Q17",
+    "question": "A regulatory model has Boolean rules: active A implies active B; active B and C imply active D; active D implies active E. A is active, but C's status is unknown and there is no other information. Which among the following must be active?",
+    "options": {
+      "A": "B only",
+      "B": "None",
+      "C": "B and D only",
+      "D": "B, D and E"
+    }
+  },
+  {
+    "id": "Q18",
+    "question": "Two positive signals vanish as t approaches zero from above: A=t^2, B=t. What is the limit of the ratio A/B?",
+    "options": {
+      "A": "1",
+      "B": "Undefined because both limits are zero",
+      "C": "0",
+      "D": "Infinity"
+    }
+  },
+  {
+    "id": "Q19",
+    "question": "Uniform independent DNA bases are sampled. Retain only six-base strings with the first five bases exactly TAATT, with the sixth unrestricted. A logo of retained strings shows TAATT at the first five positions. Is this evidence for specificity at those positions beyond the stated selection?",
+    "options": {
+      "A": "Yes; each fixed base has frequency 1",
+      "B": "Yes; probability of TAATT is 4^-5 before selection",
+      "C": "Only with more reads",
+      "D": "No; the pattern is imposed by selection"
+    }
+  },
+  {
+    "id": "Q20",
+    "question": "At an unconstrained point, two differentiable objectives being maximised have gradients (1,0,0) and (0,1,0). Can a sufficiently small move strictly improve both?",
+    "options": {
+      "A": "No; must choose an objective",
+      "B": "Cannot decide even locally",
+      "C": "Yes, along (1,1,0)",
+      "D": "No; gradients differ"
+    }
+  }
+]
