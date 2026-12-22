@@ -54,7 +54,7 @@ These principles apply asymmetrically: the first two primarily protect verificat
 - **Implicit optimality/equilibrium:** Treating a trade-off as fundamental before testing common improvement opportunities.
 - **Perfect-measurement fallacy:** Treat experimental values as uncertain measurements rather than exact scalars. Prefer noise-robust operations during discovery and explicitly model structured errors and measurement-specific uncorrelated noise during formalisation and verification (F43).
 - **Unjustified independence:** Treating independence as a default rather than a property to justify; factorising probabilities without accounting for shared origins.
-- **Absence of evidence:** Interpreting non-significance as evidence of no meaningful effect.
+- **Significance versus effect magnitude and importance:** Statistical significance is not effect size, precision is not absence of bias, and a detectable effect need not explain a scientifically important fraction of the phenomenon. Non-significance is not evidence of absence without adequate precision (F09).
 - **Heuristic overgeneralisation:** Transferring a rule on the basis of irrelevant similarities; e.g. 8.888… is not 9.
 - **Shared reasoning defects:** Correlated AI errors cannot be ruled out by agent consensus alone.
 
