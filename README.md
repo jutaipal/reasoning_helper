@@ -41,6 +41,8 @@ These principles concern how information enters a representation, how evidence d
 
 4. **Garbage in–garbage out.** Distinguish genuine signal from structure induced by mathematical transformations, data processing or modelling. Even independent random inputs can produce apparently meaningful patterns. Use permutation tests or appropriate simulated null data to establish that discoveries exceed method-induced structure. Preserve relevant dependencies and repeat the entire discovery pipeline on null inputs.
 
+5. **Purpose-dependent information preservation.** Establish why before what and how. Preserve distinctions that can change subsequent inference; subtraction, multiplication and normalisation can make small quantities consequential. Assess absolute and relative magnitudes. Simplify only when the representation remains sufficient for the intended conclusion.
+
 These principles apply asymmetrically: the first two primarily protect verification from false positives, while the third protects exploration from false negatives; the fourth primarily protects verification from false positives. Each can also affect the other error type. See [THEORETICAL_FOUNDATIONS.md](THEORETICAL_FOUNDATIONS.md) for proofs, examples, assumptions and test plans.
 
 ## Principal reasoning concerns
@@ -69,6 +71,8 @@ Discovery agents should propose aggregate estimators and informative partitions 
 Do not equate measured dimensionality or possible interactions with independently encoded information. A DNA sequence of L bases has at most 2L bits in its nucleotide identities; a computable deterministic generator cannot increase Kolmogorov complexity beyond its inputs and description (up to a constant). Account for environmental inputs, randomness and cellular machinery. Low description length does not guarantee easy discovery. See F41.
 
 ## Operational use
+
+Design substantive instructions around their purpose: briefly state why a rule exists before what to do and how to do it, unless the rationale is already clear. Generalise according to purpose rather than superficial similarity. Keep detailed proofs and examples in reference documents; whether purpose-bearing instructions improve transfer per token remains an empirical question.
 
 Start with [AGENTS.md](AGENTS.md). Retrieve [CHECKLIST.md](CHECKLIST.md) or [FAILURE_MODES.md](FAILURE_MODES.md) when relevant rather than loading all notes routinely. See [TRADEOFFS.md](TRADEOFFS.md) for mathematical work and [REFERENCES.md](REFERENCES.md) for annotated literature on human and AI reasoning and further reading.
 
