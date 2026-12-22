@@ -29,7 +29,7 @@ Layers describe functions, not necessarily different agents or models. Iterate: 
 - **Both:** errors in representation (types versus tokens, quantifiers, joint outcome spaces, aggregation and operation order) should be checked early and formally audited later. Some failures generate both error types.
 - **Human oversight:** route consequential unresolved choices or conflicting independent validation to a human with a compact evidence packet. Keep an auditable inventory of hypotheses not accepted; inability to verify is not evidence against.
 
-See [REASONING_LAYERS.md](REASONING_LAYERS.md) for stage-specific gates, review authority, human escalation and metrics. [FAILURE_MODES.md](FAILURE_MODES.md) groups all 41 concerns by primary priority. The categories are operational, not mutually exclusive.
+See [REASONING_LAYERS.md](REASONING_LAYERS.md) for stage-specific gates, review authority, human escalation and metrics. [FAILURE_MODES.md](FAILURE_MODES.md) groups all 43 concerns by primary priority. The categories are operational, not mutually exclusive.
 
 ## Foundational principles: generative reasoning
 
@@ -50,6 +50,7 @@ These principles apply asymmetrically: the first two primarily protect verificat
 - **Asymmetric errors:** Sensitivity is not specificity; absence of false positives says nothing by itself about false negatives. Recovery of known pathway components cannot establish that additional candidates belong to the pathway.
 - **Incomplete logical reasoning:** Failure to iterate, enumerate possibilities, consider countermodels or handle quantifiers. A hypothesised limit of natural-language reasoning with higher-order logic requires testing.
 - **Implicit optimality/equilibrium:** Treating a trade-off as fundamental before testing common improvement opportunities.
+- **Perfect-measurement fallacy:** Treat experimental values as uncertain measurements rather than exact scalars. Prefer noise-robust operations during discovery and explicitly model structured errors and measurement-specific uncorrelated noise during formalisation and verification (F43).
 - **Unjustified independence:** Treating independence as a default rather than a property to justify; factorising probabilities without accounting for shared origins.
 - **Absence of evidence:** Interpreting non-significance as evidence of no meaningful effect.
 - **Heuristic overgeneralisation:** Transferring a rule on the basis of irrelevant similarities; e.g. 8.888… is not 9.
