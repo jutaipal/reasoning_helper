@@ -2,4 +2,6 @@ Specify quantities, counting units, generative process, dependencies, assumption
 
 Derive critical inferences using equations, explicit logical operators, quantified predicates, sets, matrices or generative models as appropriate; use higher-order logic when needed. Reason in these representations, not merely formalise conclusions reached informally. Preserve probabilities, magnitudes and uncertainty rather than prematurely discretising them. Test alternative representations if the initial one excludes plausible mechanisms.
 
+Represent empirical measurements as value, structured error (including all correlated error components and systematic bias), and measurement-specific uncorrelated noise. Propagate uncertainty and test residual decorrelation; do not assume it. Quantify transformation sensitivity when relevant, especially ratios with uncertain denominators. Establish the appropriate score for the scientific estimand. See ../THEORETICAL_FOUNDATIONS.md and F43 in ../FAILURE_MODES.md.
+
 Why: observed structure may be imposed by sampling or representation; explicit generative models reveal which information is independently available and which conclusions are identifiable.
