@@ -29,7 +29,7 @@ Layers describe functions, not necessarily different agents or models. Iterate: 
 - **Both:** errors in representation (types versus tokens, quantifiers, joint outcome spaces, aggregation and operation order) should be checked early and formally audited later. Some failures generate both error types.
 - **Human oversight:** route consequential unresolved choices or conflicting independent validation to a human with a compact evidence packet. Keep an auditable inventory of hypotheses not accepted; inability to verify is not evidence against.
 
-See [REASONING_LAYERS.md](REASONING_LAYERS.md) for stage-specific gates, review authority, human escalation and metrics. [FAILURE_MODES.md](FAILURE_MODES.md) groups all 43 concerns by primary priority. The categories are operational, not mutually exclusive.
+See [REASONING_LAYERS.md](REASONING_LAYERS.md) for stage-specific gates, review authority, human escalation and metrics. [FAILURE_MODES.md](FAILURE_MODES.md) groups all 44 concerns by primary priority. The categories are operational, not mutually exclusive.
 
 ## Foundational principles: generative reasoning
 
@@ -39,7 +39,9 @@ These principles concern how information enters a representation, how evidence d
 2. **Independence is a hypothesis, not a default.** Real observations often share origins, common causes, constraints or selection. Even very weak dependence can dominate uncertainty in large datasets. Identify what must be independent (variables, errors, experimental units, training/test examples) and justify that assumption or bound its consequences. Independence can be designed or approximated; do not equate zero correlation with independence. Fisher's own randomisation and factorial design work is not the source of the one-factor-at-a-time restriction.
 3. **Seek lower-dimensional general solutions before accepting combinatorial barriers.** The number of possible input configurations is not the intrinsic dimension of the predictive mechanism. Randomised simultaneous perturbations can discover relevant variables, interactions and reusable rules without exhaustive enumeration. Do not insist on varying one variable at a time or that every possible interaction must be independently evaluated. Assess sparsity, modularity, low-order interactions or latent structure, and test against dense/rare-interaction counterexamples. Local controlled perturbations remain useful for confirmation.
 
-These principles apply asymmetrically: the first two primarily protect verification from false positives, while the third protects exploration from false negatives. Each can also affect the other error type. See [THEORETICAL_FOUNDATIONS.md](THEORETICAL_FOUNDATIONS.md) for proofs, examples, assumptions and test plans.
+4. **Garbage in–garbage out.** Distinguish genuine signal from structure induced by mathematical transformations, data processing or modelling. Even independent random inputs can produce apparently meaningful patterns. Use permutation tests or appropriate simulated null data to establish that discoveries exceed method-induced structure. Preserve relevant dependencies and repeat the entire discovery pipeline on null inputs.
+
+These principles apply asymmetrically: the first two primarily protect verification from false positives, while the third protects exploration from false negatives; the fourth primarily protects verification from false positives. Each can also affect the other error type. See [THEORETICAL_FOUNDATIONS.md](THEORETICAL_FOUNDATIONS.md) for proofs, examples, assumptions and test plans.
 
 ## Principal reasoning concerns
 
