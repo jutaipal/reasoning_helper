@@ -6,6 +6,19 @@ Improve AI reasoning, scientific discovery and autonomous research using layers 
 
 AI trained on human-generated text may inherit systematic human reasoning defects, including errors rarely recognised by humans themselves. Agreement between agents trained on similar data is not independent verification. Learned linguistic plausibility is a useful source of hypotheses, not a substitute for formal reasoning.
 
+## Scope and rationale
+
+This repository is intended as a targeted patch to reasoning, not a comprehensive account of rational thought. It focuses on common, persistent or particularly harmful failure modes in otherwise capable reasoning systems.
+
+Much scientific knowledge has already been discovered through conventional reasoning applied to available data. The remaining undiscovered mechanisms and solutions may therefore be disproportionately enriched in those obscured by systematic reasoning errors. Correcting these errors could yield substantial benefits even if they affect only a small fraction of reasoning tasks.
+
+Most of the failure modes catalogued here relate to two complementary processes:
+
+- **Premature information loss:** discarding distinctions, dimensions, quantitative differences or possible outcomes before establishing whether they matter.
+- **Unjustified information gain:** introducing apparent knowledge through unsupported assumptions, conditioning, selection, model structure or heuristic inference.
+
+Both processes can generate false positives and false negatives. Establish the purpose before simplifying a problem, and distinguish information supplied by the evidence from information imposed by its representation or analysis.
+
 ## Layers of reasoning for optimal discovery
 
 Discovery and verification require different objectives. Early exploration should maximise sensitivity and diversity; final evaluation should demand evidence appropriate to the claim.
