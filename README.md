@@ -10,6 +10,8 @@ AI trained on human-generated text may inherit systematic human reasoning defect
 
 This repository is intended as a targeted patch to reasoning, not a comprehensive account of rational thought. It focuses on common, persistent or particularly harmful failure modes in otherwise capable reasoning systems.
 
+Systematic failures in human reasoning are experimentally documented ([Johnson-Laird, 2010](https://doi.org/10.1073/pnas.1012933107)), and several of these failure patterns are reproduced by large language models ([Lampinen et al., 2024](https://doi.org/10.1093/pnasnexus/pgae233); [Eisape et al., 2024](https://doi.org/10.18653/v1/2024.naacl-long.466)). Such shared defects may be particularly difficult for human supervisors to detect, motivating targeted corrective reasoning procedures. Similarity of errors does not by itself establish that they were causally inherited from human training data.
+
 Much scientific knowledge has already been discovered through conventional reasoning applied to available data. The remaining undiscovered mechanisms and solutions may therefore be disproportionately enriched in those obscured by systematic reasoning errors. Correcting these errors could yield substantial benefits even if they affect only a small fraction of reasoning tasks.
 
 Most of the failure modes catalogued here relate to two complementary processes:
@@ -95,3 +97,9 @@ Status: preliminary operational guide and research programme; effectiveness and 
 ## Transfer of reasoning corrections
 
 A correction is not fully learned until it transfers to unfamiliar contexts with the same formal structure. Distinguish under-generalisation from overgeneralisation based on superficial similarity. See [worked examples and transfer tests](REASONING_TRANSFER.md), including the original Jolma et al. Figure 1b panel. The project reports repeated initial errors by humans and AI (including ChatGPT and Claude); this is an anecdotal observation, not a measured universal failure rate.
+
+## References for scope and rationale
+
+- Johnson-Laird, P. N. (2010). [Mental models and human reasoning](https://doi.org/10.1073/pnas.1012933107). *PNAS*, 107, 18243–18250.
+- Lampinen, A. K. et al. (2024). [Language models, like humans, show content effects on reasoning tasks](https://doi.org/10.1093/pnasnexus/pgae233). *PNAS Nexus*, 3, pgae233.
+- Eisape, T. et al. (2024). [A systematic comparison of syllogistic reasoning in humans and language models](https://doi.org/10.18653/v1/2024.naacl-long.466). *NAACL*, 8425–8444.
