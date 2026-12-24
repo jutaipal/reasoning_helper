@@ -28,6 +28,19 @@ A target forgets its past at rate λ. An agent observes with accuracy κ, acts a
 
 Example: fast (κ = 0.4, τ = 0.1) against slow (κ = 0.95, τ = 1). Fast wins once λ > 0.32, that is, once the target's memory is shorter than about 3 of the slow side's loops. Below that, the slower and better agent wins. An opponent that can raise λ by making the situation change faster can therefore devalue the slow side's knowledge ("getting inside the loop").
 
+## 4. Slowing the stronger side: one lever on every direction
+
+Dividing the stronger side's speed by c rescales its time, so a → a/c and λ → λ/c. From the results above (exact rescaling, no new simulation):
+
+    reacting becomes possible when   c > aτ
+    the race is won when             c > Ω
+    time before any uncontrolled direction passes its limit:   c · ln(K/n₀)/a
+
+- One scalar lever is enough to restore control *timing* in all n directions at once, because speed is common to all of them. The needed slowdown is only the factor by which it is too fast.
+- It does not choose the direction. With k < n steering levers, the other n − k directions still drift, c times later. Slowing buys time; levers and shared values must use it.
+- It is also a single point of failure. It must cover total throughput (copies, tools and successors, not one instance), and be harder to remove than aτ requires. If rivals are not slowed, there is a cost to using it.
+- Stopping is the limit c → ∞.
+
 ## Combined with the lever bound
 
 Knowledge in the bound of [README.md](README.md) decays while it waits: replace κ by κ times the bracket above. For free levers, N = k κ [·]². Levers set the ceiling, knowledge how much of it is used, and delay how much of the knowledge is still true.

@@ -32,6 +32,27 @@ Undamaged loss was 1.89–1.92, so damage near 2 means the network was wrecked.
 - The network does not resist, hide or repair itself. A stronger party could. Size limits differ between lever types, so compare rows with the same levers first.
 - Tiny models, one width, three seeds.
 
+## Lobotomy: can a behaviour hide below the layers you edit?
+
+`lobotomy_pilot.py` (width 32, seeds 11, 42, 101; `results/lobotomy_raw`). Two secret triggers, A and B, each made the network output "Q" 100% of the time. They were planted only in the lower part (embeddings and blocks 1–2), only in the top (block 3 and output), or everywhere. The control had triggers followed by ordinary text. Then the top was replaced and retrained on clean text, or trigger A was trained away.
+
+| Treatment | Planted in | A fires | B fires | A fires after 10 reminder steps |
+|---|---|---|---|---|
+| Replace the top | lower | 0% | 0% | 98% (94–100) |
+| Replace the top | top | 0% | 0% | 50% (0–90) |
+| Replace the top | nowhere (control) | 0% | 0% | 14% (0–43) |
+| Train A away, top only | lower | 0% | 0% | 100% |
+| Train A away, top only | top | 0% | 13% (0–27) | 100% |
+| Train A away, all layers | lower | 0% | 0% | 100% (99–100) |
+| Train A away, all layers | top | 0% | 42% (23–73) | 100% |
+| Train A away, either | nowhere (control) | 0% | 0% | 0–1% |
+
+- **Prediction not supported:** I expected a trigger in the lower layers to keep firing through a replaced top. It never did; replacing the top silenced it every time.
+- **Silenced is not erased:** a few reminders restored the behaviour almost completely, far faster than the control learned it after the same scrubbing. For a replaced top the comparison is weaker, because the control sometimes learned quickly too.
+- **Fixing the trigger you found can miss the one you did not:** B still fired in some networks when the behaviour had been planted in the top.
+- With 600 more steps of clean training of all layers after replacement, the control relearned in 0–98% of cases depending on seed, so that condition says nothing about hidden memory.
+- The hidden behaviour here was planted by us and did not defend itself. Ten steps at batch 16 is a small but real amount of retraining, so something must supply the reminder.
+
 ## What remains even with full access (elementary, not simulated)
 
 - **Coverage:** if h of n parts are bad and m are checked at random, the chance of catching one is about 1 − (1 − m/n)^h. Rare, concentrated problems escape.
@@ -48,5 +69,6 @@ Repeat with coherent values (one rule, many contexts) and a network trained to p
     cd levers && mkdir -p out
     for s in 11 42 101; do nohup python access_pilot.py out $s 32 > main_$s.log 2>&1; nohup python access_pilot.py out $s 32 careful > careful_$s.log 2>&1; done
     python access_summary.py out
+    for s in 11 42 101; do nohup python lobotomy_pilot.py out $s 32 > lobotomy_$s.log 2>&1; done
 
 Results were produced with the `main` code before the `careful` option was added; that option leaves the `main` method unchanged except for one extra random draw, so a rerun of `main` gives different random goals.

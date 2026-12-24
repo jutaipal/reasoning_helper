@@ -62,3 +62,6 @@ Bibliographic details were matched to publisher, arXiv or index records on 24 De
 - Casper, S. et al. (2024). *Black-box access is insufficient for rigorous AI audits*. FAccT 2024. https://arxiv.org/abs/2401.14446. Abstract. White-box access allows stronger tests and fine-tuning.
 - Marks, S. et al. (2025). *Auditing language models for hidden objectives*. https://arxiv.org/abs/2503.10965. Abstract and excerpt. Three of four teams found a planted objective; those three had access to the training data.
 - Bailey, L. et al. (2024). *Obfuscated activations bypass LLM latent-space defenses*. https://arxiv.org/abs/2412.09565. Abstract. Monitors of internals can be evaded.
+- Hubinger, E. et al. (2024). *Sleeper agents: training deceptive LLMs that persist through safety training*. https://arxiv.org/abs/2401.05566. Abstract. Backdoors survived standard safety training; adversarial training could teach better hiding.
+- Deeb, A. & Roger, F. (2024). *Do unlearning methods remove information from language model weights?* https://arxiv.org/abs/2410.08827. Abstract. Retraining on accessible facts recovered 88% of pre-unlearning accuracy.
+- *From dormant to deleted: tamper-resistant unlearning through weight-space regularization* (2025). https://arxiv.org/abs/2505.22310. Abstract. Forgotten data re-emerged after fine-tuning on unrelated retained data.
