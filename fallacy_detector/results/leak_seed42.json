@@ -1,0 +1,11 @@
+{
+ "word_model_pair_accuracy": 0.6597222222222222,
+ "null_mean": 0.5090972222222221,
+ "p_two_sided": 0.04975124378109453,
+ "length_auc_sound_longer": 0.6104359567901234,
+ "mean_words": [
+  21.23611111111111,
+  22.444444444444443
+ ],
+ "permutations": 200
+}

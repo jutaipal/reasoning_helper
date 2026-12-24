@@ -1,0 +1,42 @@
+{
+ "detector": "lexical",
+ "seed": 11,
+ "scores": {
+  "all": {
+   "pairs": 72,
+   "sensitivity": 0.2777777777777778,
+   "false_positive_rate": 0.1388888888888889,
+   "right_type": 0.20833333333333334,
+   "only_unsound_flagged": 11,
+   "only_sound_flagged": 1,
+   "p_one_sided": 0.003173828125
+  },
+  "patch only": {
+   "pairs": 39,
+   "sensitivity": 0.1794871794871795,
+   "false_positive_rate": 0.07692307692307693,
+   "right_type": 0.15384615384615385,
+   "only_unsound_flagged": 4,
+   "only_sound_flagged": 0,
+   "p_one_sided": 0.0625
+  },
+  "patch, standard equivalent": {
+   "pairs": 5,
+   "sensitivity": 0.8,
+   "false_positive_rate": 0.4,
+   "right_type": 0.4,
+   "only_unsound_flagged": 2,
+   "only_sound_flagged": 0,
+   "p_one_sided": 0.25
+  },
+  "standard": {
+   "pairs": 28,
+   "sensitivity": 0.32142857142857145,
+   "false_positive_rate": 0.17857142857142858,
+   "right_type": 0.25,
+   "only_unsound_flagged": 5,
+   "only_sound_flagged": 1,
+   "p_one_sided": 0.109375
+  }
+ }
+}

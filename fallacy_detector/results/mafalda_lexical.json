@@ -1,0 +1,11 @@
+{
+ "texts": 200,
+ "with_fallacy": 137,
+ "without": 63,
+ "sensitivity": 0.25547445255474455,
+ "false_positive_rate": 0.15873015873015872,
+ "difference": 0.09674429382458583,
+ "p_one_sided": 0.09149085091490851,
+ "right_type_among_flagged": 0.45714285714285713,
+ "length_auc": 0.39531919823890627
+}

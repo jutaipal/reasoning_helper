@@ -87,7 +87,7 @@ Do not equate measured dimensionality or possible interactions with independentl
 
 Design substantive instructions around their purpose: briefly state why a rule exists before what to do and how to do it, unless the rationale is already clear. Generalise according to purpose rather than superficial similarity. Keep detailed proofs and examples in reference documents; whether purpose-bearing instructions improve transfer per token remains an empirical question.
 
-Start with [AGENTS.md](AGENTS.md). Retrieve [CHECKLIST.md](CHECKLIST.md) or [FAILURE_MODES.md](FAILURE_MODES.md) when relevant rather than loading all notes routinely. See [TRADEOFFS.md](TRADEOFFS.md) for mathematical work and [REFERENCES.md](REFERENCES.md) for annotated literature on human and AI reasoning and further reading.
+Start with [AGENTS.md](AGENTS.md). Retrieve [CHECKLIST.md](CHECKLIST.md) or [FAILURE_MODES.md](FAILURE_MODES.md) when relevant rather than loading all notes routinely. See [fallacy_detector](fallacy_detector/README.md) for the failure modes as argument forms and a tool that checks text for them. See [TRADEOFFS.md](TRADEOFFS.md) for mathematical work and [REFERENCES.md](REFERENCES.md) for annotated literature on human and AI reasoning and further reading.
 
 ## Research programme
 

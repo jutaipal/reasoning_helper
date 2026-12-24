@@ -1,0 +1,22 @@
+{
+ "seed": 42,
+ "repeats": 400,
+ "documents_per_group": 40,
+ "share_of_runs_with_p_below_0_05": {
+  "null": {
+   "document_permutation": 0.0425,
+   "any_type_after_correction": 0.0425,
+   "naive_count_test": 0.415
+  },
+  "patch errors x2 in A": {
+   "document_permutation": 0.405,
+   "any_type_after_correction": 0.23,
+   "naive_count_test": 0.8275
+  },
+  "patch errors x3 in A": {
+   "document_permutation": 0.785,
+   "any_type_after_correction": 0.545,
+   "naive_count_test": 0.96
+  }
+ }
+}

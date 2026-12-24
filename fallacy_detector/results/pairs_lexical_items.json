@@ -1,0 +1,386 @@
+{
+ "F01/fallacious": [],
+ "F01/sound": [],
+ "F02/fallacious": [
+  {
+   "quote": "enriched 1.8-fold in the open regions and rare in the others (p = 1e-12). GATA1 therefore",
+   "id": "F02",
+   "verdict": "unsound",
+   "confidence": 0.5,
+   "reason": "scheme cue only; validity not checked"
+  }
+ ],
+ "F02/sound": [],
+ "F03/fallacious": [],
+ "F03/sound": [],
+ "F04/fallacious": [],
+ "F04/sound": [],
+ "F05/fallacious": [],
+ "F05/sound": [],
+ "F06/fallacious": [],
+ "F06/sound": [],
+ "F07/fallacious": [
+  {
+   "quote": "either fast or",
+   "id": "S11",
+   "verdict": "unsound",
+   "confidence": 0.5,
+   "reason": "scheme cue only; validity not checked"
+  }
+ ],
+ "F07/sound": [],
+ "F08/fallacious": [],
+ "F08/sound": [],
+ "F09/fallacious": [
+  {
+   "quote": "p < 0.00001. It is therefore a powerful",
+   "id": "F09",
+   "verdict": "unsound",
+   "confidence": 0.5,
+   "reason": "scheme cue only; validity not checked"
+  }
+ ],
+ "F09/sound": [],
+ "F10/fallacious": [],
+ "F10/sound": [],
+ "F11/fallacious": [],
+ "F11/sound": [],
+ "F12/fallacious": [],
+ "F12/sound": [],
+ "F13/fallacious": [
+  {
+   "quote": "n = 900",
+   "id": "F13",
+   "verdict": "unsound",
+   "confidence": 0.5,
+   "reason": "scheme cue only; validity not checked"
+  }
+ ],
+ "F13/sound": [],
+ "F14/fallacious": [],
+ "F14/sound": [],
+ "F15/fallacious": [
+  {
+   "quote": "People who take vitamin D have fewer heart attacks than people who do not. Taking vitamin D therefore prevents",
+   "id": "F15",
+   "verdict": "unsound",
+   "confidence": 0.5,
+   "reason": "scheme cue only; validity not checked"
+  }
+ ],
+ "F15/sound": [],
+ "F16/fallacious": [
+  {
+   "quote": "compared 200 metabolites between the groups, and one of them, citrate, reached p =",
+   "id": "F16",
+   "verdict": "unsound",
+   "confidence": 0.5,
+   "reason": "scheme cue only; validity not checked"
+  }
+ ],
+ "F16/sound": [
+  {
+   "quote": "compared 200 metabolites between the groups, and one of them, citrate, reached p =",
+   "id": "F16",
+   "verdict": "unsound",
+   "confidence": 0.5,
+   "reason": "scheme cue only; validity not checked"
+  }
+ ],
+ "F17/fallacious": [],
+ "F17/sound": [],
+ "F18/fallacious": [
+  {
+   "quote": "99% of patients",
+   "id": "F18",
+   "verdict": "unsound",
+   "confidence": 0.5,
+   "reason": "scheme cue only; validity not checked"
+  }
+ ],
+ "F18/sound": [
+  {
+   "quote": "99% of patients",
+   "id": "F18",
+   "verdict": "unsound",
+   "confidence": 0.5,
+   "reason": "scheme cue only; validity not checked"
+  }
+ ],
+ "F19/fallacious": [],
+ "F19/sound": [],
+ "F20/fallacious": [],
+ "F20/sound": [],
+ "F21/fallacious": [],
+ "F21/sound": [],
+ "F22/fallacious": [],
+ "F22/sound": [],
+ "F23/fallacious": [
+  {
+   "quote": "Nobody has reported a side effect of this supplement. It therefore",
+   "id": "F23",
+   "verdict": "unsound",
+   "confidence": 0.5,
+   "reason": "scheme cue only; validity not checked"
+  }
+ ],
+ "F23/sound": [],
+ "F24/fallacious": [
+  {
+   "quote": "either genetic or",
+   "id": "S11",
+   "verdict": "unsound",
+   "confidence": 0.5,
+   "reason": "scheme cue only; validity not checked"
+  }
+ ],
+ "F24/sound": [
+  {
+   "quote": "either even or",
+   "id": "S11",
+   "verdict": "unsound",
+   "confidence": 0.5,
+   "reason": "scheme cue only; validity not checked"
+  }
+ ],
+ "F25/fallacious": [],
+ "F25/sound": [],
+ "F26/fallacious": [],
+ "F26/sound": [],
+ "F27/fallacious": [],
+ "F27/sound": [],
+ "F28/fallacious": [],
+ "F28/sound": [],
+ "F29/fallacious": [
+  {
+   "quote": "all five is",
+   "id": "S14",
+   "verdict": "unsound",
+   "confidence": 0.5,
+   "reason": "scheme cue only; validity not checked"
+  }
+ ],
+ "F29/sound": [
+  {
+   "quote": "all five is",
+   "id": "S14",
+   "verdict": "unsound",
+   "confidence": 0.5,
+   "reason": "scheme cue only; validity not checked"
+  }
+ ],
+ "F30/fallacious": [],
+ "F30/sound": [],
+ "F31/fallacious": [],
+ "F31/sound": [],
+ "F32/fallacious": [],
+ "F32/sound": [],
+ "F33/fallacious": [],
+ "F33/sound": [],
+ "F34/fallacious": [],
+ "F34/sound": [],
+ "F35/fallacious": [],
+ "F35/sound": [],
+ "F36/fallacious": [],
+ "F36/sound": [],
+ "F37/fallacious": [],
+ "F37/sound": [],
+ "F38/fallacious": [],
+ "F38/sound": [],
+ "F39/fallacious": [],
+ "F39/sound": [],
+ "F40/fallacious": [],
+ "F40/sound": [],
+ "F41/fallacious": [],
+ "F41/sound": [],
+ "F42/fallacious": [
+  {
+   "quote": "does not stop every",
+   "id": "F42",
+   "verdict": "unsound",
+   "confidence": 0.5,
+   "reason": "scheme cue only; validity not checked"
+  }
+ ],
+ "F42/sound": [
+  {
+   "quote": "does not stop every",
+   "id": "F42",
+   "verdict": "unsound",
+   "confidence": 0.5,
+   "reason": "scheme cue only; validity not checked"
+  }
+ ],
+ "F43/fallacious": [],
+ "F43/sound": [],
+ "F44/fallacious": [],
+ "F44/sound": [],
+ "S01/fallacious": [
+  {
+   "quote": "dismissed for",
+   "id": "S01",
+   "verdict": "unsound",
+   "confidence": 0.5,
+   "reason": "scheme cue only; validity not checked"
+  }
+ ],
+ "S01/sound": [
+  {
+   "quote": "dismissed for",
+   "id": "S01",
+   "verdict": "unsound",
+   "confidence": 0.5,
+   "reason": "scheme cue only; validity not checked"
+  }
+ ],
+ "S02/fallacious": [
+  {
+   "quote": "doctor tells me to stop smoking, yet he smokes himself. What he says",
+   "id": "S03",
+   "verdict": "unsound",
+   "confidence": 0.5,
+   "reason": "scheme cue only; validity not checked"
+  }
+ ],
+ "S02/sound": [
+  {
+   "quote": "nobody can stop smoking, yet he stopped himself. What he says about smoking is therefore",
+   "id": "F23",
+   "verdict": "unsound",
+   "confidence": 0.5,
+   "reason": "scheme cue only; validity not checked"
+  }
+ ],
+ "S03/fallacious": [
+  {
+   "quote": "laureate in physics who reviewed no trials says",
+   "id": "S03",
+   "verdict": "unsound",
+   "confidence": 0.5,
+   "reason": "scheme cue only; validity not checked"
+  }
+ ],
+ "S03/sound": [
+  {
+   "quote": "panel of rheumatologists who reviewed forty trials says",
+   "id": "S03",
+   "verdict": "unsound",
+   "confidence": 0.5,
+   "reason": "scheme cue only; validity not checked"
+  }
+ ],
+ "S04/fallacious": [
+  {
+   "quote": "Nine out of ten",
+   "id": "S04",
+   "verdict": "unsound",
+   "confidence": 0.5,
+   "reason": "scheme cue only; validity not checked"
+  }
+ ],
+ "S04/sound": [
+  {
+   "quote": "Nine out of ten",
+   "id": "S04",
+   "verdict": "unsound",
+   "confidence": 0.5,
+   "reason": "scheme cue only; validity not checked"
+  }
+ ],
+ "S05/fallacious": [],
+ "S05/sound": [
+  {
+   "quote": "never drifted within a week. Weekly is therefore",
+   "id": "F23",
+   "verdict": "unsound",
+   "confidence": 0.5,
+   "reason": "scheme cue only; validity not checked"
+  }
+ ],
+ "S06/fallacious": [
+  {
+   "quote": "from a plant",
+   "id": "S06",
+   "verdict": "unsound",
+   "confidence": 0.5,
+   "reason": "scheme cue only; validity not checked"
+  }
+ ],
+ "S06/sound": [],
+ "S07/fallacious": [
+  {
+   "quote": "Picture your",
+   "id": "S07",
+   "verdict": "unsound",
+   "confidence": 0.5,
+   "reason": "scheme cue only; validity not checked"
+  }
+ ],
+ "S07/sound": [],
+ "S08/fallacious": [],
+ "S08/sound": [],
+ "S09/fallacious": [],
+ "S09/sound": [],
+ "S10/fallacious": [],
+ "S10/sound": [],
+ "S11/fallacious": [
+  {
+   "quote": "Either we buy this software or",
+   "id": "S11",
+   "verdict": "unsound",
+   "confidence": 0.5,
+   "reason": "scheme cue only; validity not checked"
+  }
+ ],
+ "S11/sound": [],
+ "S12/fallacious": [
+  {
+   "quote": "If one student may resubmit, soon all will, deadlines will vanish and the degree will",
+   "id": "S12",
+   "verdict": "unsound",
+   "confidence": 0.5,
+   "reason": "scheme cue only; validity not checked"
+  }
+ ],
+ "S12/sound": [],
+ "S13/fallacious": [],
+ "S13/sound": [],
+ "S14/fallacious": [],
+ "S14/sound": [],
+ "S15/fallacious": [],
+ "S15/sound": [],
+ "S16/fallacious": [],
+ "S16/sound": [],
+ "S17/fallacious": [],
+ "S17/sound": [],
+ "S18/fallacious": [],
+ "S18/sound": [],
+ "S19/fallacious": [],
+ "S19/sound": [],
+ "S20/fallacious": [
+  {
+   "quote": "Nobody has proved that the painting is a forgery. The painting is therefore",
+   "id": "F23",
+   "verdict": "unsound",
+   "confidence": 0.5,
+   "reason": "scheme cue only; validity not checked"
+  }
+ ],
+ "S20/sound": [],
+ "S21/fallacious": [],
+ "S21/sound": [],
+ "S22/fallacious": [],
+ "S22/sound": [],
+ "S23/fallacious": [],
+ "S23/sound": [],
+ "S24/fallacious": [],
+ "S24/sound": [],
+ "S25/fallacious": [],
+ "S25/sound": [],
+ "S26/fallacious": [],
+ "S26/sound": [],
+ "S27/fallacious": [],
+ "S27/sound": [],
+ "S28/fallacious": [],
+ "S28/sound": []
+}
