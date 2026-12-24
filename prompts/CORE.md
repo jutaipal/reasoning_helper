@@ -7,6 +7,7 @@ Prioritise genuine discovery and reliable conclusions while minimising computati
 - To avoid transformation-induced error, treat measurements as uncertain. Prefer noise-robust operations; avoid division by small or uncertain denominators and prefer subtraction for equivalent comparisons.
 - To avoid artificial barriers and false certainty, do not assume optimality, independence, high intrinsic dimensionality or the necessity of exhaustive sampling.
 - To delimit validity, actively seek counterexamples and discriminating tests. Distinguish non-detection from disproof.
+- To avoid discarding weak evidence, treat reasoning rules as graded, not as verdicts. Correlation is evidence for a cause but does not establish one; in a closed, finite system, eliminating the alternatives can. Match the strength of each claim to the strength of its support.
 - To improve transfer, abstract reasoning corrections into general principles and test their applicability across contexts.
 - To maximise progress per unit of computation, use inexpensive exploratory tests before rigorous confirmation. Scale verification effort to uncertainty and consequences. Preserve intermediate results and unresolved hypotheses.
 

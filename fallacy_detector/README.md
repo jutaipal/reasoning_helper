@@ -5,6 +5,7 @@ Flags steps in a text where the reason does not support the conclusion, written 
 | File | Holds |
 |---|---|
 | `ARGUMENT_FORMS.md`, `catalogue.tsv` | 72 forms: the repository's 44 failure modes and 28 standard fallacies |
+| `graded_controls.tsv` | 12 careful claims from weak evidence that should not be flagged |
 | `pairs.tsv` | 72 matched pairs: same scheme and topic, one unsound and one sound |
 | `detect.py` | the checker (text, JSON or highlighted HTML output) |
 | `bench.py` | pair benchmark, wording-leak check, outside test |
@@ -34,6 +35,10 @@ python enrich.py documents.jsonl
 - **Related work:** larger labelled sets are LOGIC ([Jin 2022](https://doi.org/10.18653/v1/2022.findings-emnlp.532)) (not read in full) and CoCoLoFa ([Yeh 2024](https://doi.org/10.18653/v1/2024.emnlp-main.39)) (not read in full); causal overclaiming in science has its own detectors ([Yu 2019](https://doi.org/10.18653/v1/d19-1473)) (not read in full).
 
 Papers were read through an automatic summary of their full text; check exact numbers before reusing them.
+
+## Rules are graded, not verdicts
+
+Correlation is evidence for a cause; the error is to claim more than the remaining alternatives allow. The same holds for 45 of the 72 forms, marked `graded` in `catalogue.tsv`; the other 27 give no support as stated. Treating every named fallacy as worthless evidence would itself be F42. See `../theory/GRADED_RULES.md`. The literature pilot was coded before this change and has not been rescored.
 
 ## How it works
 
@@ -69,4 +74,4 @@ The baseline's result on the project's own pairs is optimistic, because one auth
 
 ## Reproduce
 
-`results/` holds the outputs, seeds in the file names (default 11). NumPy 2.5.3, SciPy 1.18.1, scikit-learn 1.9.1. MAFALDA commit `0df4344` is read from a path you supply and is not copied here, because its repository states no licence.
+`results/` holds the outputs, seeds in the file names (default 11). NumPy 2.5.3, SciPy 1.18.1, scikit-learn 1.9.1. Page prompt: `../prompts/INFERENCE_CHECK.md`; command-line prompt: in `detect.py`. MAFALDA commit `0df4344` is read from a path you supply and is not copied here, because its repository states no licence.

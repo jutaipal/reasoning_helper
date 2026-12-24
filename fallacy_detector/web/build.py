@@ -1,10 +1,14 @@
-"""Write index.html from template.html, ../catalogue.tsv and ../pairs.tsv."""
-import csv, json
+"""Write index.html from template.html, ../../prompts/INFERENCE_CHECK.md and the TSV files in .."""
+import csv, hashlib, json
 from pathlib import Path
 H = Path(__file__).resolve().parent
 rows = lambda n: list(csv.DictReader((H.parent / n).open(encoding="utf-8", newline=""), delimiter="\t"))
 js = lambda x: json.dumps(x, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
-cat = {r["id"]: {"name": r["name"], "from": r["from"], "to": r["to"], "when": r["sound_when"], "eq": r["standard_equivalent"][:1]} for r in rows("catalogue.tsv")}
+cat = {r["id"]: {"name": r["name"], "from": r["from"], "to": r["to"], "when": r["sound_when"], "eq": r["standard_equivalent"][:1], "sup": r["support"]} for r in rows("catalogue.tsv")}
 t = (H / "template.html").read_text(encoding="utf-8")
-assert t.count("__CAT__") == t.count("__PAIRS__") == 1
+prompt = (H.parents[1] / "prompts" / "INFERENCE_CHECK.md").read_text(encoding="utf-8").strip()
+assert prompt.count("{{FORMS}}") == prompt.count("{{PASSAGES}}") == 1
+assert all(t.count(k) == 1 for k in ("__CAT__", "__PAIRS__", "__PROMPT__", "__VERSION__", "__GRADED__"))
+t = (t.replace("__PROMPT__", js(prompt)).replace("__VERSION__", js(hashlib.sha256((prompt + js(cat)).encode()).hexdigest()[:8]))
+     .replace("__GRADED__", js([r["sound"] for r in rows("graded_controls.tsv")])))
 (H / "index.html").write_text(t.replace("__CAT__", js(cat)).replace("__PAIRS__", js([[r["id"], r["fallacious"], r["sound"]] for r in rows("pairs.tsv")])), encoding="utf-8")

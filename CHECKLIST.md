@@ -9,6 +9,7 @@ Use only the relevant section; scale review to the downstream consequence.
 - Have we mistaken insufficient power or non-significance for disproof, or assumed an untested trade-off is necessary?
 - Is assumed mechanism complexity justified by independent information sources rather than measured dimensions or possible interactions?
 - Could a sparse, modular or low-dimensional mechanism explain a high-dimensional problem? Would randomised simultaneous perturbations reveal interactions missed by a one-variable-at-a-time screen? Compare coverage and identification under equal budgets.
+- Has weak evidence, such as a correlation, been dismissed as no evidence because it matches a named fallacy? Use it to rank candidates.
 - Are unusual candidates retained as unresolved rather than discarded on plausibility alone? Can a later agent recover the candidate inventory?
 
 - Could noisy individual observations or incomplete sampling still yield a precise aggregate? Would labels identifying shared objects improve inference without more observations?
@@ -16,6 +17,7 @@ Use only the relevant section; scale review to the downstream consequence.
 ## Higher: avoid unsupported acceptance
 
 - Is the claim measurement, association, prediction, causation or mechanism? Does the evidence identify it?
+- Is the claim stronger than its support? For a cause inferred from a correlation, which alternatives remain, and is the list closed?
 - Verify both implication directions, quantifier scope, joint probabilities, base rates, sensitivity and specificity.
 - Check selection, aggregation, independent sampling, multiple testing, causal confounders, leakage and valid permutation/null design.
 - What structure is imposed by conditioning, matching, alignment, labels or model architecture? Apply the identical analysis to a mechanism-free matched null, including adaptive selection where necessary.

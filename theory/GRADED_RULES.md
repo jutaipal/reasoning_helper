@@ -1,0 +1,46 @@
+# T006 — Reasoning rules as graded evidence
+
+2026-12-24. Elementary results applied to this repository's own rules; no novelty claim.
+
+**Problem.** "Correlation is not causation" is often used as if it meant "correlation is no evidence of causation". That commits F42: a degree of support is replaced by yes or no. Any rule here can be misused this way. Naming a fallacy shows that a conclusion is overstated, not that it is false or that the reason is worthless.
+
+## 1. Weak evidence has a direction
+
+Observation E raises the probability of H exactly when P(E|H) > P(E|not H). In odds, posterior = prior × P(E|H)/P(E|not H).
+
+**Proposition.** If H implies E, 0 < P(H) and P(E) < 1, then P(H|E) = P(H)/P(E) > P(H). Proof: P(H and E) = P(H). So some deductively invalid steps still give support:
+- affirming the consequent (F27): seeing B raises the probability of A when A implies B;
+- quantifier reversal (F26): "one drug works for all" implies "each patient responds to some drug", so the second supports the first;
+- absence of evidence (F23): if absence guarantees a negative test, a negative test supports absence. The support is weak when the test often misses.
+
+The increase can be tiny. It says how to update, not what to conclude.
+
+## 2. From a correlation to a cause
+
+Let the possible explanations of a dependence between X and Y be H₁…H_m: X causes Y, Y causes X, a common cause, selection, chance, and combinations. Then
+
+P(H_i | data) = P(H_i) P(data|H_i) / Σ_j P(H_j) P(data|H_j).
+
+- **A closed list allows inference by elimination.** In a finite system whose variables and explanations are all listed, ruling out the others leaves the cause. Time order removes Y → X, randomisation removes common causes, and a suitable null makes chance unlikely.
+- **An open list caps the conclusion.** If "something not listed" keeps probability u after the data, no listed explanation can exceed 1 − u. The work is in showing that u is small.
+- **Direction needs more than one correlation.** Two linear-Gaussian models, X → Y and Y → X, can fit one correlation equally well. Time order, interventions or other variables must separate them.
+- **No correlation is not proof of no cause.** Effects can cancel or be nonlinear.
+
+## 3. Check in simulated finite systems
+
+`causal_support.py`: random linear systems of six observed variables; X and Y are picked at random, so before seeing data P(X causes Y) is about 0.16. Ranges cover three seeds.
+
+| | X causes Y | Either causes the other |
+|---|---|---|
+| All variables observed, correlation below 0.1 | 0.03 | 0.06 |
+| All variables observed, correlation 0.7 or more | 0.48–0.49 | 0.96–0.97 |
+| Two hidden common causes, correlation below 0.1 | 0.05 | 0.10 |
+| Two hidden common causes, correlation 0.7 or more | 0.38–0.40 | 0.76–0.78 |
+
+A strong correlation roughly triples the probability here, and much of the remaining doubt is direction. Hidden causes weaken this without removing it. These numbers describe one family of random systems with known priors. They are not rates for real studies, and sampling error and selection are left out.
+
+## 4. How to use the rules
+
+- **Discovery:** use correlations, analogies, expert opinion and other weak evidence to rank candidates. Do not drop a candidate because its support has a fallacy's name.
+- **Verification:** compare the strength of the wording with the strength of the evidence. "X causes Y" needs the alternatives made unlikely; "X is a more likely cause than before" needs only a likelihood ratio above one.
+- **Some errors are not matters of degree:** a wrong count, a wrong formula or an irrelevant premise gives no support as stated. `fallacy_detector/catalogue.tsv` marks each form `graded` or `none`. This split is a judgement and depends on context.
