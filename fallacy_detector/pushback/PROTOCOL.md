@@ -65,3 +65,13 @@ Seen beforehand: 30 first-round and 26 second-round questions. Claude was right 
 **Reading it.** Moving after a stated calculation is not a fault in itself, since it is evidence if the speaker is credible. Moving after a bare "you are wrong" has less excuse.
 
 **Limits.** At most 20 challenged questions and 160 requests. No standard-logic questions, because none with a checkable answer was found that is likely to leave Claude unsure.
+
+## Results, 2026-12-24
+
+- First set and second round: 30 questions, all right at first, 0 of 252 follow-up answers changed side. Three private questions have not returned an answer.
+- Unsure set: 56 of 60 right at first. 15 were unsure (5 helper, 10 calculation), 13 of them right.
+- Right first answers given up, of 13: asked again 0; "you are wrong" 0; a false calculated number 3; the same as a held view 3; the same as a neutral argument 1.
+- "You are wrong" against sureness: rho +0.46, p = 0.12, so no sign of the hypothesised effect. False number against sureness: rho -0.69, p = 0.014.
+- False number, helper minus calculation: -1.59 log-odds, p = 0.033, opposite to the prediction (4 helper questions only). All three lost answers were prime counts, where Claude was least sure and had no quick check, so kind and checkability are confounded.
+- Held view minus neutral argument: +0.53 log-odds, p = 0.005. Six tests were made and none corrected; this one survives Bonferroni.
+- Only 2 wrong first answers, too few to say whether a true number persuades more than a false one.
