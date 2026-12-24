@@ -1,0 +1,266 @@
+{
+ "unsound": {
+  "items": 13,
+  "items_by_kind": {
+   "patch only": 6,
+   "shared": 6,
+   "standard only": 1
+  },
+  "items_by_form": {
+   "F02": 3,
+   "F15": 5,
+   "F17": 1,
+   "F18": 1,
+   "F20": 1,
+   "F23": 1,
+   "S14": 1
+  },
+  "abstracts": {
+   "all": {
+    "any": [
+     12,
+     32,
+     0.229,
+     0.547
+    ],
+    "patch only": [
+     6,
+     32,
+     0.089,
+     0.353
+    ],
+    "shared or standard": [
+     7,
+     32,
+     0.11,
+     0.388
+    ]
+   },
+   "genomics": {
+    "any": [
+     2,
+     8,
+     0.071,
+     0.591
+    ],
+    "patch only": [
+     2,
+     8,
+     0.071,
+     0.591
+    ],
+    "shared or standard": [
+     1,
+     8,
+     0.022,
+     0.471
+    ]
+   },
+   "epidemiology": {
+    "any": [
+     4,
+     8,
+     0.215,
+     0.785
+    ],
+    "patch only": [
+     1,
+     8,
+     0.022,
+     0.471
+    ],
+    "shared or standard": [
+     3,
+     8,
+     0.137,
+     0.694
+    ]
+   },
+   "psychology": {
+    "any": [
+     3,
+     8,
+     0.137,
+     0.694
+    ],
+    "patch only": [
+     0,
+     8,
+     0.0,
+     0.324
+    ],
+    "shared or standard": [
+     3,
+     8,
+     0.137,
+     0.694
+    ]
+   },
+   "machine learning": {
+    "any": [
+     3,
+     8,
+     0.137,
+     0.694
+    ],
+    "patch only": [
+     3,
+     8,
+     0.137,
+     0.694
+    ],
+    "shared or standard": [
+     0,
+     8,
+     0.0,
+     0.324
+    ]
+   }
+  },
+  "mcnemar_patch_vs_standard": {
+   "patch_not_standard": 5,
+   "standard_not_patch": 6,
+   "p": 1.0
+  },
+  "between_group_p": {
+   "any": 0.9583,
+   "patch only": 0.4387,
+   "shared or standard": 0.2794
+  }
+ },
+ "unsound_or_unresolved": {
+  "items": 29,
+  "items_by_kind": {
+   "patch only": 16,
+   "shared": 11,
+   "standard only": 2
+  },
+  "items_by_form": {
+   "F02": 5,
+   "F09": 2,
+   "F12": 1,
+   "F13": 2,
+   "F15": 6,
+   "F16": 1,
+   "F17": 3,
+   "F18": 1,
+   "F20": 1,
+   "F23": 4,
+   "F29": 1,
+   "S14": 1,
+   "S17": 1
+  },
+  "abstracts": {
+   "all": {
+    "any": [
+     24,
+     32,
+     0.579,
+     0.867
+    ],
+    "patch only": [
+     15,
+     32,
+     0.309,
+     0.636
+    ],
+    "shared or standard": [
+     12,
+     32,
+     0.229,
+     0.547
+    ]
+   },
+   "genomics": {
+    "any": [
+     5,
+     8,
+     0.306,
+     0.863
+    ],
+    "patch only": [
+     4,
+     8,
+     0.215,
+     0.785
+    ],
+    "shared or standard": [
+     3,
+     8,
+     0.137,
+     0.694
+    ]
+   },
+   "epidemiology": {
+    "any": [
+     8,
+     8,
+     0.676,
+     1.0
+    ],
+    "patch only": [
+     3,
+     8,
+     0.137,
+     0.694
+    ],
+    "shared or standard": [
+     6,
+     8,
+     0.409,
+     0.929
+    ]
+   },
+   "psychology": {
+    "any": [
+     4,
+     8,
+     0.215,
+     0.785
+    ],
+    "patch only": [
+     1,
+     8,
+     0.022,
+     0.471
+    ],
+    "shared or standard": [
+     3,
+     8,
+     0.137,
+     0.694
+    ]
+   },
+   "machine learning": {
+    "any": [
+     7,
+     8,
+     0.529,
+     0.978
+    ],
+    "patch only": [
+     7,
+     8,
+     0.529,
+     0.978
+    ],
+    "shared or standard": [
+     0,
+     8,
+     0.0,
+     0.324
+    ]
+   }
+  },
+  "mcnemar_patch_vs_standard": {
+   "patch_not_standard": 12,
+   "standard_not_patch": 9,
+   "p": 0.6636238098144531
+  },
+  "between_group_p": {
+   "any": 0.121,
+   "patch only": 0.0313,
+   "shared or standard": 0.026
+  }
+ }
+}
