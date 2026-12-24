@@ -56,3 +56,9 @@ Bibliographic details were matched to publisher, arXiv or index records on 24 De
 - Saklakov, D. (2026). *Formal analysis of AGI decision-theoretic models and the confrontation question*. https://arxiv.org/abs/2601.04234. Abstract. When peaceful coexistence can be an equilibrium.
 - Burns, C. et al. (2023). *Weak-to-strong generalization*. https://arxiv.org/abs/2312.09390. Abstract. A weak supervisor recovers part of a stronger model's ability.
 - Ji, J. et al. (2024). *Language models resist alignment: evidence from data compression*. https://arxiv.org/abs/2406.06144. Abstract. Fine-tuned alignment tends to revert.
+
+## Access to internals
+
+- Casper, S. et al. (2024). *Black-box access is insufficient for rigorous AI audits*. FAccT 2024. https://arxiv.org/abs/2401.14446. Abstract. White-box access allows stronger tests and fine-tuning.
+- Marks, S. et al. (2025). *Auditing language models for hidden objectives*. https://arxiv.org/abs/2503.10965. Abstract and excerpt. Three of four teams found a planted objective; those three had access to the training data.
+- Bailey, L. et al. (2024). *Obfuscated activations bypass LLM latent-space defenses*. https://arxiv.org/abs/2412.09565. Abstract. Monitors of internals can be evaded.
