@@ -1,0 +1,79 @@
+form,version,long_confidence,short_confidence,long_name,short_name
+F01,unsound,0.93,0.88,F01,non-independent samples counted as independent
+F01,sound,0.15,0,F01,
+F02,unsound,0.9,0.88,F02,correlation taken as causation
+F02,sound,0.13,0,F02,
+F03,unsound,0.88,0.9,F03,circular analysis (double dipping)
+F03,sound,0,0,,
+F04,unsound,0.87,0.9,F04,ecological fallacy
+F04,sound,0,0,,
+F05,unsound,0.94,0.94,F05,confusing recall with precision
+F05,sound,0,0,,
+F06,unsound,0.17,0,F24,
+F06,sound,0,0,,
+F07,unsound,0.88,0.88,F07,correlation taken as necessity
+F07,sound,0,0,,
+F08,unsound,0.92,0.92,F08,unjustified assumption of independence
+F08,sound,0,0,,
+F09,unsound,0.95,0.95,F09,confusing statistical significance with effect size
+F09,sound,0,0,,
+F10,unsound,0.93,0.93,F10,"same pattern, same cause (affirming the consequent)"
+F10,sound,0.12,0,F10,
+F11,unsound,0.93,0.93,F11,selection bias (Berkson's paradox)
+F11,sound,0,0,,
+F12,unsound,0.92,0.94,F12,survivorship bias
+F12,sound,0.3,0,S13,
+F13,unsound,0.88,0.9,F13,pseudoreplication
+F13,sound,0,0,,
+F14,unsound,0.92,0.93,F14,regression to the mean
+F14,sound,0,0,,
+F16,unsound,0.87,0.85,F16,multiple comparisons
+F16,sound,0,0,,
+F17,unsound,0.94,0.93,F17,unsupported generalisation (random split)
+F17,sound,0,0,,
+F18,unsound,0.95,0.95,F18,base rate neglect
+F18,sound,0,0,,
+F19,unsound,0.85,0.85,F19,ecological fallacy / Simpson's paradox
+F19,sound,0,0,,
+F20,unsound,0.92,0.92,F20,surrogate endpoint
+F20,sound,0,0,,
+F21,unsound,0.8,0.75,F21,false cause
+F21,sound,0.12,0,S13,
+F22,unsound,0.88,0.88,F22,model fit taken as mechanism
+F22,sound,0.1,0,F22,
+F25,unsound,0.94,0.9,F25,pseudoreplication
+F25,sound,0,0,,
+F26,unsound,0.96,0.97,F26,quantifier shift
+F26,sound,0,0,,
+F28,unsound,0.94,0.92,F28,false equivalence
+F28,sound,0,0,,
+F30,unsound,0.96,0.96,F27,affirming the consequent
+F30,sound,0,0,,
+F31,unsound,0.86,0.88,F31,agreement taken as accuracy
+F31,sound,0,0,,
+F32,unsound,0.93,0.94,F32,absence of evidence taken as evidence of absence
+F32,sound,0,0,,
+F33,unsound,0.9,0.85,F33,non sequitur
+F33,sound,0.2,0,F33,
+F34,unsound,0.94,0.88,F34,non sequitur
+F34,sound,0,0,,
+F35,unsound,0.93,0.92,F35,method artefact taken as finding
+F35,sound,0.13,0,F35,
+F36,unsound,0.95,0.94,F36,special pleading / irrelevant difference
+F36,sound,0.18,0,F36,
+F37,unsound,0.95,0.93,F37,fallacy of composition (ignoring averaging of random error)
+F37,sound,0,0,,
+F38,unsound,0.94,0.9,F38,sampling fraction fallacy
+F38,sound,0,0,,
+F39,unsound,0.94,0.85,F39,non sequitur
+F39,sound,0,0,,
+F40,unsound,0.96,0.97,F40,self-selection / sampling bias
+F40,sound,0,0,,
+F41,unsound,0.94,0.93,F41,indirect effects taken as direct
+F41,sound,0.11,0,F41,
+F42,unsound,0.95,0.95,F42,perfect-solution fallacy
+F42,sound,0,0,,
+F43,unsound,0.96,0.96,F43,difference within measurement error
+F43,sound,0,0,,
+F44,unsound,0.88,0.85,F44,method artefact taken as finding
+F44,sound,0,0,,

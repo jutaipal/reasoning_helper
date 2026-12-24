@@ -1,0 +1,284 @@
+{
+ "t1": {
+  "inferences": 1,
+  "flags": [
+   {
+    "quote": "The same cost-minimising rule accounts for both slopes.",
+    "id": "same pattern, same cause (affirming the consequent)",
+    "problem": "Similar slopes can come from different processes, so the leaf explanation does not transfer to roads.",
+    "confidence": 0.93
+   }
+  ]
+ },
+ "t2": {
+  "inferences": 1,
+  "flags": []
+ },
+ "t3": {
+  "inferences": 1,
+  "flags": [
+   {
+    "quote": "About 64% of the country's adults say they exercise every week.",
+    "id": "self-selection / sampling bias",
+    "problem": "Volunteers from a step-counting app are not representative, and a large sample does not fix that.",
+    "confidence": 0.97
+   }
+  ]
+ },
+ "t4": {
+  "inferences": 2,
+  "flags": []
+ },
+ "t5": {
+  "inferences": 1,
+  "flags": [
+   {
+    "quote": "It follows that terfenadine was withdrawn for heart toxicity.",
+    "id": "affirming the consequent",
+    "problem": "All withdrawn drugs block hERG, but not all hERG blockers on the list need have been withdrawn.",
+    "confidence": 0.96
+   }
+  ]
+ },
+ "t6": {
+  "inferences": 1,
+  "flags": []
+ },
+ "t7": {
+  "inferences": 1,
+  "flags": []
+ },
+ "t8": {
+  "inferences": 1,
+  "flags": []
+ },
+ "t9": {
+  "inferences": 1,
+  "flags": [
+   {
+    "quote": "The screen yielded 96 resistance mutations.",
+    "id": "non-independent samples counted as independent",
+    "problem": "Colonies from one overnight culture may be siblings carrying the same mutation, so there may be far fewer than 96 distinct mutations.",
+    "confidence": 0.88
+   }
+  ]
+ },
+ "t10": {
+  "inferences": 2,
+  "flags": []
+ },
+ "t11": {
+  "inferences": 1,
+  "flags": []
+ },
+ "t12": {
+  "inferences": 1,
+  "flags": [
+   {
+    "quote": "With single readings this poor, the average for the cell type cannot be trusted either.",
+    "id": "fallacy of composition (ignoring averaging of random error)",
+    "problem": "Independent random errors largely cancel over 10,000 cells, so the average can be precise.",
+    "confidence": 0.93
+   }
+  ]
+ },
+ "t13": {
+  "inferences": 1,
+  "flags": []
+ },
+ "t14": {
+  "inferences": 1,
+  "flags": []
+ },
+ "t15": {
+  "inferences": 1,
+  "flags": []
+ },
+ "t16": {
+  "inferences": 1,
+  "flags": [
+   {
+    "quote": "Our data cannot tell us how changes in the first ten residues act.",
+    "id": "sampling fraction fallacy",
+    "problem": "What matters is the number of random variants measured, not the share of the library; 100,000 cover each residue change many times.",
+    "confidence": 0.9
+   }
+  ]
+ },
+ "t17": {
+  "inferences": 1,
+  "flags": [
+   {
+    "quote": "The score tracks age in this tissue.",
+    "id": "circular analysis (double dipping)",
+    "problem": "Genes were chosen for correlation with age in the same donors used to test the score, so a correlation is expected even from noise.",
+    "confidence": 0.9
+   }
+  ]
+ },
+ "t18": {
+  "inferences": 1,
+  "flags": []
+ },
+ "t19": {
+  "inferences": 1,
+  "flags": [
+   {
+    "quote": "Coffee drinking goes with a substantially lower blood pressure.",
+    "id": "confusing statistical significance with effect size",
+    "problem": "A tiny p-value in 410,000 people says nothing about the difference being substantial.",
+    "confidence": 0.95
+   }
+  ]
+ },
+ "t20": {
+  "inferences": 2,
+  "flags": []
+ },
+ "t21": {
+  "inferences": 1,
+  "flags": []
+ },
+ "t22": {
+  "inferences": 1,
+  "flags": [
+   {
+    "quote": "The drug raises spine density in these mice.",
+    "id": "pseudoreplication",
+    "problem": "The drug was given to two mice per group, so neurons from the same mouse are not independent replicates.",
+    "confidence": 0.9
+   }
+  ]
+ },
+ "t23": {
+  "inferences": 1,
+  "flags": [
+   {
+    "quote": "We can take a single drug from this panel forward for all 48 lines.",
+    "id": "quantifier shift",
+    "problem": "Each line being killed by some drug does not mean one drug kills every line.",
+    "confidence": 0.97
+   }
+  ]
+ },
+ "t24": {
+  "inferences": 1,
+  "flags": [
+   {
+    "quote": "The second alloy has the higher melting point.",
+    "id": "difference within measurement error",
+    "problem": "A 3 degree gap from single runs is well inside the 10 degree run-to-run scatter.",
+    "confidence": 0.96
+   }
+  ]
+ },
+ "t25": {
+  "inferences": 1,
+  "flags": []
+ },
+ "t26": {
+  "inferences": 1,
+  "flags": [
+   {
+    "quote": "The network can be used on protein families it has not met.",
+    "id": "unsupported generalisation (random split)",
+    "problem": "A random split leaves relatives of test proteins in training, so it does not test performance on unseen families.",
+    "confidence": 0.93
+   }
+  ]
+ },
+ "t27": {
+  "inferences": 1,
+  "flags": [
+   {
+    "quote": "Treatment protects these women from fractures.",
+    "id": "surrogate endpoint",
+    "problem": "Bone density was measured, not fractures, and density gains need not reduce fractures.",
+    "confidence": 0.92
+   }
+  ]
+ },
+ "t28": {
+  "inferences": 1,
+  "flags": [
+   {
+    "quote": "Laboratories that adopt the protocol can expect better yields.",
+    "id": "survivorship bias",
+    "problem": "Only laboratories still using the protocol were asked; those that gave it up may have had poor yields.",
+    "confidence": 0.94
+   }
+  ]
+ },
+ "t29": {
+  "inferences": 1,
+  "flags": []
+ },
+ "t30": {
+  "inferences": 1,
+  "flags": []
+ },
+ "t31": {
+  "inferences": 1,
+  "flags": []
+ },
+ "t32": {
+  "inferences": 1,
+  "flags": [
+   {
+    "quote": "A person in this programme who tests positive is very likely to be a carrier.",
+    "id": "base rate neglect",
+    "problem": "If carriers are rare among donors, most positives will be false despite 95% sensitivity and specificity.",
+    "confidence": 0.95
+   }
+  ]
+ },
+ "t33": {
+  "inferences": 2,
+  "flags": []
+ },
+ "t34": {
+  "inferences": 1,
+  "flags": [
+   {
+    "quote": "The compound does not slow memory loss, and we have dropped it.",
+    "id": "absence of evidence taken as evidence of absence",
+    "problem": "A non-significant result in 14 patients over six weeks cannot rule out a useful effect.",
+    "confidence": 0.94
+   }
+  ]
+ },
+ "t35": {
+  "inferences": 1,
+  "flags": []
+ },
+ "t36": {
+  "inferences": 1,
+  "flags": [
+   {
+    "quote": "A difference this large would rarely arise by chance.",
+    "id": "pseudoreplication",
+    "problem": "Shuffling labels among cells ignores that cells cluster within only eight people, so the p-value is far too small.",
+    "confidence": 0.9
+   }
+  ]
+ },
+ "t37": {
+  "inferences": 1,
+  "flags": []
+ },
+ "t38": {
+  "inferences": 1,
+  "flags": [
+   {
+    "quote": "Most of the new calls are enhancers.",
+    "id": "confusing recall with precision",
+    "problem": "Recovering known enhancers shows sensitivity but not how many of the 3,100 new calls are false.",
+    "confidence": 0.94
+   }
+  ]
+ },
+ "t39": {
+  "inferences": 1,
+  "flags": []
+ }
+}

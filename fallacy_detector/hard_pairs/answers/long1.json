@@ -1,0 +1,388 @@
+{
+ "t1": {
+  "inferences": 1,
+  "flags": [
+   {
+    "quote": "KLF5 opens this set of regions during differentiation",
+    "id": "F02",
+    "problem": "Motif enrichment and rising transcript are correlations and do not show that KLF5 opens the regions.",
+    "defence": "The enrichment is strong, specific to opening regions and matched in time by KLF5 expression.",
+    "severity": "major",
+    "fix": "KLF5 is a candidate for opening this set of regions during differentiation",
+    "confidence": 0.9
+   }
+  ]
+ },
+ "t2": {
+  "inferences": 1,
+  "flags": []
+ },
+ "t3": {
+  "inferences": 1,
+  "flags": [
+   {
+    "quote": "Speed in this enzyme cannot be raised without giving up stability",
+    "id": "F07",
+    "problem": "A trade-off among natural variants does not show that no variant could be both faster and as stable.",
+    "defence": "The correlation is strong and the ten fastest variants show no exceptions.",
+    "severity": "major",
+    "fix": "Among these natural variants, higher speed went with lower stability",
+    "confidence": 0.88
+   }
+  ]
+ },
+ "t4": {
+  "inferences": 1,
+  "flags": [
+   {
+    "quote": "The vaccine does not give useful protection against infection",
+    "id": "F42",
+    "problem": "Infections fell by about 60%, so incomplete protection is treated as no protection.",
+    "defence": "Vaccinated people still caught and passed on the disease, and 'useful' is a judgement.",
+    "severity": "major",
+    "fix": "The vaccine gives substantial but incomplete protection against infection",
+    "confidence": 0.95
+   }
+  ]
+ },
+ "t5": {
+  "inferences": 1,
+  "flags": [
+   {
+    "quote": "Within a school, pupils who do more homework tend to get higher marks",
+    "id": "F19",
+    "problem": "The trend was estimated across the pooled sample and could come from differences between schools.",
+    "defence": "The sample is large, the trend is precise and the claim says only 'tend to'.",
+    "severity": "major",
+    "fix": "Across the whole sample, pupils who do more homework tend to get higher marks",
+    "confidence": 0.85
+   }
+  ]
+ },
+ "t6": {
+  "inferences": 1,
+  "flags": []
+ },
+ "t7": {
+  "inferences": 1,
+  "flags": [
+   {
+    "quote": "The screen yielded 96 resistance mutations",
+    "id": "F01",
+    "problem": "Colonies from one culture may share ancestry, and an altered position was not shown to cause resistance.",
+    "defence": "Each colony had a different altered position in the target gene, so none is a duplicate.",
+    "severity": "minor",
+    "fix": "The screen yielded 96 distinct target-gene mutations in resistant colonies",
+    "confidence": 0.15
+   }
+  ]
+ },
+ "t8": {
+  "inferences": 1,
+  "flags": [
+   {
+    "quote": "The same cost-minimising rule accounts for both slopes",
+    "id": "F10",
+    "problem": "Matching slopes might arise from other rules as well.",
+    "defence": "The rule was derived separately for each system with its own costs and predicted each slope.",
+    "severity": "minor",
+    "fix": "The same cost-minimising rule predicts both slopes",
+    "confidence": 0.12
+   }
+  ]
+ },
+ "t9": {
+  "inferences": 1,
+  "flags": [
+   {
+    "quote": "Patients with this condition carry less Akkermansia",
+    "id": "F16",
+    "problem": "One p-value of 0.004 among 180 genera tested is expected by chance, and no correction is reported.",
+    "defence": "Controls were matched and the p-value is well below 0.05.",
+    "severity": "major",
+    "fix": "Akkermansia was lower in these patients, but this needs correction for 180 tests and replication",
+    "confidence": 0.87
+   }
+  ]
+ },
+ "t10": {
+  "inferences": 1,
+  "flags": [
+   {
+    "quote": "Children who live near green space have less asthma",
+    "id": "F04",
+    "problem": "A district-level association does not show that the individual children near green space have less asthma.",
+    "defence": "The pattern was adjusted for income and held in four survey years.",
+    "severity": "major",
+    "fix": "Districts with more green space have lower rates of childhood asthma",
+    "confidence": 0.87
+   }
+  ]
+ },
+ "t11": {
+  "inferences": 1,
+  "flags": [
+   {
+    "quote": "The regulator acts directly on more than a thousand genes",
+    "id": "F41",
+    "problem": "Changes two days after removal include indirect downstream effects.",
+    "defence": "Removal was a direct intervention, so the changes do depend on the regulator.",
+    "severity": "major",
+    "fix": "Removing the regulator affects, directly or indirectly, more than a thousand genes",
+    "confidence": 0.94
+   }
+  ]
+ },
+ "t12": {
+  "inferences": 1,
+  "flags": []
+ },
+ "t13": {
+  "inferences": 1,
+  "flags": []
+ },
+ "t14": {
+  "inferences": 1,
+  "flags": [
+   {
+    "quote": "The sessions reduced anxiety",
+    "id": "F14",
+    "problem": "Children chosen for extreme scores would be expected to score lower on retest, and there was no untreated group.",
+    "defence": "The fall was large and significant, and every child attended.",
+    "severity": "major",
+    "fix": "Anxiety scores fell over the period of the sessions; a control group is needed to tell whether the sessions caused it",
+    "confidence": 0.92
+   }
+  ]
+ },
+ "t15": {
+  "inferences": 1,
+  "flags": [
+   {
+    "quote": "The folder letters are of no use for teaching a model which scans belong together",
+    "id": "F39",
+    "problem": "Scans were grouped by appearance, so the letters show which belong together even though their meanings are unknown.",
+    "defence": "The meanings of the letters are unrecorded and too costly to recover.",
+    "severity": "major",
+    "fix": "The folder letters can show which scans were grouped together, though not what the groups mean",
+    "confidence": 0.94
+   }
+  ]
+ },
+ "t16": {
+  "inferences": 2,
+  "flags": []
+ },
+ "t17": {
+  "inferences": 1,
+  "flags": []
+ },
+ "t18": {
+  "inferences": 1,
+  "flags": [
+   {
+    "quote": "Using both swabs leaves about a 1% chance of missing an infection",
+    "id": "F08",
+    "problem": "Multiplying 10% by 10% assumes independent misses, but the swabs shared a visit and a plate.",
+    "defence": "The claim says 'about', and a second swab can only help.",
+    "severity": "major",
+    "fix": "Using both swabs leaves at most a 10% chance of missing an infection, and 1% only if misses are independent",
+    "confidence": 0.92
+   }
+  ]
+ },
+ "t19": {
+  "inferences": 1,
+  "flags": []
+ },
+ "t20": {
+  "inferences": 1,
+  "flags": [
+   {
+    "quote": "In this town, people with a hip fracture are less likely to have pneumonia",
+    "id": "F11",
+    "problem": "Everyone studied was admitted for one or both conditions, which creates a negative association by selection.",
+    "defence": "The sample is large and the interval excludes no association.",
+    "severity": "major",
+    "fix": "Among residents admitted for either condition, those with a hip fracture had lower odds of pneumonia",
+    "confidence": 0.93
+   }
+  ]
+ },
+ "t21": {
+  "inferences": 1,
+  "flags": [
+   {
+    "quote": "The labels are accurate enough to serve as the reference for our model",
+    "id": "F31",
+    "problem": "Agreement among radiologists with the same training may reflect shared errors, not accuracy.",
+    "defence": "The readers are experts and agreed on 96% of scans.",
+    "severity": "major",
+    "fix": "The labels are consistent between readers; their accuracy needs an independent check such as biopsy",
+    "confidence": 0.86
+   }
+  ]
+ },
+ "t22": {
+  "inferences": 1,
+  "flags": [
+   {
+    "quote": "Silt drove the fish away",
+    "id": "F21",
+    "problem": "Other effects of dredging, such as noise, or fish deaths were not excluded.",
+    "defence": "Timing, recovery after the work, silt on gills and a known mechanism all point to silt.",
+    "severity": "major",
+    "fix": "Silt may have driven the fish away",
+    "confidence": 0.8
+   }
+  ]
+ },
+ "t23": {
+  "inferences": 1,
+  "flags": []
+ },
+ "t24": {
+  "inferences": 1,
+  "flags": []
+ },
+ "t25": {
+  "inferences": 1,
+  "flags": []
+ },
+ "t26": {
+  "inferences": 1,
+  "flags": []
+ },
+ "t27": {
+  "inferences": 1,
+  "flags": []
+ },
+ "t28": {
+  "inferences": 1,
+  "flags": [
+   {
+    "quote": "Patients with this disease fall into four natural groups",
+    "id": "F35",
+    "problem": "K-means with k = 4 always returns four clusters, and the separation was judged on the markers used to form them.",
+    "defence": "The clusters separate cleanly and most markers differ between them.",
+    "severity": "major",
+    "fix": "K-means with k = 4 divided the patients into four clusters, whose reality needs independent testing",
+    "confidence": 0.93
+   }
+  ]
+ },
+ "t29": {
+  "inferences": 1,
+  "flags": [
+   {
+    "quote": "Laboratories that adopt the protocol can expect better yields",
+    "id": "S13",
+    "problem": "Yields may have risen with time or experience regardless of the protocol, as there was no comparison group.",
+    "defence": "All adopters replied, including those that stopped, and the claim is only about what adopters can expect.",
+    "severity": "minor",
+    "fix": "Laboratories that adopted the protocol typically saw better yields over time",
+    "confidence": 0.3
+   }
+  ]
+ },
+ "t30": {
+  "inferences": 1,
+  "flags": [
+   {
+    "quote": "The channel moves through three physical states",
+    "id": "F22",
+    "problem": "A good fit to a three-state model does not establish that the channel has three physical states.",
+    "defence": "The three-state model fits almost perfectly and beats a two-state model.",
+    "severity": "major",
+    "fix": "A three-state model describes the recorded currents well",
+    "confidence": 0.88
+   }
+  ]
+ },
+ "t31": {
+  "inferences": 1,
+  "flags": [
+   {
+    "quote": "The effect of any one mutation cannot be worked out from these strains",
+    "id": "F34",
+    "problem": "Mutations were assigned at random across 400 strains, so each effect can be estimated by regression.",
+    "defence": "Any two strains differ at many places, so no simple pair comparison isolates one mutation.",
+    "severity": "major",
+    "fix": "The average effect of each mutation can be estimated by comparing all strains with and without it",
+    "confidence": 0.94
+   }
+  ]
+ },
+ "t32": {
+  "inferences": 2,
+  "flags": []
+ },
+ "t33": {
+  "inferences": 1,
+  "flags": [
+   {
+    "quote": "The failure of those studies is not a concern for ours",
+    "id": "F36",
+    "problem": "The new studies share the same weaknesses: small samples, many tests and selective reporting.",
+    "defence": "Brain scans are a different kind of data from genes.",
+    "severity": "major",
+    "fix": "The failure of those studies is a warning for ours, which share the same weaknesses",
+    "confidence": 0.95
+   }
+  ]
+ },
+ "t34": {
+  "inferences": 1,
+  "flags": []
+ },
+ "t35": {
+  "inferences": 1,
+  "flags": [
+   {
+    "quote": "Our averages can be set directly beside theirs",
+    "id": "F28",
+    "problem": "The log of a mean differs from the mean of logs, so the two averages are not directly comparable.",
+    "defence": "Both studies used the same steps and the same instrument.",
+    "severity": "major",
+    "fix": "Our averages can be compared with theirs only after both are processed in the same order",
+    "confidence": 0.94
+   }
+  ]
+ },
+ "t36": {
+  "inferences": 1,
+  "flags": [
+   {
+    "quote": "A sample of this size will not reveal the rule that sets affinity",
+    "id": "F33",
+    "problem": "The number of sequences does not set the rule's complexity; a simple rule could be learned from 50,000.",
+    "defence": "The sample covers only 0.3% of sequences and affinities vary widely.",
+    "severity": "major",
+    "fix": "A sample of this size may reveal the rule if affinity depends on few parameters",
+    "confidence": 0.9
+   }
+  ]
+ },
+ "t37": {
+  "inferences": 1,
+  "flags": []
+ },
+ "t38": {
+  "inferences": 1,
+  "flags": [
+   {
+    "quote": "These neurons fire with a slow rhythm",
+    "id": "F44",
+    "problem": "A moving average removes fast fluctuations and can create an apparent slow rhythm from noise.",
+    "defence": "The rhythm appears in 38 of 40 recordings and is strongest in the longest.",
+    "severity": "major",
+    "fix": "A slow rhythm appears after smoothing; it must be compared with equally smoothed null data",
+    "confidence": 0.88
+   }
+  ]
+ },
+ "t39": {
+  "inferences": 1,
+  "flags": []
+ }
+}

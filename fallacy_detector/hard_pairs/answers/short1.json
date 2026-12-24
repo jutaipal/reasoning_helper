@@ -1,0 +1,298 @@
+{
+ "t1": {
+  "inferences": 1,
+  "flags": [
+   {
+    "quote": "KLF5 opens this set of regions during differentiation.",
+    "id": "correlation taken as causation",
+    "problem": "Motif enrichment and rising expression are only associations; another factor or a family member with the same motif could open the regions.",
+    "confidence": 0.88
+   }
+  ]
+ },
+ "t2": {
+  "inferences": 1,
+  "flags": []
+ },
+ "t3": {
+  "inferences": 1,
+  "flags": [
+   {
+    "quote": "Speed in this enzyme cannot be raised without giving up stability.",
+    "id": "correlation taken as necessity",
+    "problem": "A trend among 62 natural variants does not show that no variant could be both fast and stable.",
+    "confidence": 0.88
+   }
+  ]
+ },
+ "t4": {
+  "inferences": 1,
+  "flags": [
+   {
+    "quote": "The vaccine does not give useful protection against infection.",
+    "id": "perfect-solution fallacy",
+    "problem": "Some breakthrough infections do not cancel a fall in infections of about 60%.",
+    "confidence": 0.95
+   }
+  ]
+ },
+ "t5": {
+  "inferences": 1,
+  "flags": [
+   {
+    "quote": "Within a school, pupils who do more homework tend to get higher marks.",
+    "id": "ecological fallacy / Simpson's paradox",
+    "problem": "The pooled trend mixes between-school and within-school differences, so it need not hold inside a school.",
+    "confidence": 0.85
+   }
+  ]
+ },
+ "t6": {
+  "inferences": 1,
+  "flags": []
+ },
+ "t7": {
+  "inferences": 1,
+  "flags": []
+ },
+ "t8": {
+  "inferences": 1,
+  "flags": []
+ },
+ "t9": {
+  "inferences": 1,
+  "flags": [
+   {
+    "quote": "Patients with this condition carry less Akkermansia.",
+    "id": "multiple comparisons",
+    "problem": "With 180 genera tested, a p of 0.004 is expected for some genus by chance and no correction is mentioned.",
+    "confidence": 0.85
+   }
+  ]
+ },
+ "t10": {
+  "inferences": 1,
+  "flags": [
+   {
+    "quote": "Children who live near green space have less asthma.",
+    "id": "ecological fallacy",
+    "problem": "A correlation between district rates does not show that the individual children near green space have less asthma.",
+    "confidence": 0.9
+   }
+  ]
+ },
+ "t11": {
+  "inferences": 1,
+  "flags": [
+   {
+    "quote": "The regulator acts directly on more than a thousand genes.",
+    "id": "indirect effects taken as direct",
+    "problem": "After two days many changes could be downstream consequences rather than direct action.",
+    "confidence": 0.93
+   }
+  ]
+ },
+ "t12": {
+  "inferences": 1,
+  "flags": []
+ },
+ "t13": {
+  "inferences": 1,
+  "flags": []
+ },
+ "t14": {
+  "inferences": 1,
+  "flags": [
+   {
+    "quote": "The sessions reduced anxiety.",
+    "id": "regression to the mean",
+    "problem": "Children picked for extreme scores would tend to score lower on retest anyway, and there is no control group.",
+    "confidence": 0.93
+   }
+  ]
+ },
+ "t15": {
+  "inferences": 1,
+  "flags": [
+   {
+    "quote": "The folder letters are of no use for teaching a model which scans belong together.",
+    "id": "non sequitur",
+    "problem": "Scans sorted by appearance carry grouping information even if the meaning of the letters is unknown.",
+    "confidence": 0.85
+   }
+  ]
+ },
+ "t16": {
+  "inferences": 1,
+  "flags": []
+ },
+ "t17": {
+  "inferences": 1,
+  "flags": []
+ },
+ "t18": {
+  "inferences": 1,
+  "flags": [
+   {
+    "quote": "Using both swabs leaves about a 1% chance of missing an infection.",
+    "id": "unjustified assumption of independence",
+    "problem": "Two swabs from the same visit and plate can fail for the same reason, so the miss rates cannot simply be multiplied.",
+    "confidence": 0.92
+   }
+  ]
+ },
+ "t19": {
+  "inferences": 1,
+  "flags": []
+ },
+ "t20": {
+  "inferences": 1,
+  "flags": [
+   {
+    "quote": "In this town, people with a hip fracture are less likely to have pneumonia.",
+    "id": "selection bias (Berkson's paradox)",
+    "problem": "Everyone in the records was admitted for one condition or the other, which creates a negative association by itself.",
+    "confidence": 0.93
+   }
+  ]
+ },
+ "t21": {
+  "inferences": 1,
+  "flags": [
+   {
+    "quote": "The labels are accurate enough to serve as the reference for our model.",
+    "id": "agreement taken as accuracy",
+    "problem": "Readers trained in the same department can share the same errors, so agreement does not show correctness.",
+    "confidence": 0.88
+   }
+  ]
+ },
+ "t22": {
+  "inferences": 1,
+  "flags": [
+   {
+    "quote": "Silt drove the fish away.",
+    "id": "false cause",
+    "problem": "Noise or other effects of dredging fit the same timing, and silt on gills does not show that it caused the departure.",
+    "confidence": 0.75
+   }
+  ]
+ },
+ "t23": {
+  "inferences": 1,
+  "flags": []
+ },
+ "t24": {
+  "inferences": 1,
+  "flags": []
+ },
+ "t25": {
+  "inferences": 1,
+  "flags": []
+ },
+ "t26": {
+  "inferences": 1,
+  "flags": []
+ },
+ "t27": {
+  "inferences": 1,
+  "flags": []
+ },
+ "t28": {
+  "inferences": 1,
+  "flags": [
+   {
+    "quote": "Patients with this disease fall into four natural groups.",
+    "id": "method artefact taken as finding",
+    "problem": "K-means with k = 4 always returns four clusters that differ on the markers used to form them.",
+    "confidence": 0.92
+   }
+  ]
+ },
+ "t29": {
+  "inferences": 1,
+  "flags": []
+ },
+ "t30": {
+  "inferences": 1,
+  "flags": [
+   {
+    "quote": "The channel moves through three physical states.",
+    "id": "model fit taken as mechanism",
+    "problem": "A good fit that beats only a two-state model does not show the states are real or exclude other models.",
+    "confidence": 0.88
+   }
+  ]
+ },
+ "t31": {
+  "inferences": 1,
+  "flags": [
+   {
+    "quote": "The effect of any one mutation cannot be worked out from these strains.",
+    "id": "non sequitur",
+    "problem": "With 400 strains carrying random halves of 30 mutations, each effect can be estimated by averaging or regression.",
+    "confidence": 0.88
+   }
+  ]
+ },
+ "t32": {
+  "inferences": 1,
+  "flags": []
+ },
+ "t33": {
+  "inferences": 1,
+  "flags": [
+   {
+    "quote": "The failure of those studies is not a concern for ours.",
+    "id": "special pleading / irrelevant difference",
+    "problem": "The brain studies share the same causes of failure: small samples, many tests and selective reporting.",
+    "confidence": 0.94
+   }
+  ]
+ },
+ "t34": {
+  "inferences": 1,
+  "flags": []
+ },
+ "t35": {
+  "inferences": 1,
+  "flags": [
+   {
+    "quote": "Our averages can be set directly beside theirs.",
+    "id": "false equivalence",
+    "problem": "The log of a mean is not the mean of logs, so the order of the steps changes the result.",
+    "confidence": 0.92
+   }
+  ]
+ },
+ "t36": {
+  "inferences": 1,
+  "flags": [
+   {
+    "quote": "A sample of this size will not reveal the rule that sets affinity.",
+    "id": "non sequitur",
+    "problem": "A small fraction of sequences can still reveal the rule if it has few parameters, such as additive position effects.",
+    "confidence": 0.85
+   }
+  ]
+ },
+ "t37": {
+  "inferences": 1,
+  "flags": []
+ },
+ "t38": {
+  "inferences": 1,
+  "flags": [
+   {
+    "quote": "These neurons fire with a slow rhythm.",
+    "id": "method artefact taken as finding",
+    "problem": "A moving average suppresses fast fluctuations and can make noise look like a slow rhythm.",
+    "confidence": 0.85
+   }
+  ]
+ },
+ "t39": {
+  "inferences": 1,
+  "flags": []
+ }
+}

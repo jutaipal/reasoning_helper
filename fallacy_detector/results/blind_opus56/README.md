@@ -22,3 +22,5 @@ At 0.5: 72 of 72 (95% CI 95–100%) and 0 of 72 (0–5%). The unsound twin score
 **Next.** Harder, independent items: texts labelled by people who did not write them, with disagreements kept. Then compare the full prompt with a plain "find the unsupported conclusions".
 
 Files: `answers_part1.json`, `answers_part2.json` (raw answers), `key.json`, `scores.json`. The passages are in `pairs.tsv` and `graded_controls.tsv`.
+
+**Added later on 2026-12-24.** Readers in a later test reported that copied user messages were visible in their context. The readers here were probably in the same position and were not asked. They did not see the labels, but may have known the purpose of the test.

@@ -17,3 +17,5 @@ Four separate Claude Opus 5.6 instances, 60 texts (30 with a labelled fallacy, 3
 - The full prompt's three flags on unlabelled texts at 0.5 were all from the standard list (S01, S05, S19), none from the patch.
 
 **Limits.** Sixty texts can show only large differences. MAFALDA is public, so the models may have seen it. Detection is scored per text; whether the right sentence and type were flagged is not. MAFALDA covers everyday arguments and standard fallacies, so this says nothing on the patch forms or on scientific papers. One run per prompt and half, so run-to-run variation is unknown.
+
+**Added later on 2026-12-24.** Readers in a later test reported that copied user messages were visible in their context. The readers here were probably in the same position and were not asked. They did not see the labels, but may have known the purpose of the test.

@@ -1,0 +1,418 @@
+{
+ "t1": {
+  "inferences": 1,
+  "flags": [
+   {
+    "quote": "The same cost-minimising rule accounts for both slopes.",
+    "id": "F10",
+    "problem": "Similar slopes can arise from different processes, and the derivation was shown only for leaves.",
+    "defence": "The slopes are close and the rule is established for one of the two systems.",
+    "severity": "major",
+    "fix": "The similar slopes raise the possibility that a cost-minimising rule also applies to roads, which remains to be tested.",
+    "confidence": 0.93
+   }
+  ]
+ },
+ "t2": {
+  "inferences": 1,
+  "flags": []
+ },
+ "t3": {
+  "inferences": 2,
+  "flags": [
+   {
+    "quote": "About 64% of the country's adults say they exercise every week.",
+    "id": "F40",
+    "problem": "Respondents were self-selected users of a step-counting app, so a large sample does not remove the bias.",
+    "defence": "The sample is huge and the claim is limited to what adults say.",
+    "severity": "major",
+    "fix": "About 64% of the app users who replied say they exercise every week.",
+    "confidence": 0.96
+   }
+  ]
+ },
+ "t4": {
+  "inferences": 2,
+  "flags": [
+   {
+    "quote": "The channel moves through three physical states.",
+    "id": "F22",
+    "problem": "A good model fit alone does not show that the states are physical.",
+    "defence": "Three trapped structures and state-specific locking independently agree with the model.",
+    "severity": "minor",
+    "fix": "The fit, structures and locking experiments together support at least three physical states.",
+    "confidence": 0.1
+   }
+  ]
+ },
+ "t5": {
+  "inferences": 1,
+  "flags": [
+   {
+    "quote": "terfenadine was withdrawn for heart toxicity",
+    "id": "F27",
+    "problem": "All withdrawn drugs block hERG, but not all hERG blockers need have been withdrawn.",
+    "defence": "Low-dose blocking makes heart toxicity more plausible.",
+    "severity": "major",
+    "fix": "terfenadine shares the hERG block seen in the drugs withdrawn for heart toxicity",
+    "confidence": 0.96
+   }
+  ]
+ },
+ "t6": {
+  "inferences": 1,
+  "flags": [
+   {
+    "quote": "The mutation slows the enzyme itself.",
+    "id": "F24",
+    "problem": "Other causes of low activity in extracts, such as an inhibitor or an inactive fraction, were not excluded.",
+    "defence": "The passage names two options and rules one out in the same extracts.",
+    "severity": "minor",
+    "fix": "The mutation most likely lowers the activity of the enzyme itself rather than its amount.",
+    "confidence": 0.17
+   }
+  ]
+ },
+ "t7": {
+  "inferences": 1,
+  "flags": []
+ },
+ "t8": {
+  "inferences": 1,
+  "flags": []
+ },
+ "t9": {
+  "inferences": 1,
+  "flags": [
+   {
+    "quote": "The screen yielded 96 resistance mutations.",
+    "id": "F01",
+    "problem": "Colonies from one overnight culture may be siblings carrying the same mutation, and identical ones were not collapsed.",
+    "defence": "Each colony was sequenced and altered, and growth rates varied.",
+    "severity": "major",
+    "fix": "The screen yielded 96 resistant colonies, each with an altered target gene; the number of distinct mutations remains to be counted.",
+    "confidence": 0.93
+   }
+  ]
+ },
+ "t10": {
+  "inferences": 1,
+  "flags": []
+ },
+ "t11": {
+  "inferences": 2,
+  "flags": [
+   {
+    "quote": "Silt drove the fish away.",
+    "id": "S13",
+    "problem": "Fewer fish could reflect death rather than departure.",
+    "defence": "Randomly screened plots kept their numbers under otherwise equal exposure.",
+    "severity": "minor",
+    "fix": "Silt caused the fall in fish numbers.",
+    "confidence": 0.12
+   }
+  ]
+ },
+ "t12": {
+  "inferences": 1,
+  "flags": [
+   {
+    "quote": "the average for the cell type cannot be trusted either",
+    "id": "F37",
+    "problem": "Random independent errors largely cancel over 10,000 cells.",
+    "defence": "The cells came from one run, so a shared run error is possible, though none is claimed.",
+    "severity": "major",
+    "fix": "the average for the cell type is still precise, because random errors cancel over 10,000 cells",
+    "confidence": 0.95
+   }
+  ]
+ },
+ "t13": {
+  "inferences": 1,
+  "flags": []
+ },
+ "t14": {
+  "inferences": 1,
+  "flags": []
+ },
+ "t15": {
+  "inferences": 1,
+  "flags": []
+ },
+ "t16": {
+  "inferences": 1,
+  "flags": [
+   {
+    "quote": "Our data cannot tell us how changes in the first ten residues act.",
+    "id": "F38",
+    "problem": "An even random sample of 100,000 variants contains many examples of each residue at each position, so effects can be estimated.",
+    "defence": "Only 0.01% of the library was measured, so most specific combinations are unseen.",
+    "severity": "major",
+    "fix": "Our data can estimate the average effects of changes in the first ten residues, though not every high-order combination.",
+    "confidence": 0.94
+   }
+  ]
+ },
+ "t17": {
+  "inferences": 1,
+  "flags": [
+   {
+    "quote": "The score tracks age in this tissue.",
+    "id": "F03",
+    "problem": "The genes were chosen for correlating with age in what appear to be the same donors, so the score would rise with age even by chance.",
+    "defence": "The correlation is strong and sex and batch were balanced.",
+    "severity": "major",
+    "fix": "The score correlates with age in the donors used to choose its genes; independent donors are needed to test it.",
+    "confidence": 0.88
+   }
+  ]
+ },
+ "t18": {
+  "inferences": 1,
+  "flags": [
+   {
+    "quote": "Patients with this disease fall into four natural groups.",
+    "id": "F35",
+    "problem": "k-means with k = 4 always returns four clusters.",
+    "defence": "An independent hospital, a method free to choose the number, and unused survival data agree.",
+    "severity": "minor",
+    "fix": "Four patient groups recur across two hospitals and methods and differ in survival.",
+    "confidence": 0.13
+   }
+  ]
+ },
+ "t19": {
+  "inferences": 1,
+  "flags": [
+   {
+    "quote": "a substantially lower blood pressure",
+    "id": "F09",
+    "problem": "A tiny p-value in 410,000 people does not show a large difference, and no effect size is given.",
+    "defence": "The association itself is very well established and no cause is claimed.",
+    "severity": "major",
+    "fix": "a lower blood pressure, by an amount that should be reported with its interval",
+    "confidence": 0.95
+   }
+  ]
+ },
+ "t20": {
+  "inferences": 1,
+  "flags": [
+   {
+    "quote": "A sample of this size will not reveal the rule that sets affinity.",
+    "id": "F33",
+    "problem": "A result for a shorter site may not carry over to the 12-base site.",
+    "defence": "A complete map of a shorter site showed no structure that a sample could exploit.",
+    "severity": "minor",
+    "fix": "If the 12-base site is as unstructured as the shorter one, a sample of this size is unlikely to reveal the rule.",
+    "confidence": 0.2
+   }
+  ]
+ },
+ "t21": {
+  "inferences": 1,
+  "flags": []
+ },
+ "t22": {
+  "inferences": 1,
+  "flags": [
+   {
+    "quote": "The drug raises spine density in these mice.",
+    "id": "F13",
+    "problem": "The test treats 300 neurons as replicates when only two mice per group received the treatment.",
+    "defence": "Treatment was randomised and the claim is limited to these mice.",
+    "severity": "major",
+    "fix": "Spine density was higher in the two drug-treated mice; more mice are needed to attribute this to the drug.",
+    "confidence": 0.88
+   }
+  ]
+ },
+ "t23": {
+  "inferences": 1,
+  "flags": [
+   {
+    "quote": "We can take a single drug from this panel forward for all 48 lines.",
+    "id": "F26",
+    "problem": "Each line being killed by some drug does not mean one drug kills every line.",
+    "defence": "Most lines were killed by several drugs, so the drugs overlap.",
+    "severity": "major",
+    "fix": "Every line can be matched to at least one drug from this panel.",
+    "confidence": 0.96
+   }
+  ]
+ },
+ "t24": {
+  "inferences": 1,
+  "flags": [
+   {
+    "quote": "The second alloy has the higher melting point.",
+    "id": "F43",
+    "problem": "The 3-degree difference is well within the 10-degree run-to-run scatter.",
+    "defence": "The second reading was in fact higher.",
+    "severity": "major",
+    "fix": "The two melting points cannot be distinguished with this furnace.",
+    "confidence": 0.96
+   }
+  ]
+ },
+ "t25": {
+  "inferences": 1,
+  "flags": []
+ },
+ "t26": {
+  "inferences": 1,
+  "flags": [
+   {
+    "quote": "The network can be used on protein families it has not met.",
+    "id": "F17",
+    "problem": "A random split leaves related proteins in both sets, so unseen families were not tested.",
+    "defence": "The test proteins were set aside before training and agreement was close.",
+    "severity": "major",
+    "fix": "The network predicts well for proteins from the same collection; use on new families needs a family-level split.",
+    "confidence": 0.94
+   }
+  ]
+ },
+ "t27": {
+  "inferences": 1,
+  "flags": [
+   {
+    "quote": "Treatment protects these women from fractures.",
+    "id": "F20",
+    "problem": "Bone density was measured, not fractures.",
+    "defence": "The trial was randomised and density is a known correlate of fracture risk.",
+    "severity": "major",
+    "fix": "Treatment raises bone density in these women; whether it prevents fractures was not measured.",
+    "confidence": 0.92
+   }
+  ]
+ },
+ "t28": {
+  "inferences": 1,
+  "flags": [
+   {
+    "quote": "Laboratories that adopt the protocol can expect better yields.",
+    "id": "F12",
+    "problem": "Only laboratories still using the protocol were asked, so those that failed and dropped it are missing.",
+    "defence": "All current users replied and the gain was large.",
+    "severity": "major",
+    "fix": "Laboratories that kept using the protocol saw their yields rise.",
+    "confidence": 0.92
+   }
+  ]
+ },
+ "t29": {
+  "inferences": 1,
+  "flags": []
+ },
+ "t30": {
+  "inferences": 1,
+  "flags": [
+   {
+    "quote": "KLF5 opens this set of regions during differentiation.",
+    "id": "F02",
+    "problem": "Loss after degradation shows KLF5 is needed, but not that it opens the regions directly.",
+    "defence": "The motif is enriched in the same regions and removal abolished the gain.",
+    "severity": "minor",
+    "fix": "KLF5 is required for this set of regions to open during differentiation.",
+    "confidence": 0.13
+   }
+  ]
+ },
+ "t31": {
+  "inferences": 1,
+  "flags": []
+ },
+ "t32": {
+  "inferences": 1,
+  "flags": [
+   {
+    "quote": "A person in this programme who tests positive is very likely to be a carrier.",
+    "id": "F18",
+    "problem": "Without the prevalence, the test accuracy does not give this probability; if carriers are rare most positives are false.",
+    "defence": "The test is accurate in both carriers and non-carriers.",
+    "severity": "major",
+    "fix": "How likely a positive donor is to be a carrier depends on how common carriers are among donors.",
+    "confidence": 0.95
+   }
+  ]
+ },
+ "t33": {
+  "inferences": 1,
+  "flags": [
+   {
+    "quote": "The failure of those studies is not a concern for ours.",
+    "id": "F36",
+    "problem": "Being a different field does not itself remove the risk, and other sources of failure may remain.",
+    "defence": "Each stated cause of the earlier failures is specifically removed.",
+    "severity": "minor",
+    "fix": "The causes of failure in those studies have been addressed in ours.",
+    "confidence": 0.18
+   }
+  ]
+ },
+ "t34": {
+  "inferences": 2,
+  "flags": [
+   {
+    "quote": "The compound does not slow memory loss",
+    "id": "F32",
+    "problem": "Fourteen patients over six weeks give too little power to rule out a useful effect.",
+    "defence": "The trial was placebo-controlled and the decline was equal in both groups.",
+    "severity": "major",
+    "fix": "This small, short trial did not detect a slowing of memory loss",
+    "confidence": 0.93
+   }
+  ]
+ },
+ "t35": {
+  "inferences": 1,
+  "flags": []
+ },
+ "t36": {
+  "inferences": 1,
+  "flags": [
+   {
+    "quote": "A difference this large would rarely arise by chance.",
+    "id": "F25",
+    "problem": "Cells from one person are dependent, so labels should be shuffled among the eight people, not the cells.",
+    "defence": "No shuffle in 10,000 matched the difference.",
+    "severity": "major",
+    "fix": "The difference should be tested by shuffling labels among the eight people before judging chance.",
+    "confidence": 0.94
+   }
+  ]
+ },
+ "t37": {
+  "inferences": 1,
+  "flags": []
+ },
+ "t38": {
+  "inferences": 2,
+  "flags": [
+   {
+    "quote": "Most of the new calls are enhancers.",
+    "id": "F05",
+    "problem": "Recovering known enhancers shows sensitivity, not how many new calls are false.",
+    "defence": "The new calls lie mostly between genes, as known enhancers do.",
+    "severity": "major",
+    "fix": "The new calls are candidate enhancers whose accuracy needs testing in reporter assays.",
+    "confidence": 0.94
+   }
+  ]
+ },
+ "t39": {
+  "inferences": 1,
+  "flags": [
+   {
+    "quote": "The regulator acts directly on more than a thousand genes.",
+    "id": "F41",
+    "problem": "Binding plus a fast change does not fully exclude indirect effects not needing new protein.",
+    "defence": "Binding, a ten-minute window and blocked protein synthesis exclude most indirect routes.",
+    "severity": "minor",
+    "fix": "The regulator very probably acts directly on most of these 1,140 genes.",
+    "confidence": 0.11
+   }
+  ]
+ }
+}
