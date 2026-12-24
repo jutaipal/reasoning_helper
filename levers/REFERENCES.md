@@ -42,6 +42,15 @@ Bibliographic details were matched to publisher, arXiv or index records on 24 De
 
 - Chess time odds: Rebel 13 time-odds matches, https://rebel13.nl/rebel13/time-odds-matches.html, and the 50–70 Elo rule of thumb quoted at https://www.chess.com/forum/view/general/anyone-given-stockfish-time-odds-against-itself. Informal sources, not peer reviewed.
 
+## Threats and bluffing
+
+- Bostrom, N. (2009). *Pascal's mugging*. Analysis 69:443–445. https://doi.org/10.1093/analys/anp062. Known through a summary at https://en.wikipedia.org/wiki/Pascal%27s_mugging, which also covers the scaled-scepticism ("leverage penalty") reply attributed to R. Hanson.
+- *How to save Pascal (and ourselves) from the mugger* (Dialogue, Cambridge). https://www.cambridge.org/core/product/49EF3038FA5473AE912708810BBB5976/core-reader. Excerpt. The "many muggers" reply.
+- Kreps, D. M. & Wilson, R. (1982). *Reputation and imperfect information*. Journal of Economic Theory 27:253–279. https://pages.ucsd.edu/~bslantchev/courses/pdf/kreps-jet1982v27n2.pdf. Abstract. A small chance of being the "tough" type can deter for a long time.
+- *Entry deterrence with public signals: revisiting the chain-store paradox* (Dilmé & Kolb). https://arxiv.org/abs/2611.26452. Abstract. Outside evidence about the threatener weakens deterrence.
+- Bendixen, T. et al. (2023). *Gods are watching and so what? Moralistic supernatural punishment across 15 cultures*. Evolutionary Human Sciences. https://www.cambridge.org/core/product/296B21A5369E7D2459E8634DB2DE3F50/core-reader. Abstract. Evidence at the level of individuals is mixed.
+- Purzycki, B. G. et al. (2016). *Moralistic gods, supernatural punishment and the expansion of human sociality*. Nature 530:327. https://doi.org/10.1038/nature16980. Abstract. Belief in knowing, punishing gods went with fairer treatment of distant co-religionists.
+
 ## Shared structure
 
 - Chatterjee, S. & Diaconis, P. (2023). *Isomorphisms between random graphs*. Journal of Combinatorial Theory, Series B 160:144–162. https://arxiv.org/abs/2108.04323. Abstract. Chance-level size of a common subgraph.

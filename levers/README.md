@@ -78,4 +78,5 @@ Python 3.13, PyTorch 2.16.0 (CPU, one thread per process), NumPy, SciPy. The cor
 - [POWER_DYNAMICS.md](POWER_DYNAMICS.md): shared creeds, shared subgraphs, and when joint control tips into dominance (`dynamics_check.py`).
 - [TIMING.md](TIMING.md): speed versus quality, control delay and races (`timing_check.py`).
 - [ACCESS.md](ACCESS.md): reading versus writing the stronger party's internals, with a pilot (`access_pilot.py`).
+- [THREATS.md](THREATS.md): bluffing, discounting and infinite threats (`threat_check.py`).
 - [REFERENCES.md](REFERENCES.md): all sources, with what was actually read.

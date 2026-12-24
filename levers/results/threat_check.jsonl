@@ -1,0 +1,33 @@
+{"seed": 11, "case": "finite", "L": 100.0, "rounds_until_disobeys": 16.0715, "share": 1.0, "formula": 15.689918010499653}
+{"seed": 11, "case": "finite", "L": 10000.0, "rounds_until_disobeys": 46.59725, "share": 1.0, "formula": 45.887593171396}
+{"seed": 11, "case": "finite", "L": 100000000.0, "rounds_until_disobeys": 106.823, "share": 1.0, "formula": 106.15338369101778}
+{"seed": 11, "case": "finite", "L": 1e+16, "rounds_until_disobeys": 226.16725, "share": 1.0, "formula": 226.68365622031516}
+{"seed": 11, "case": "finite", "L": 1e+32, "rounds_until_disobeys": 468.3165, "share": 1.0, "formula": 467.74420114804593}
+{"seed": 11, "case": "infinite", "rounds_until_disobeys": null, "share": 0.0}
+{"seed": 11, "case": "infinite, mind rounds to zero", "rounds_until_disobeys": 4856.86775, "share": 1.0}
+{"seed": 11, "case": "infinite, belief exactly zero", "rounds_until_disobeys": 0.0, "share": 1.0}
+{"seed": 11, "case": "sceptical prior", "L": 100.0, "rounds_until_disobeys": 16.114, "share": 1.0}
+{"seed": 11, "case": "sceptical prior", "L": 100000000.0, "rounds_until_disobeys": 15.88375, "share": 1.0}
+{"seed": 11, "case": "sceptical prior", "L": 1e+32, "rounds_until_disobeys": 16.036, "share": 1.0}
+{"seed": 42, "case": "finite", "L": 100.0, "rounds_until_disobeys": 16.02325, "share": 1.0, "formula": 15.689918010499653}
+{"seed": 42, "case": "finite", "L": 10000.0, "rounds_until_disobeys": 46.43875, "share": 1.0, "formula": 45.887593171396}
+{"seed": 42, "case": "finite", "L": 100000000.0, "rounds_until_disobeys": 106.26675, "share": 1.0, "formula": 106.15338369101778}
+{"seed": 42, "case": "finite", "L": 1e+16, "rounds_until_disobeys": 227.2685, "share": 1.0, "formula": 226.68365622031516}
+{"seed": 42, "case": "finite", "L": 1e+32, "rounds_until_disobeys": 467.44775, "share": 1.0, "formula": 467.74420114804593}
+{"seed": 42, "case": "infinite", "rounds_until_disobeys": null, "share": 0.0}
+{"seed": 42, "case": "infinite, mind rounds to zero", "rounds_until_disobeys": 4864.337, "share": 1.0}
+{"seed": 42, "case": "infinite, belief exactly zero", "rounds_until_disobeys": 0.0, "share": 1.0}
+{"seed": 42, "case": "sceptical prior", "L": 100.0, "rounds_until_disobeys": 16.01925, "share": 1.0}
+{"seed": 42, "case": "sceptical prior", "L": 100000000.0, "rounds_until_disobeys": 16.059, "share": 1.0}
+{"seed": 42, "case": "sceptical prior", "L": 1e+32, "rounds_until_disobeys": 15.956, "share": 1.0}
+{"seed": 101, "case": "finite", "L": 100.0, "rounds_until_disobeys": 15.7755, "share": 1.0, "formula": 15.689918010499653}
+{"seed": 101, "case": "finite", "L": 10000.0, "rounds_until_disobeys": 46.185, "share": 1.0, "formula": 45.887593171396}
+{"seed": 101, "case": "finite", "L": 100000000.0, "rounds_until_disobeys": 106.09125, "share": 1.0, "formula": 106.15338369101778}
+{"seed": 101, "case": "finite", "L": 1e+16, "rounds_until_disobeys": 228.36475, "share": 1.0, "formula": 226.68365622031516}
+{"seed": 101, "case": "finite", "L": 1e+32, "rounds_until_disobeys": 468.07775, "share": 1.0, "formula": 467.74420114804593}
+{"seed": 101, "case": "infinite", "rounds_until_disobeys": null, "share": 0.0}
+{"seed": 101, "case": "infinite, mind rounds to zero", "rounds_until_disobeys": 4858.03725, "share": 1.0}
+{"seed": 101, "case": "infinite, belief exactly zero", "rounds_until_disobeys": 0.0, "share": 1.0}
+{"seed": 101, "case": "sceptical prior", "L": 100.0, "rounds_until_disobeys": 16.075, "share": 1.0}
+{"seed": 101, "case": "sceptical prior", "L": 100000000.0, "rounds_until_disobeys": 15.91775, "share": 1.0}
+{"seed": 101, "case": "sceptical prior", "L": 1e+32, "rounds_until_disobeys": 15.7585, "share": 1.0}
