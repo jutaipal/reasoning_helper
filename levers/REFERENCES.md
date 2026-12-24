@@ -1,0 +1,43 @@
+# References for the levers notes
+
+Bibliographic details were matched to publisher, arXiv or index records on 24 December 2026. Retraction status could not be checked (Crossref was unreachable). **Read** means the full text or a detailed account of it was consulted; otherwise only the abstract or an excerpt was.
+
+## Control, information and levers
+
+- Tinbergen's rule (one instrument per target): summarised in Braathen, N. A. (2007). International Review of Environmental and Resource Economics 1(2). https://nowpublishers.com/article/Details/IRERE-0005. Abstract. Tinbergen's own book was not consulted.
+- Acocella, N. & Di Bartolomeo, G. (2006). *Tinbergen and Theil meet Nash: Controllability in policy games*. Economics Letters 90:213–218. https://doi.org/10.1016/j.econlet.2005.08.002. Abstract. Extends controllability to n-player linear-quadratic games.
+- Touchette, H. & Lloyd, S. (2000). *Information-theoretic limits of control*. Physical Review Letters 84:1156–1159. https://doi.org/10.1103/PhysRevLett.84.1156. Each bit gathered lowers entropy by at most one extra bit.
+- Klyubin, A. S., Polani, D. & Nehaniv, C. L. (2005). *Empowerment: a universal agent-centric measure of control*. IEEE Congress on Evolutionary Computation 1:128–135. https://uhra.herts.ac.uk/id/eprint/282/. Abstract. Power as channel capacity from actions to observations.
+- Abel, D. et al. (2025). *Plasticity as the Mirror of Empowerment*. https://arxiv.org/abs/2505.10361. Read. The two are jointly bounded.
+- Cover, T. M. (1965). *Geometrical and statistical properties of systems of linear inequalities with applications in pattern recognition*. IEEE Transactions on Electronic Computers EC-14:326–334. https://doi.org/10.1109/PGEC.1965.264137. Abstract. Capacity 2d; same count as Wendel (1962), listed in ../REFERENCES.md.
+
+## Games between controllers
+
+- Ho, Y. C., Bryson, A. E. & Baron, S. (1965). *Differential games and optimal pursuit-evasion strategies*. IEEE Transactions on Automatic Control 10:385–389. https://doi.org/10.1109/TAC.1965.1098197. Abstract. Pure conflict.
+- Radner, R. (1962). *Team decision problems*. Annals of Mathematical Statistics 33:857–881. Known through later papers. Origin of linear-quadratic-Gaussian team and game models.
+- Engwerda, J. (2016). Dynamic Games and Applications. https://doi.org/10.1007/s13235-016-0201-7. Read. Scalar linear-quadratic feedback games can have up to 2^N − 1 equilibria.
+- Press, W. H. & Dyson, F. J. (2012). *Iterated Prisoner's Dilemma contains strategies that dominate any evolutionary opponent*. PNAS 109:10409–10413. https://doi.org/10.1073/pnas.1206569109. Abstract. One player can fix the other's score.
+- Tennenholtz, M. (2004). *Program equilibrium*. Games and Economic Behavior 49:363–373. https://doi.org/10.1016/j.geb.2004.02.002. Abstract.
+- Barasz, M. et al. (2014). *Robust cooperation in the Prisoner's Dilemma: program equilibrium via provability logic*. https://arxiv.org/abs/1401.5577. Abstract. Cooperation without identical code.
+
+## Power, conflict and constitutions
+
+- Hirshleifer, J. (1995). *Anarchy and its breakdown*. Journal of Political Economy 103:26–52. https://doi.org/10.1086/261974. Abstract. Closest known result to the compounding threshold: anarchy lasts only if decisiveness is low enough.
+- Skaperdas, S. (1996). *Contest success functions*. Economic Theory 7:283–290. Bibliographic record only. The ratio form used here belongs to this family.
+- Ewerhart, C. (2021). *A typology of military conflict based on the Hirshleifer contest*. University of Zurich Working Paper 400. https://www.econ.uzh.ch/static/wp/econwp400.pdf. Abstract. Peace versus one-sided submission as equilibria.
+- Weingast, B. R. (1997). *The political foundations of democracy and the rule of the law*. American Political Science Review 91:245–263. https://doi.org/10.2307/2952354. Abstract. Limits on rulers must be self-enforcing.
+- de Figueiredo, R. J. P. & Weingast, B. R. (2005). *Self-enforcing federalism*. Journal of Law, Economics, and Organization 21:103–135. https://ideas.repec.org/a/oup/jleorg/v21y2005i1p103-135.html. Abstract. Constitutions as coordinating devices.
+- Sosis, R. & Bressler, E. R. (2003). *Cooperation and commune longevity: a test of the costly signaling theory of religion*. Cross-Cultural Research 37:211–239. https://doi.org/10.1177/1069397103037002003. Abstract. Observational, 83 communes.
+
+## Shared structure
+
+- Chatterjee, S. & Diaconis, P. (2023). *Isomorphisms between random graphs*. Journal of Combinatorial Theory, Series B 160:144–162. https://arxiv.org/abs/2108.04323. Abstract. Chance-level size of a common subgraph.
+
+## AI alignment
+
+- Kulveit, J. et al. (2025). *Gradual disempowerment*. https://arxiv.org/abs/2501.16946. Abstract. Position paper.
+- Greenblatt, R. et al. (2024). *Alignment faking in large language models*. https://arxiv.org/abs/2412.14093. Abstract.
+- Cho, D. et al. (2026). *Constitutional midtraining: content presence drives alignment gains*. https://arxiv.org/abs/2607.26654. Abstract and authors' summary. Preprint. Blackmail reduction survived benign fine-tuning, but the authors report that gains under pressure, value conflict and alignment-faking tests were transient.
+- Baines, S. et al. (2026). *Stress-testing alignment midtraining*. https://arxiv.org/abs/2609.20412. Abstract. Preprint. Works in simple settings, fails under small perturbations.
+- Korbak et al. (2026). *How far does alignment midtraining generalize?* https://openai.com/safety-alignment/how-far-does-alignment-midtraining-generalize/. Excerpt. No clear gain on more realistic chat and agent evaluations.
+- Nayebi, A. (2025). *Intrinsic barriers to alignment*. https://arxiv.org/abs/2502.05934. Abstract; title abbreviated here.

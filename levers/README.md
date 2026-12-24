@@ -7,7 +7,7 @@ Question: how much of another system's goals can an agent change, given its numb
 | Claim | Status |
 |---|---|
 | Perfect knowledge cannot align more goal directions than there are independent levers | Known: Tinbergen's instruments-and-targets rule; controllability |
-| Same idea for several players at Nash equilibrium | Known: Acocella and Di Bartolomeo (2005), linear-quadratic policy games (abstract only read) |
+| Same idea for several players at Nash equilibrium | Known: Acocella and Di Bartolomeo (2006), linear-quadratic policy games (abstract only read) |
 | Formula below | Derived here; a special case of linear-quadratic-Gaussian games, not claimed as new |
 | m levers can *set* m goals but *improve* about 2m at once | Known mathematics (Wendel 1962, already in TRADEOFFS.md); its application to steering is ours, novelty not established |
 | A budget-limited steering vector improves about 0.5 goals per dimension in small trained networks | Measured here, small scale |
@@ -73,9 +73,7 @@ Measure capacity in a public model family at several sizes, for realistic, corre
 
 Python 3.13, PyTorch 2.16.0 (CPU, one thread per process), NumPy, SciPy. The corpus is the installed Python standard library, so its hash (in `results/raw/info_*.json`) must match for identical numbers. Rerunning seed 11, width 8 gave a byte-identical file.
 
-## Sources
+## Further notes and sources
 
-- Acocella, N. & Di Bartolomeo, G. (2005). [Tinbergen and Theil Meet Nash: Controllability in Policy Games](https://ideas.repec.org/p/fem/femwpa/2005.132.html).
-- Touchette, H. & Lloyd, S. [Information-Theoretic Limits of Control](https://arxiv.org/abs/chao-dyn/9905039).
-- Abel, D. et al. (2025). [Plasticity as the Mirror of Empowerment](https://arxiv.org/abs/2505.10361).
-- Wendel, J. G. (1962): see [REFERENCES.md](../REFERENCES.md).
+- [POWER_DYNAMICS.md](POWER_DYNAMICS.md): shared creeds, shared subgraphs, and when joint control tips into dominance (`dynamics_check.py`).
+- [REFERENCES.md](REFERENCES.md): all sources, with what was actually read.
