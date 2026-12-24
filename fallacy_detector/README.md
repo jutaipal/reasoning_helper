@@ -1,6 +1,6 @@
 # Inference checker
 
-Flags steps in a text where the reason does not support the conclusion, written as "argument from X to Y". Status, 2026-12-24: tool, benchmark and enrichment test work offline; **no language model has been evaluated yet**, so detection accuracy is unknown.
+Flags steps in a text where the reason does not support the conclusion, written as "argument from X to Y". Status, 2026-12-24: tool, benchmark and enrichment test work offline; Claude Opus 5.6 separated all 72 synthetic pairs in one blind run ([details](results/blind_opus56/README.md)), which shows that the test is too easy. **Accuracy on real papers is unknown.**
 
 | File | Holds |
 |---|---|
@@ -72,7 +72,7 @@ The baseline's result on the project's own pairs is optimistic, because one auth
 
 ## Next, in order
 
-1. Run a model on the pairs, three seeds. Falsified if it does no better on pairs than the scheme-only detector (paired p > 0.05).
+1. Done once: Opus 5.6 passed (72 of 72 pairs, no false alarms). The test is at its ceiling, so build harder items that others have labelled.
 2. Have people who did not write the pairs label them blind; drop disputed ones.
 3. Run on matched documents, for example human and AI discussion sections on the same papers, about 40 or more per group. Fix the groups, threshold and test in advance.
 

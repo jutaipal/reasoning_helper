@@ -75,7 +75,7 @@ Illustration, not a measurement (scores normal with unit variance, means 1.5 apa
 | 20% | 0.15 | 0.12 | 0.22 |
 | 5% | 0.048 | 0.017 | 0.071 |
 
-The checker's real a, b and q are not known yet, so no threshold in this repository has been shown to be optimal.
+On the synthetic pairs, every threshold from 0.3 to 0.8 gave the same perfect result, so they cannot choose one. The checker's a, b and q for real texts are not known, so no threshold in this repository has been shown to be optimal.
 
 ## 6. Major errors and shorthand
 

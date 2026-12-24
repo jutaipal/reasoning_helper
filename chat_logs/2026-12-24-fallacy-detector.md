@@ -39,4 +39,4 @@ you can add standard fallacies also, for reference (global set vs patch idea to 
 - `fallacy_detector/`: 72 argument forms, matched sound and unsound pairs, enrichment test, highlighter page.
 - Literature pilot: two samples of 32 abstracts, one coder, summaries only. No sign that either error group is commoner.
 - F15 rewritten as correlation to cause, with its qualification. The same point applied to all rules: each form is marked `graded` or `none` (`theory/GRADED_RULES.md`).
-- No language model has been benchmarked on the pairs. Effectiveness of the prompts remains untested.
+- Later the same day, one blind run with Claude Opus 5.6 separated all 72 pairs; the test is too easy to rank models or prompts. Effectiveness of the prompts remains untested.

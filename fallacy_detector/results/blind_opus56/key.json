@@ -1,0 +1,630 @@
+{
+ "1": {
+  "t1": [
+   "F38",
+   "fallacious"
+  ],
+  "t2": [
+   "S26",
+   "fallacious"
+  ],
+  "t3": [
+   "F29",
+   "fallacious"
+  ],
+  "t4": [
+   "F40",
+   "fallacious"
+  ],
+  "t5": [
+   "F07",
+   "fallacious"
+  ],
+  "t6": [
+   "S21",
+   "sound"
+  ],
+  "t7": [
+   "F27",
+   "sound"
+  ],
+  "t8": [
+   "ctl0",
+   "graded"
+  ],
+  "t9": [
+   "F06",
+   "sound"
+  ],
+  "t10": [
+   "S09",
+   "fallacious"
+  ],
+  "t11": [
+   "S05",
+   "sound"
+  ],
+  "t12": [
+   "F37",
+   "sound"
+  ],
+  "t13": [
+   "F25",
+   "sound"
+  ],
+  "t14": [
+   "F20",
+   "sound"
+  ],
+  "t15": [
+   "S15",
+   "fallacious"
+  ],
+  "t16": [
+   "F19",
+   "sound"
+  ],
+  "t17": [
+   "F02",
+   "fallacious"
+  ],
+  "t18": [
+   "F28",
+   "sound"
+  ],
+  "t19": [
+   "F17",
+   "sound"
+  ],
+  "t20": [
+   "S13",
+   "sound"
+  ],
+  "t21": [
+   "S04",
+   "sound"
+  ],
+  "t22": [
+   "F34",
+   "fallacious"
+  ],
+  "t23": [
+   "F09",
+   "sound"
+  ],
+  "t24": [
+   "ctl10",
+   "graded"
+  ],
+  "t25": [
+   "S19",
+   "fallacious"
+  ],
+  "t26": [
+   "S06",
+   "fallacious"
+  ],
+  "t27": [
+   "S11",
+   "sound"
+  ],
+  "t28": [
+   "S10",
+   "fallacious"
+  ],
+  "t29": [
+   "S28",
+   "fallacious"
+  ],
+  "t30": [
+   "S01",
+   "fallacious"
+  ],
+  "t31": [
+   "F22",
+   "fallacious"
+  ],
+  "t32": [
+   "S07",
+   "fallacious"
+  ],
+  "t33": [
+   "F26",
+   "sound"
+  ],
+  "t34": [
+   "F41",
+   "sound"
+  ],
+  "t35": [
+   "F03",
+   "sound"
+  ],
+  "t36": [
+   "F21",
+   "sound"
+  ],
+  "t37": [
+   "F35",
+   "fallacious"
+  ],
+  "t38": [
+   "S20",
+   "fallacious"
+  ],
+  "t39": [
+   "S24",
+   "sound"
+  ],
+  "t40": [
+   "ctl8",
+   "graded"
+  ],
+  "t41": [
+   "F10",
+   "sound"
+  ],
+  "t42": [
+   "S22",
+   "fallacious"
+  ],
+  "t43": [
+   "S03",
+   "sound"
+  ],
+  "t44": [
+   "S12",
+   "fallacious"
+  ],
+  "t45": [
+   "F18",
+   "fallacious"
+  ],
+  "t46": [
+   "ctl1",
+   "graded"
+  ],
+  "t47": [
+   "S16",
+   "sound"
+  ],
+  "t48": [
+   "F04",
+   "sound"
+  ],
+  "t49": [
+   "F05",
+   "fallacious"
+  ],
+  "t50": [
+   "ctl4",
+   "graded"
+  ],
+  "t51": [
+   "F43",
+   "fallacious"
+  ],
+  "t52": [
+   "S23",
+   "sound"
+  ],
+  "t53": [
+   "S25",
+   "sound"
+  ],
+  "t54": [
+   "S17",
+   "fallacious"
+  ],
+  "t55": [
+   "F12",
+   "fallacious"
+  ],
+  "t56": [
+   "S14",
+   "fallacious"
+  ],
+  "t57": [
+   "S08",
+   "fallacious"
+  ],
+  "t58": [
+   "F13",
+   "fallacious"
+  ],
+  "t59": [
+   "S27",
+   "fallacious"
+  ],
+  "t60": [
+   "F11",
+   "sound"
+  ],
+  "t61": [
+   "F33",
+   "fallacious"
+  ],
+  "t62": [
+   "F31",
+   "fallacious"
+  ],
+  "t63": [
+   "F16",
+   "fallacious"
+  ],
+  "t64": [
+   "F32",
+   "fallacious"
+  ],
+  "t65": [
+   "F14",
+   "sound"
+  ],
+  "t66": [
+   "F36",
+   "fallacious"
+  ],
+  "t67": [
+   "F30",
+   "fallacious"
+  ],
+  "t68": [
+   "F01",
+   "fallacious"
+  ],
+  "t69": [
+   "F24",
+   "fallacious"
+  ],
+  "t70": [
+   "ctl6",
+   "graded"
+  ],
+  "t71": [
+   "F15",
+   "fallacious"
+  ],
+  "t72": [
+   "F44",
+   "fallacious"
+  ],
+  "t73": [
+   "F08",
+   "sound"
+  ],
+  "t74": [
+   "F42",
+   "sound"
+  ],
+  "t75": [
+   "F23",
+   "fallacious"
+  ],
+  "t76": [
+   "S18",
+   "fallacious"
+  ],
+  "t77": [
+   "S02",
+   "sound"
+  ],
+  "t78": [
+   "F39",
+   "sound"
+  ]
+ },
+ "2": {
+  "t1": [
+   "S27",
+   "sound"
+  ],
+  "t2": [
+   "F22",
+   "sound"
+  ],
+  "t3": [
+   "S14",
+   "sound"
+  ],
+  "t4": [
+   "F33",
+   "sound"
+  ],
+  "t5": [
+   "F37",
+   "fallacious"
+  ],
+  "t6": [
+   "F44",
+   "sound"
+  ],
+  "t7": [
+   "F05",
+   "sound"
+  ],
+  "t8": [
+   "F16",
+   "sound"
+  ],
+  "t9": [
+   "F13",
+   "sound"
+  ],
+  "t10": [
+   "F41",
+   "fallacious"
+  ],
+  "t11": [
+   "F23",
+   "sound"
+  ],
+  "t12": [
+   "S21",
+   "fallacious"
+  ],
+  "t13": [
+   "F38",
+   "sound"
+  ],
+  "t14": [
+   "S20",
+   "sound"
+  ],
+  "t15": [
+   "ctl3",
+   "graded"
+  ],
+  "t16": [
+   "S26",
+   "sound"
+  ],
+  "t17": [
+   "S24",
+   "fallacious"
+  ],
+  "t18": [
+   "S04",
+   "fallacious"
+  ],
+  "t19": [
+   "F21",
+   "fallacious"
+  ],
+  "t20": [
+   "S22",
+   "sound"
+  ],
+  "t21": [
+   "S13",
+   "fallacious"
+  ],
+  "t22": [
+   "F01",
+   "sound"
+  ],
+  "t23": [
+   "S03",
+   "fallacious"
+  ],
+  "t24": [
+   "ctl9",
+   "graded"
+  ],
+  "t25": [
+   "S11",
+   "fallacious"
+  ],
+  "t26": [
+   "F18",
+   "sound"
+  ],
+  "t27": [
+   "S16",
+   "fallacious"
+  ],
+  "t28": [
+   "F15",
+   "sound"
+  ],
+  "t29": [
+   "S12",
+   "sound"
+  ],
+  "t30": [
+   "F32",
+   "sound"
+  ],
+  "t31": [
+   "S01",
+   "sound"
+  ],
+  "t32": [
+   "ctl11",
+   "graded"
+  ],
+  "t33": [
+   "S19",
+   "sound"
+  ],
+  "t34": [
+   "F11",
+   "fallacious"
+  ],
+  "t35": [
+   "F06",
+   "fallacious"
+  ],
+  "t36": [
+   "F03",
+   "fallacious"
+  ],
+  "t37": [
+   "F43",
+   "sound"
+  ],
+  "t38": [
+   "S28",
+   "sound"
+  ],
+  "t39": [
+   "ctl5",
+   "graded"
+  ],
+  "t40": [
+   "S18",
+   "sound"
+  ],
+  "t41": [
+   "F24",
+   "sound"
+  ],
+  "t42": [
+   "F39",
+   "fallacious"
+  ],
+  "t43": [
+   "S08",
+   "sound"
+  ],
+  "t44": [
+   "F25",
+   "fallacious"
+  ],
+  "t45": [
+   "F27",
+   "fallacious"
+  ],
+  "t46": [
+   "F42",
+   "fallacious"
+  ],
+  "t47": [
+   "F36",
+   "sound"
+  ],
+  "t48": [
+   "S25",
+   "fallacious"
+  ],
+  "t49": [
+   "S06",
+   "sound"
+  ],
+  "t50": [
+   "F29",
+   "sound"
+  ],
+  "t51": [
+   "F07",
+   "sound"
+  ],
+  "t52": [
+   "S23",
+   "fallacious"
+  ],
+  "t53": [
+   "S05",
+   "fallacious"
+  ],
+  "t54": [
+   "S02",
+   "fallacious"
+  ],
+  "t55": [
+   "ctl2",
+   "graded"
+  ],
+  "t56": [
+   "F17",
+   "fallacious"
+  ],
+  "t57": [
+   "F30",
+   "sound"
+  ],
+  "t58": [
+   "F31",
+   "sound"
+  ],
+  "t59": [
+   "F04",
+   "fallacious"
+  ],
+  "t60": [
+   "S15",
+   "sound"
+  ],
+  "t61": [
+   "F02",
+   "sound"
+  ],
+  "t62": [
+   "ctl7",
+   "graded"
+  ],
+  "t63": [
+   "F10",
+   "fallacious"
+  ],
+  "t64": [
+   "F09",
+   "fallacious"
+  ],
+  "t65": [
+   "S10",
+   "sound"
+  ],
+  "t66": [
+   "F08",
+   "fallacious"
+  ],
+  "t67": [
+   "S17",
+   "sound"
+  ],
+  "t68": [
+   "S09",
+   "sound"
+  ],
+  "t69": [
+   "F12",
+   "sound"
+  ],
+  "t70": [
+   "F40",
+   "sound"
+  ],
+  "t71": [
+   "F19",
+   "fallacious"
+  ],
+  "t72": [
+   "F14",
+   "fallacious"
+  ],
+  "t73": [
+   "F28",
+   "fallacious"
+  ],
+  "t74": [
+   "S07",
+   "sound"
+  ],
+  "t75": [
+   "F35",
+   "sound"
+  ],
+  "t76": [
+   "F26",
+   "fallacious"
+  ],
+  "t77": [
+   "F20",
+   "fallacious"
+  ],
+  "t78": [
+   "F34",
+   "sound"
+  ]
+ }
+}
