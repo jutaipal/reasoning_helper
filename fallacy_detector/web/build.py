@@ -7,7 +7,7 @@ js = lambda x: json.dumps(x, ensure_ascii=False, separators=(",", ":")).replace(
 cat = {r["id"]: {"name": r["name"], "from": r["from"], "to": r["to"], "when": r["sound_when"], "eq": r["standard_equivalent"][:1], "sup": r["support"]} for r in rows("catalogue.tsv")}
 t = (H / "template.html").read_text(encoding="utf-8")
 prompt = (H.parents[1] / "prompts" / "INFERENCE_CHECK.md").read_text(encoding="utf-8").strip()
-assert prompt.count("{{FORMS}}") == prompt.count("{{PASSAGES}}") == 1
+assert all(prompt.count(k) == 1 for k in ("{{FORMS}}", "{{PASSAGES}}", "{{KIND}}"))
 assert all(t.count(k) == 1 for k in ("__CAT__", "__PAIRS__", "__PROMPT__", "__VERSION__", "__GRADED__"))
 t = (t.replace("__PROMPT__", js(prompt)).replace("__VERSION__", js(hashlib.sha256((prompt + js(cat)).encode()).hexdigest()[:8]))
      .replace("__GRADED__", js([r["sound"] for r in rows("graded_controls.tsv")])))

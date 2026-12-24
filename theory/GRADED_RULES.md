@@ -74,3 +74,12 @@ Illustration, not a measurement (scores normal with unit variance, means 1.5 apa
 | 5% | 0.048 | 0.017 | 0.071 |
 
 The checker's real a, b and q are not known yet, so no threshold in this repository has been shown to be optimal.
+
+## 6. Major errors and shorthand
+
+How sure we are that a step is unsupported and how much it matters are different quantities, so the checker scores them separately.
+
+- **Major:** a reader who trusted the sentence would believe or do something the evidence does not support.
+- **Minor:** shorthand that a careful reader would take in its supported sense, and that a small rewording would fix.
+
+Abstracts trade precision for clarity, and the full text is usually more exact, so conventional shorthand there counts as minor. The allowance changes severity, never confidence, and minor flags stay visible. It has a limit: many readers see only the abstract, so an unsupported cause, treatment or safety claim stays major even if the full text corrects it. The split is a judgement and has not been tested for agreement between people.
