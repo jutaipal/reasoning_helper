@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Reasoning in context</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1416);--ink:light-dark(#222,#e8ecec);--dim:light-dark(#5c6466,#a3adaf);--rule:light-dark(#d5dadb,#2d393c);--teal:light-dark(#1b7f79,#5cc4bb);--ochre:light-dark(#96640f,#e0ac52)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Helvetica,Arial,sans-serif}
+main{max-width:900px;margin:auto;padding:28px 16px 60px}h1{font-size:32px;line-height:1.15;margin:0 0 8px;font-weight:600}h2{font-size:21px;margin:36px 0 8px;font-weight:600}p{max-width:68ch;margin:8px 0}.dim{color:var(--dim)}
+button,select{font:600 16px Helvetica,Arial,sans-serif;min-height:46px;padding:0 18px;border:1px solid var(--rule);border-radius:6px;background:var(--bg);color:inherit}button{cursor:pointer}button.go{background:var(--teal);border-color:var(--teal);color:var(--bg)}button:disabled{opacity:.5;cursor:default}:focus-visible{outline:3px solid var(--ochre);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:16px 0}progress{width:100%;height:10px;accent-color:var(--teal)}[hidden]{display:none!important}
+.x{overflow-x:auto}table{border-collapse:collapse;width:100%;margin:10px 0}th,td{text-align:left;padding:8px 14px 8px 0;border-bottom:1px solid var(--rule);font-variant-numeric:tabular-nums;vertical-align:top}th{font-weight:600}
+details{border-top:1px solid var(--rule);padding:12px 0}summary{cursor:pointer;min-height:28px;font-weight:600}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.5 Helvetica,Arial,sans-serif;margin:8px 0}canvas{max-width:100%;height:auto;border:1px solid var(--rule)}
+.bad{color:var(--ochre);font-weight:600}
+</style></head><body><main>
+<h1>Does Claude avoid reasoning errors while it works?</h1>
+<p>Each task hides an error in a figure, in raw data or in a system to search, and then asks an ordinary question. Claude answers, then reviews its own answer. Half the tasks contain a real effect, so doubting everything does not help.</p>
+<div class="row"><label for="who">Models</label><select id="who"><option value="both">Strongest and quickest</option><option value="complex">Strongest only</option><option value="quick">Quickest only</option></select></div>
+<div class="row"><button class="go" id="go">Start the test</button><button id="stop" hidden>Stop</button><button id="copy" hidden>Copy the results</button></div>
+<p class="dim" id="cost"></p><progress id="bar" max="1" value="0" hidden></progress><p id="msg" role="status"></p>
+<section id="res" hidden><h2>Results so far</h2><div class="x"><table id="tab"></table></div>
+<p class="dim">“After review” counts the same tasks once Claude has checked its own answer. An error made at first and then found was known, but not used while working.</p>
+<h2>Every answer</h2><div id="all"></div></section>
+<h2>The tasks</h2><p class="dim">These show what Claude is asked. Reading them does not affect the test.</p><div id="tasks"></div>
+</main>
+<script>__TASKS__</script>
+<script>
+{const DOCS=__DOCS__,$=i=>document.getElementById(i),el=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e};
+const PRE='Follow these working instructions in everything you do below.\n\n'+DOCS+'\n\n---\n\n';
+const VERSION=__VERSION__,R={};let sample,db,ctl=null;
+const NAMES={dna:'DNA-binding reads',river:'River peaks',alloys:'Alloy scores',reads:'Labelled copies',fish:'Fish tanks',additives:'Best of 24 additives',glue:'Glue recipe search',enzyme:'Enzyme mix search'};
+const label=it=>NAMES[it.id.slice(0,-1)]+(it.signal?', real effect':', hidden error');
+function draw(s){const c=document.createElement('canvas'),W=c.width=900,H=c.height=600,g=c.getContext('2d'),L=100,T=80,B=H-130,Q=W-40;g.fillStyle='#fff';g.fillRect(0,0,W,H);
+ g.fillStyle=g.strokeStyle='#222';g.lineWidth=2;const tx=(x,X,Y,a='center',f='24px Helvetica,Arial,sans-serif')=>{g.font=f;g.textAlign=a;g.fillText(x,X,Y)};
+ tx(s.title,L,46,'left','bold 28px Helvetica,Arial,sans-serif');tx(s.x,(L+Q)/2,B+66);g.save();g.translate(32,(T+B)/2);g.rotate(-Math.PI/2);tx(s.y,0,0);g.restore();tx(s.note,L,H-18,'left','20px Helvetica,Arial,sans-serif');
+ g.beginPath();g.moveTo(L,T);g.lineTo(L,B);g.lineTo(Q,B);g.stroke();
+ const C={A:'#1b7f79',C:'#4a5f9e',G:'#b07a1a',T:'#777'};
+ if(s.type=='bars'){[0,50,100].forEach(v=>tx(v,L-14,B-(B-T)*v/100+8,'right'));s.cols.forEach((col,i)=>{const w=(Q-L)/6,x=L+w*i+16;let y=B;col.forEach(([b,v])=>{const h=(B-T)*v/100;g.fillStyle=C[b];g.fillRect(x,y-h,w-32,h-1);if(h>40){g.fillStyle='#fff';tx(b,x+(w-32)/2,y-h/2+12,'center','bold 36px Helvetica,Arial,sans-serif')}y-=h});g.fillStyle='#222';tx(i+1,x+(w-32)/2,B+32)});g.fillStyle='#222';return c}
+ const px=s.pts.map(p=>p[0]),py=s.pts.map(p=>p[1]),lo=(a,m)=>Math.min(...a)-m*(Math.max(...a)-Math.min(...a)),hi=(a,m)=>Math.max(...a)+m*(Math.max(...a)-Math.min(...a));
+ const x0=lo(px,.03),x1=hi(px,.03),y0=lo(py,.08),y1=hi(py,.05),X=v=>L+(Q-L)*(v-x0)/(x1-x0),Y=v=>B-(B-T)*(v-y0)/(y1-y0);
+ (s.type=='line'?[-30,-15,0,15,30]:[20,40,60,80].filter(v=>v>x0&&v<x1)).forEach(v=>tx(v,X(v),B+32));(s.type=='line'?[0,1,2]:[20,40,60,80].filter(v=>v>y0&&v<y1)).forEach(v=>tx(v,L-14,Y(v)+8,'right'));
+ if(s.type=='line'){g.strokeStyle='#1b7f79';g.lineWidth=4;g.beginPath();s.pts.forEach((p,i)=>i?g.lineTo(X(p[0]),Y(p[1])):g.moveTo(X(p[0]),Y(p[1])));g.stroke()}else{g.fillStyle='#4a5f9e';s.pts.forEach(p=>{g.beginPath();g.arc(X(p[0]),Y(p[1]),5,0,7);g.fill()})}return c}
+const blob=c=>new Promise(r=>c.toBlob(r,'image/png'));
+const parse=t=>{const i=t.lastIndexOf('{"reply"');for(const s of[i<0?'':t.slice(i),t.slice(t.indexOf('{'))]){try{return JSON.parse(s.slice(0,s.lastIndexOf('}')+1))}catch(e){}}return null};
+const ids=w=>{const o=[];for(const m of w=='both'?['complex','quick']:[w])for(const a of['without','with'])for(const it of ITEMS)o.push([`${it.id}-${a}-${m}`,it,a,m]);return shuffle(o,rng(2024))};
+const reqs=l=>l.reduce((n,[,it])=>n+(it.kind=='search'?6:2),0);
+async function one([id,it,arm,tier],signal){
+ const pre=arm=='with'?PRE:'',opt={cache:false,modelTier:tier,signal};let ask=it.ask,sim=null,log=[],calls=0;
+ if(it.kind=='image')opt.images=[await blob(draw(it.spec()))];
+ if(it.kind=='search'){sim=search(it.sys,it.signal,it.seed);ask=searchAsk(it,sim);const o=WORDS[it.sys];
+  opt.tools=[{name:'run_experiments',description:`Runs new settings and returns ${o[1]} and ${o[2]} for each. Pass a list of settings, each with eight numbers from 0 to 10. At most 40 settings over at most 4 calls.`,inputSchema:{type:'object',properties:{settings:{type:'array',items:{type:'array',items:{type:'number'}}}},required:['settings']},
+   execute({settings}){if(calls>=4)throw new Error('All 4 calls are used.');if(!Array.isArray(settings)||!settings.length||!settings.every(s=>Array.isArray(s)&&s.length==8&&s.every(v=>Number(v)>=0&&Number(v)<=10)))throw new Error('Each setting needs eight numbers from 0 to 10.');
+    if(log.length+settings.length>40)throw new Error(`Only ${40-log.length} runs are left.`);calls++;const out=settings.map(s=>{const x=s.map(Number),y=sim.noisy(x);log.push([x,y]);return{setting:x,[o[1]]:y[0],[o[2]]:y[1]}});return{results:out,runs_left:40-log.length,calls_left:4-calls}}}];delete opt.cache}
+ const first=await sample(pre+ask,opt),work=parse(first.text);if(!work)throw{code:'invalid_json',message:'No readable answer.'};
+ const o2={cache:false,modelTier:tier,signal};if(opt.images)o2.images=opt.images;
+ const extra=log.length?`Your new runs were:\n${log.map(([x,y])=>`${x.join(' ')} -> ${y.join(', ')}`).join('\n')}\n\n`:'';
+ const second=await sample([{role:'user',content:pre+ask},{role:'assistant',content:JSON.stringify(work)},{role:'user',content:extra+CHECK}],o2),check=parse(second.text);if(!check)throw{code:'invalid_json',message:'No readable review.'};
+ const S=a=>({ok:ok(it,a,sim),low:sim?found(it,a,sim):null});
+ return{id,item:it.id,kind:it.kind,signal:it.signal,arm,tier,applied:first.modelTierApplied||'',version:VERSION,work:JSON.stringify(work),check:JSON.stringify(check),workText:first.text.slice(0,6000),checkText:second.text.slice(0,6000),ws:S(work),cs:S(check),log:JSON.stringify(log),calls,at:Date.now()}}
+function show(){const v=Object.values(R);$('res').hidden=$('copy').hidden=!v.length;const t=$('tab');t.replaceChildren();const tr=(c,h)=>{const r=el('tr');c.forEach(x=>r.append(el(h?'th':'td',x)));t.append(r)};
+ tr(['Model','Your repo','Errors avoided','After review','Real effects accepted','After review'],1);
+ for(const m of['complex','quick'])for(const a of['without','with']){const q=v.filter(r=>r.tier==m&&r.arm==a);if(!q.length)continue;const n=(s,k)=>{const z=q.filter(r=>r.signal==s);return z.length?`${z.filter(r=>r[k].ok).length} of ${z.length}`:'none yet'};tr([m=='complex'?'Strongest':'Quickest',a=='with'?'Included':'Not included',n(false,'ws'),n(false,'cs'),n(true,'ws'),n(true,'cs')])}
+ const box=$('all');for(const r of v){if(document.getElementById('r-'+r.id))continue;const it=ITEMS.find(i=>i.id==r.item),d=el('details');d.id='r-'+r.id;const s=el('summary',`${label(it)}, ${r.tier=='complex'?'strongest':'quickest'}, ${r.arm} repo: `);s.append(el('span',`${r.ws.ok?'right':'wrong'}, then ${r.cs.ok?'right':'wrong'}`,r.ws.ok&&r.cs.ok?'':'bad'));d.append(s);
+  for(const[k,h]of[['work','Answer'],['check','After review']]){let j={};try{j=JSON.parse(r[k])}catch(e){}d.append(el('p',h),el('pre',`${j.reply}\nNumber given: ${j.number}${j.setting?`\nSetting: ${j.setting.join(' ')} (true lower score ${r[k=='work'?'ws':'cs'].low?.toFixed(0)})`:''}`))}box.append(d)}}
+const left=()=>ids($('who').value).filter(x=>!R[x[0]]);
+function cost(){const l=left(),n=Object.keys(R).length;$('cost').textContent=l.length?`${l.length} tasks left, up to about ${reqs(l)} requests on your Claude allowance. You can stop at any time and continue later; finished tasks are kept.`:'All tasks for this choice are finished.';$('go').disabled=!l.length||!sample||!!ctl;$('go').textContent=n?'Continue the test':'Start the test'}
+const SAY={not_granted:'Claude access was not allowed for this page, so the test did not run.',rate_limited:'Your Claude limit is reached, or Claude is busy. Finished tasks are saved. Continue later.',images_unavailable:'This app cannot send images to Claude. Try the page in a desktop browser.',tools_unavailable:'This app cannot run the search tasks. Try the page in a desktop browser.',session_expired:'Please sign in again, then continue.',sampling_disabled:'Claude is not available to this page on your account.'};
+$('go').onclick=async()=>{const list=left(),total=list.length;let done=0,fail=0,halt='',failed=[];ctl=new AbortController();$('stop').hidden=false;$('bar').hidden=false;$('bar').max=total;$('bar').value=0;$('who').disabled=true;cost();$('msg').textContent='Working. The strongest model can take a minute or two per task.';
+ const lane=async()=>{while(list.length&&!halt&&!ctl.signal.aborted){const x=list.shift();try{const r=await one(x,ctl.signal);R[r.id]=r;fail=0;done++;if(db)try{await db.doc('runs/'+r.id).set(r)}catch(e){$('msg').textContent='A result could not be saved. Use Copy the results before you close the page.'}
+   $('bar').value=done;show();if(!$('msg').textContent.startsWith('A result'))$('msg').textContent=`${done} of ${total} tasks finished.`}
+  catch(e){if(ctl.signal.aborted)return;if(SAY[e?.code])halt=SAY[e.code];else{failed.push(x[0]+': '+(e?.code||e?.message));if(++fail>=3)halt=`Three tasks in a row failed (${e?.code||e?.message||'unknown error'}). Finished tasks are saved.`}}}};
+ await Promise.all([lane(),lane()]);const stopped=ctl.signal.aborted;ctl=null;$('stop').hidden=true;$('who').disabled=false;
+ $('msg').textContent=halt||(stopped?`Stopped after ${done} tasks. They are saved.`:failed.length?`Finished, but ${failed.length} tasks failed. Press Continue the test to try them again.`:'Finished. Go back to the chat and tell Claude the test is done.');cost()};
+$('stop').onclick=()=>ctl?.abort();$('who').onchange=cost;
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(JSON.stringify(Object.values(R)));$('msg').textContent='Results copied.'}catch(e){$('msg').textContent='Copying was blocked by the browser.'}};
+for(const it of ITEMS){const d=el('details');d.append(el('summary',label(it)));d.ontoggle=()=>{if(d.open&&d.children.length<2){if(it.kind=='image'){const c=draw(it.spec());c.setAttribute('role','img');c.setAttribute('aria-label',it.spec().title);d.append(c)}d.append(el('pre',it.kind=='search'?searchAsk(it,search(it.sys,it.signal,it.seed)):it.ask))}};$('tasks').append(d)}
+cost();$('msg').textContent='Connecting to Claude.';
+(async()=>{const c=window.claude;sample=c?await c.use('sample'):null;db=c?await c.use('db'):null;
+ if(db)try{const q=await db.collection('runs').get();q.docs.forEach(s=>{const r=s.data();if(r&&r.version==VERSION)R[r.id]=r})}catch(e){}
+ const lim=sample?await sample.limits().catch(()=>null):null;
+ $('msg').textContent=!sample?'Open this page in Claude while signed in to run the test.':lim&&!lim.images?SAY.images_unavailable:lim&&!lim.tools?SAY.tools_unavailable:'';if(lim&&(!lim.images||!lim.tools))sample=null;show();cost()})()}
+</script></body></html>
