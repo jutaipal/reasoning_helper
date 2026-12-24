@@ -1,4 +1,25 @@
-# Pilot: error types in 32 published abstracts
+# Pilot: error types in published abstracts
+
+## Second pass: new sample and graded flags (2026-12-24)
+
+The first pass (below) used yes/no codes and had likely false positives. A new sample of 32 abstracts was drawn from the same frame, leaving out the first. For every doubtful step the coder wrote the authors' best defence, then a confidence from 0 to 1 that an independent expert would still agree with the flag. The first sample was rescored the same way. Numbers are in `results2.json`.
+
+Abstracts with at least one flag, of 32 (reasoning helper only / standard or shared / any):
+
+| Minimum confidence | New sample | First sample, rescored |
+|---|---|---|
+| 0.3 | 8 / 12 / 18 | 14 / 12 / 23 |
+| 0.5 | 4 / 6 / 9 | 7 / 9 / 15 |
+| 0.7 | 2 / 1 / 3 | 5 / 2 / 7 |
+
+![Error rates by field and threshold](literature_pilot_sample2.svg)
+
+- **Still no sign that either kind is commoner** (both samples, paired exact p = 0.52 at 0.5 and 0.87 at 0.3).
+- **The threshold matters more than the kind of error.** Raising it from 0.3 to 0.7 cuts flagged abstracts in the new sample from 18 to 3.
+- **The machine-learning excess shrank:** 7 of 8 abstracts with a reasoning-helper-only flag at 0.3 in the first sample, 4 of 8 in the new one. Its flags are mostly evaluation errors (leakage, base rates, replicate counts), which the standard list has no names for; none was correlation to cause.
+- **Confidences are one coder's judgement and are not calibrated.** The coder, field knowledge and other limits below still apply. The papers are not identified here.
+
+## First pass: 32 abstracts, yes/no codes
 
 Exploratory, 2026-12-24. Rules in `PROTOCOL.md`; summary numbers in `results.json`. Source: PubMed. Only summaries are published; the papers are deliberately not identified, so this pilot cannot be re-checked paper by paper from the repository.
 
