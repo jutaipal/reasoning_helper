@@ -1,0 +1,25 @@
+{"test": "reactive", "a_tau": 0.25, "controllable": true, "gains": [0.5, 1.4100000000000001]}
+{"test": "reactive", "a_tau": 0.5, "controllable": true, "gains": [0.51, 1.26]}
+{"test": "reactive", "a_tau": 0.8, "controllable": true, "gains": [0.81, 1.1]}
+{"test": "reactive", "a_tau": 0.9, "controllable": true, "gains": [0.91, 1.04]}
+{"test": "reactive", "a_tau": 0.95, "controllable": true, "gains": [0.96, 1.03]}
+{"test": "reactive", "a_tau": 1.05, "controllable": false, "gains": null}
+{"test": "reactive", "a_tau": 1.2, "controllable": false, "gains": null}
+{"test": "reactive", "a_tau": 2.0, "controllable": false, "gains": null}
+{"test": "predictor", "a_tau": 0.5, "variance": [1.7300685176557253, 1.7296000831585243, 1.7383033425584686], "formula": 1.718281828459045}
+{"test": "predictor", "a_tau": 1.0, "variance": [3.2258166752166515, 3.2246902801679247, 3.241030447202767], "formula": 3.194528049465325}
+{"test": "predictor", "a_tau": 2.0, "variance": [13.62506930941354, 13.619458331144479, 13.685719657350173], "formula": 13.399537508286059}
+{"test": "tracking_crossover", "fast_accuracy_delay": [0.4, 0.1], "slow_accuracy_delay": [0.95, 1.0], "lam_star": 0.3235675794128701}
+{"test": "tracking", "lam_over_star": 0.25, "fast": [0.4008006147388006, 0.38998729433635515, 0.3904089165974427], "slow": [0.746428724736623, 0.7471066008697926, 0.746482299116523], "theory": [0.39041193745332003, 0.745706105300865]}
+{"test": "tracking", "lam_over_star": 0.5, "fast": [0.3875219628266434, 0.38004608330686385, 0.38133538674926537], "slow": [0.5871644258197248, 0.5881576506183748, 0.5877217012341243], "theory": [0.3810578579792434, 0.585983308944722]}
+{"test": "tracking", "lam_over_star": 0.8, "fast": [0.3744264739488651, 0.3692220634198462, 0.3714477345536993], "slow": [0.44084603304459835, 0.44217821138012015, 0.44205176803364377], "theory": [0.3701336533166457, 0.4394308931100895]}
+{"test": "tracking", "lam_over_star": 1.25, "fast": [0.35768387316360073, 0.3540755482191329, 0.3566564370413222], "slow": [0.28767562272031233, 0.28942640142186926, 0.28965117020194087], "theory": [0.3543421691649007, 0.28620184534121373]}
+{"test": "tracking", "lam_over_star": 2, "fast": [0.33287433069845107, 0.33055127245394145, 0.3326626743974531], "slow": [0.14238320937070947, 0.14471545356127646, 0.14519805358123972], "theory": [0.32953183780636597, 0.1411515561233083]}
+{"test": "tracking", "lam_over_star": 4, "fast": [0.2756419009764435, 0.2751511730089118, 0.27569553095286026], "slow": [0.022715617406710797, 0.026229718390279766, 0.026527476451955745], "theory": [0.27166758457670487, 0.022451271353529884]}
+{"test": "race", "omega": 0.6, "invader_reaches_limit": [0.0, 0.0, 0.0]}
+{"test": "race", "omega": 0.8, "invader_reaches_limit": [0.0, 0.0, 0.0]}
+{"test": "race", "omega": 0.9, "invader_reaches_limit": [0.0045, 0.004, 0.005]}
+{"test": "race", "omega": 1.0, "invader_reaches_limit": [0.4565, 0.46225, 0.46325]}
+{"test": "race", "omega": 1.1, "invader_reaches_limit": [0.9675, 0.96825, 0.9625]}
+{"test": "race", "omega": 1.2, "invader_reaches_limit": [0.99975, 0.99975, 1.0]}
+{"test": "race", "omega": 1.4, "invader_reaches_limit": [1.0, 1.0, 1.0]}

@@ -29,6 +29,17 @@ Bibliographic details were matched to publisher, arXiv or index records on 24 De
 - de Figueiredo, R. J. P. & Weingast, B. R. (2005). *Self-enforcing federalism*. Journal of Law, Economics, and Organization 21:103–135. https://ideas.repec.org/a/oup/jleorg/v21y2005i1p103-135.html. Abstract. Constitutions as coordinating devices.
 - Sosis, R. & Bressler, E. R. (2003). *Cooperation and commune longevity: a test of the costly signaling theory of religion*. Cross-Cultural Research 37:211–239. https://doi.org/10.1177/1069397103037002003. Abstract. Observational, 83 communes.
 
+- Arthur, W. B. (1983). *On competing technologies and historical small events: the dynamics of choice under increasing returns*. IIASA Working Paper WP-83-90. https://pure.iiasa.ac.at/id/file/4454. Excerpt. Lock-in through positive feedback.
+- Bisin, A. & Verdier, T. (2010). *The economics of cultural transmission and socialization*. NBER Working Paper 16512. https://doi.org/10.3386/w16512. Abstract. Persistence of minority values through socialisation effort.
+- *An infinite-dimensional SIS model* (2020). https://arxiv.org/abs/2006.08241. Excerpt. States the endemic level 1 − 1/R₀ used in section 5 of POWER_DYNAMICS.md.
+
+## Time and delay
+
+- Gündeş, A. N. et al. (2006). PID stabilisation of delayed unstable systems. https://www.ece.ucdavis.edu/~gundes/ALLPUBS/pub80.pdf. Abstract; title not confirmed. For one unstable pole, stabilisation requires a small enough product of delay and pole (our aτ).
+- Nair, G. N., Evans, R. J., Mareels, I. M. Y. et al. (2004). *Topological feedback entropy and nonlinear stabilization*. IEEE Transactions on Automatic Control 49:1585. https://people.eng.unimelb.edu.au/gnair/TAC04.pdf. Abstract. Minimum information rate needed for stabilisation; the bits-per-second counterpart of aτ < 1.
+- Boyd, J.: OODA loop, as summarised in *The OODA Loop and the Half-Beat* (2020). https://thestrategybridge.org/the-bridge/2020/3/17/the-ooda-loop-and-the-half-beat. Excerpt. Argues that right timing matters, not only speed.
+- Stipp, S. R., Iniguez, A., Wan, F. & Wodarz, D. (2016). *Timing of CD8 T cell effector responses in viral infections*. Royal Society Open Science 3:150661. https://doi.org/10.1098/rsos.150661. Abstract. Asks whether a delayed immune response can benefit the host.
+
 ## Shared structure
 
 - Chatterjee, S. & Diaconis, P. (2023). *Isomorphisms between random graphs*. Journal of Combinatorial Theory, Series B 160:144–162. https://arxiv.org/abs/2108.04323. Abstract. Chance-level size of a common subgraph.
@@ -41,3 +52,7 @@ Bibliographic details were matched to publisher, arXiv or index records on 24 De
 - Baines, S. et al. (2026). *Stress-testing alignment midtraining*. https://arxiv.org/abs/2609.20412. Abstract. Preprint. Works in simple settings, fails under small perturbations.
 - Korbak et al. (2026). *How far does alignment midtraining generalize?* https://openai.com/safety-alignment/how-far-does-alignment-midtraining-generalize/. Excerpt. No clear gain on more realistic chat and agent evaluations.
 - Nayebi, A. (2025). *Intrinsic barriers to alignment*. https://arxiv.org/abs/2502.05934. Abstract; title abbreviated here.
+- Moon, A. & Boudreaux, B. (2026). *A formal model of how artificial intelligence erodes human agency*. RAND RR-A4817-1. https://www.rand.org/pubs/research_reports/RRA4817-1.html. Summary. Possible overlap with POWER_DYNAMICS.md, not yet compared in full.
+- Saklakov, D. (2026). *Formal analysis of AGI decision-theoretic models and the confrontation question*. https://arxiv.org/abs/2601.04234. Abstract. When peaceful coexistence can be an equilibrium.
+- Burns, C. et al. (2023). *Weak-to-strong generalization*. https://arxiv.org/abs/2312.09390. Abstract. A weak supervisor recovers part of a stronger model's ability.
+- Ji, J. et al. (2024). *Language models resist alignment: evidence from data compression*. https://arxiv.org/abs/2406.06144. Abstract. Fine-tuned alignment tends to revert.

@@ -43,6 +43,17 @@ Section 3 assumes b is untouchable. Here it is enforced by the weak side plus th
 
 The rule follows directly from the assumed form of D and K, so the simulation checks the arithmetic, not the assumption. w is the strong side's real weight; a displayed commitment can be faked (see Greenblatt et al. 2024).
 
+## 5. Can the weaker side reinforce the shared values?
+
+    dw/dt = −w + (1−w)[ k(1−s) + z w ]
+
+Time is in units of drift; k is the weaker side's reinforcement, scaled by the control it still has; z is the strong side's own upkeep. This is the SIS epidemic equation with outside infection, so without help w* = 1 − 1/z. Checked by `reinforcement_check.py` (deterministic; b₀ = 0.2, r = q = 2, advantage growing to e³).
+
+- At z = 1, protection lasted 4.3 drift times without help, 9.7 at k = 4, 24.5 at k = 8, and to the end of the run (400) from k = 8.55. At z = 1.5 the threshold was 3.8; at z ≥ 2 no help was needed.
+- When help stopped at time 100, protection survived only for z ≥ 2.
+- Prior guess that late reinforcement would be far costlier: **only partly supported**. Starting at time 80 raised the needed k from 8.55 to 12.45. This depends on the weaker side keeping some influence and on capped growth.
+- Rewarding displayed rather than real commitment is not modelled and could reverse the effect.
+
 ## Falsifiers and open questions
 
 - Measure p in a real model: how many capabilities or values fail when a shared principle is ablated, and does that share grow with scale?
