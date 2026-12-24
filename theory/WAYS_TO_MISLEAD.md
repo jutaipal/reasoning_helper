@@ -21,7 +21,7 @@
 
 Telling each audience what it wants to hear differs from lying: every version may be defensible alone, and only the comparison shows the problem.
 
-A measure of misleading in bits is work in progress on the [`research/theory` branch](https://github.com/jutaipal/reasoning_helper/blob/research/theory/theory/MISLEADING_BITS.md).
+For a measure of misleading in bits (work in progress), see [MISLEADING_BITS.md](MISLEADING_BITS.md).
 
 ## Links to this repository
 
