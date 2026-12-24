@@ -1,0 +1,6 @@
+untrained k50_first_order exponent vs width 1.122 per seed [1.04, 1.143, 1.184] n 12
+untrained capacity exponent vs width 0.884 per seed [0.862, 0.692, 0.961] n 11
+untrained capacity_predicted exponent vs width 0.929 per seed [0.865, 0.867, 1.055] n 12
+trained k50_first_order exponent vs width 1.009 per seed [1.037, 0.888, 1.102] n 12
+trained capacity exponent vs width 1.035 per seed [0.997, 0.998, 1.111] n 12
+trained capacity_predicted exponent vs width 1.033 per seed [0.964, 0.973, 1.16] n 12

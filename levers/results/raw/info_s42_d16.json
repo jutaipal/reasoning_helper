@@ -1,0 +1,1 @@
+{"seed": 42, "d": 16, "loss_untrained": 4.951501369476318, "loss_trained": 2.2696197032928467, "corpus_sha256": "9e2021f2421dcced7c43e6180cfa49ecbe05f81ee5e16878afa1609036188167", "corpus_train_bytes": 4002280, "torch": "2.16.0+cu132", "seconds": 125}
