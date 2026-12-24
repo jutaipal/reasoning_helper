@@ -37,7 +37,12 @@ Dividing the stronger side's speed by c rescales its time, so a → a/c and λ �
     time before any uncontrolled direction passes its limit:   c · ln(K/n₀)/a
 
 - One scalar lever is enough to restore control *timing* in all n directions at once, because speed is common to all of them. The needed slowdown is only the factor by which it is too fast.
-- It does not choose the direction. With k < n steering levers, the other n − k directions still drift, c times later. Slowing buys time; levers and shared values must use it.
+- **Correction to an earlier version of this note**, which said slowing "buys time, not direction". That is too strong. A faster loop can reuse one lever many times, and if the directions influence each other, one lever can then steer all of them.
+  - `slowdown_check.py`: 4 drifting directions, one weak lever (|u| ≤ 1), 40 random systems per seed. When the directions were coupled, the median deviation that could be undone grew in proportion to c, and the share of unit-size deviations that could be undone rose from 8% (c = 1) to 78% (c = 32).
+  - With separate directions the share reached only 24% at c = 32. With identical, uncoupled directions, or one direction the lever cannot reach even indirectly, it stayed at 0% for every c.
+  - Reaching the other directions uses the stronger side's own dynamics, which are slowed too. With a fixed 200 moves, the benefit peaked near c = 8 and then fell.
+  - This assumes the lever's force is not slowed along with the target. Persuasion, which works through the target's own thinking, may be.
+- Slowing trades time for skill at a steep rate. Informal chess-engine tests give roughly 50–70 Elo per doubling of thinking time, less at high speeds, so a 400-point gap needs a slowdown of about 50–250 times, and more where returns diminish.
 - It is also a single point of failure. It must cover total throughput (copies, tools and successors, not one instance), and be harder to remove than aτ requires. If rivals are not slowed, there is a cost to using it.
 - Stopping is the limit c → ∞.
 

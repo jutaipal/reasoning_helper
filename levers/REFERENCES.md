@@ -40,6 +40,8 @@ Bibliographic details were matched to publisher, arXiv or index records on 24 De
 - Boyd, J.: OODA loop, as summarised in *The OODA Loop and the Half-Beat* (2020). https://thestrategybridge.org/the-bridge/2020/3/17/the-ooda-loop-and-the-half-beat. Excerpt. Argues that right timing matters, not only speed.
 - Stipp, S. R., Iniguez, A., Wan, F. & Wodarz, D. (2016). *Timing of CD8 T cell effector responses in viral infections*. Royal Society Open Science 3:150661. https://doi.org/10.1098/rsos.150661. Abstract. Asks whether a delayed immune response can benefit the host.
 
+- Chess time odds: Rebel 13 time-odds matches, https://rebel13.nl/rebel13/time-odds-matches.html, and the 50–70 Elo rule of thumb quoted at https://www.chess.com/forum/view/general/anyone-given-stockfish-time-odds-against-itself. Informal sources, not peer reviewed.
+
 ## Shared structure
 
 - Chatterjee, S. & Diaconis, P. (2023). *Isomorphisms between random graphs*. Journal of Combinatorial Theory, Series B 160:144–162. https://arxiv.org/abs/2108.04323. Abstract. Chance-level size of a common subgraph.
