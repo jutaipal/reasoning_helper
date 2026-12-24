@@ -38,3 +38,10 @@ These support investigating shared reasoning patterns, not the stronger claim th
 
 Lampinen et al. and Eisape et al. above provide direct empirical evidence of some human-like reasoning patterns in language models, while showing that model and human errors are not identical. The proposed FN/FP layering, actual optimal thresholds, and causal explanation of shared reasoning errors need independent experimental evaluation.
 
+## Fallacies, overstatement and misleading statements (added 2026-12-24)
+
+DOIs checked. What was read, and how far, is marked where each paper is used.
+
+- Fallacies as graded evidence: Hahn & Oaksford (2007), https://doi.org/10.1037/0033-295x.114.3.704. Used in [GRADED_RULES.md](theory/GRADED_RULES.md).
+- Fallacy, spin and overstatement detectors: listed in the [fallacy detector README](fallacy_detector/README.md).
+- Deception and misleading statements: McCornack (1992), Rogers et al. (2017), Shackel (2005), Frankfurt, Kerr (1998) and Greenberg (2009), listed in [WAYS_TO_MISLEAD.md](theory/WAYS_TO_MISLEAD.md).

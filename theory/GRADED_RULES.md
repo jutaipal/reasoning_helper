@@ -2,6 +2,8 @@
 
 2026-12-24. Elementary results applied to this repository's own rules; no novelty claim.
 
+**Prior work.** Treating named fallacies as arguments of graded strength is an established idea: Hahn and Oaksford (2007), [The rationality of informal argumentation](https://doi.org/10.1037/0033-295x.114.3.704) (not read in full), and (2006), [A normative theory of argument strength](https://doi.org/10.22329/il.v26i1.428) (not read in full), measure it with Bayesian probability. Hahn and Hornikx (2015), [A normative framework for argument quality](https://doi.org/10.1007/s11229-015-0815-0) (not read in full), extend it to argument schemes. This note applies the idea to the repository's own rules.
+
 **Problem.** "Correlation is not causation" is often used as if it meant "correlation is no evidence of causation". That commits F42: a degree of support is replaced by yes or no. Any rule here can be misused this way. Naming a fallacy shows that a conclusion is overstated, not that it is false or that the reason is worthless.
 
 ## 1. Weak evidence has a direction
