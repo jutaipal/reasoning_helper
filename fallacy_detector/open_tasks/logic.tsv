@@ -1,0 +1,9 @@
+id	problem	answer
+L1	Everyone loves anyone who loves someone. Anne loves Beth. Does it follow that Charles loves Diana?	yes
+L2	Every server in a cluster forwards to any server that forwards to at least one server. Server K forwards to server M. Servers P and R are also in the cluster. Does it follow that P forwards to R?	yes
+L3	Everyone loves anyone who is loved by someone. Anne loves Beth. Does it follow that Charles loves Diana?	no
+L4	No one loves anyone who loves someone. Anne loves Beth. Does it follow that Charles does not love Diana?	no
+L5	Exactly one of these two statements about a hand of cards is true. (1) If there is a king in the hand, there is an ace. (2) If there is not a king in the hand, there is an ace. What follows about the ace?	there is no ace
+L6	Exactly one of these three statements about a hand of cards is true. (1) There is a king or an ace, or both. (2) There is a queen or an ace, or both. (3) There is a jack or a ten, or both. Can there be an ace in the hand?	no
+L7	Jack is looking at Anne, and Anne is looking at George. Jack is married and George is not. Is a married person looking at an unmarried person: yes, no, or cannot be determined?	yes
+L8	Either June is in Wales or Charles is in Scotland, but not both. Either Charles is in Scotland or Kate is in Ireland, but not both. What follows about June and Kate?	June is in Wales if and only if Kate is in Ireland
