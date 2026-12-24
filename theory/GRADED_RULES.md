@@ -54,3 +54,23 @@ A strong correlation roughly triples the probability here, and much of the remai
 - **Discovery:** use correlations, analogies, expert opinion and other weak evidence to rank candidates. Do not drop a candidate because its support has a fallacy's name.
 - **Verification:** compare the strength of the wording with the strength of the evidence. "X causes Y" needs the alternatives made unlikely; "X is a more likely cause than before" needs only a likelihood ratio above one.
 - **Some errors are not matters of degree:** a wrong count, a wrong formula or an irrelevant premise gives no support as stated. `fallacy_detector/catalogue.tsv` marks each form `graded` or `none`. This split is a judgement and depends on context.
+
+## 5. Balancing false alarms and misses
+
+Let a detector flag unsound steps at rate a and sound steps at rate b, and let q be the share of steps that are unsound. With h the binary entropy, one flag carries
+
+I = h(qa + (1 − q)b) − q h(a) − (1 − q) h(b) bits about whether the step is unsound.
+
+- **The most informative threshold maximises I.** It depends on q, so a threshold tuned on half-and-half pairs need not suit real text. The highlighter page takes q as an input.
+- **It is not the 0.5 rule.** For calibrated confidence, the threshold with least expected cost is C_fp/(C_fp + C_miss), which is 0.5 for equal costs. That minimises mistakes, not lost information. When errors are rare, the most informative threshold is lower.
+- **Any flag loses information.** A flag is a function of the confidence score, so it cannot carry more information than the score (data-processing inequality). Reporting only the flag is F42 again: keep the score.
+
+Illustration, not a measurement (scores normal with unit variance, means 1.5 apart):
+
+| Unsound steps | Flag at the most informative cut | Flag at probability 0.5 | Full score |
+|---|---|---|---|
+| 50% | 0.23 bits | 0.23 | 0.32 |
+| 20% | 0.15 | 0.12 | 0.22 |
+| 5% | 0.048 | 0.017 | 0.071 |
+
+The checker's real a, b and q are not known yet, so no threshold in this repository has been shown to be optimal.

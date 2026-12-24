@@ -38,8 +38,8 @@ textarea{width:100%;min-height:300px;padding:14px;font:16px/1.6 Inter,Helvetica,
 <section style="border-top:1px solid var(--rule)"><div class="w"><h2>Measure the false alarms</h2>
 <p>Runs the checker on 72 matched pairs: two short arguments on one topic, one unsound and one sound. It also checks 12 careful claims from weak evidence, such as “this correlation makes a cause more likely”, which should not be flagged. It makes 13 requests on your Claude allowance and then shows which threshold separates the pairs best.</p>
 <div class="row"><button id="test">Run the test</button><button id="tstop" hidden>Stop</button><button id="tcopy" hidden>Copy test data</button></div><p id="tmsg" role="status"></p>
-<div id="tres" hidden><svg id="roc" role="img" aria-label="Share of unsound and sound arguments flagged at each threshold"></svg><div style="overflow-x:auto"><table id="tt"></table></div>
-<p class="dim">The pairs are short, synthetic and written by an AI, and Claude judges them too. Expect real papers to be harder, so treat the best threshold as a starting point.</p></div></div></section>
+<div id="tres" hidden><label for="prev">Expected share of unsound steps in your texts (%)</label> <input id="prev" type="number" min="1" max="99" step="1" value="50" style="width:90px;min-height:44px;font:16px Inter,sans-serif;padding:0 10px;color:inherit;background:var(--bg);border:1px solid var(--rule);border-radius:6px"><svg id="roc" role="img" aria-label="Share of unsound and sound arguments flagged at each threshold"></svg><div style="overflow-x:auto"><table id="tt"></table></div>
+<p class="dim">The most informative threshold tells you most, in bits, about which steps are unsound, given the share above. It treats neither mistake as worse. If a false alarm costs you more than a miss, go higher. Any yes/no flag loses information, so read the confidence too.</p><p class="dim">The pairs are short, synthetic and written by an AI, and Claude judges them too. Expect real papers to be harder, so treat the best threshold as a starting point.</p></div></div></section>
 <script type="application/json" id="cat">__CAT__</script><script type="application/json" id="pairs">__PAIRS__</script>
 <script>
 {
@@ -50,9 +50,9 @@ const grp=i=>!CAT[i]?'other':i[0]=='S'?'standard':CAT[i].eq=='='?'shared':'patch
 const name=i=>CAT[i]?`Argument from ${CAT[i].from} to ${CAT[i].to}`:'Unsupported step';
 const EX={text:"Sleep quality and memory were measured once in 212 students. Students who slept poorly scored lower on the memory test (p < 0.001). Poor sleep therefore impairs memory, and the effect is a large one.\n\nWe also tested 40 blood markers, and one of them, ferritin, differed between good and poor sleepers (p = 0.03). Ferritin is therefore a marker of poor sleep. Memory did not differ between men and women (p = 0.21), so sex has no influence on memory.\n\nOur classifier separated good from poor sleepers with 94% accuracy on nights held out from the same students. It may be less accurate in people it has not seen.",
 flags:[{quote:"Poor sleep therefore impairs memory",id:"F15",confidence:.85,problem:"Both were measured once, so stress or illness could cause both.",defence:"Sleep loss is known to impair memory in experiments."},{quote:"the effect is a large one",id:"F09",confidence:.8,problem:"A small p-value is given, but no effect size.",defence:"The size may be reported elsewhere."},{quote:"Ferritin is therefore a marker of poor sleep",id:"F16",confidence:.75,problem:"With 40 tests, about two would reach p < 0.05 by chance.",defence:"Ferritin has a plausible link to sleep."},{quote:"so sex has no influence on memory",id:"F23",confidence:.7,problem:"A non-significant difference is read as no difference.",defence:"With 212 students a large difference would probably have shown."},{quote:"separated good from poor sleepers with 94% accuracy",id:"F17",confidence:.3,problem:"The same students appear in training and test data.",defence:"The next sentence limits the claim."}]};
-let S={text:EX.text,flags:EX.flags,ex:true,edit:false,lost:0,thr:.5,off:{},test:null},sel=null,ctl=null,sample;
-try{const v=JSON.parse(localStorage.getItem('ic1'));if(v){S.thr=v.thr||.5;S.off=v.off||{};S.test=v.test||null}}catch(e){}
-const keep=()=>{try{localStorage.setItem('ic1',JSON.stringify({thr:S.thr,off:S.off,test:S.test}))}catch(e){}};
+let S={text:EX.text,flags:EX.flags,ex:true,edit:false,lost:0,thr:.5,off:{},test:null,prev:50},sel=null,ctl=null,sample;
+try{const v=JSON.parse(localStorage.getItem('ic1'));if(v){S.thr=v.thr||.5;S.off=v.off||{};S.test=v.test||null;S.prev=v.prev||50}}catch(e){}
+const keep=()=>{try{localStorage.setItem('ic1',JSON.stringify({thr:S.thr,off:S.off,test:S.test,prev:S.prev}))}catch(e){}};
 const RAW=__PROMPT__,PV=__VERSION__,GRADED=__GRADED__;
 const PROMPT=p=>RAW.replace('{{FORMS}}',()=>Object.entries(CAT).map(([i,c])=>`${i} (${c.sup=='graded'?'graded':'no support'}): from ${c.from} to ${c.to} [sound when: ${c.when}]`).join('\n')).replace('{{PASSAGES}}',()=>JSON.stringify(p));
 const ask=async(p,signal)=>{const r=await sample.json(PROMPT(p),{signal,cache:false});for(const k in p){const v=r?.[k];if(!v||!Array.isArray(v.flags))throw{message:'Claude sent an incomplete answer. Try again.'};
@@ -62,7 +62,7 @@ const find=(t,q)=>{const m=t.match(new RegExp(q.trim().split(/\s+/).map(w=>w.rep
 const shown=()=>S.flags.filter(f=>f.confidence>=S.thr-1e-9&&!S.off[grp(f.id)]).sort((a,b)=>find(S.text,a.quote)[0]-find(S.text,b.quote)[0]);
 const pick=f=>{sel=sel===f?null:f;draw();if(sel)document.querySelector('mark.on')?.scrollIntoView({block:'nearest'})};
 function draw(){
- $('thr').value=S.thr;$('tv').textContent=S.thr.toFixed(2);
+ $('thr').value=S.thr;if(document.activeElement!==$('prev'))$('prev').value=S.prev;$('tv').textContent=S.thr.toFixed(2);
  const pass=S.flags.filter(f=>f.confidence>=S.thr-1e-9);
  $('groups').replaceChildren(...G.filter(([g])=>g!='other'||S.flags.some(f=>grp(f.id)==g)).map(([g,n])=>{const l=el('label',g),i=el('input');i.type='checkbox';i.id='g-'+g;i.checked=!S.off[g];i.onchange=()=>{S.off[g]=!i.checked;keep();draw();$('g-'+g).focus()};l.append(i,el('span','k',n),el('span','n',String(pass.filter(f=>grp(f.id)==g).length)));return l}));
  const F=shown(),out=$('out');out.replaceChildren();
@@ -73,17 +73,19 @@ function draw(){
  $('list').replaceChildren(...(S.edit?[]:F.map(f=>{const li=el('li',grp(f.id)),b=el('button'),c=CAT[f.id];b.setAttribute('aria-expanded',f===sel);b.append(el('b','',name(f.id)),el('span','m',`${G.find(g=>g[0]==grp(f.id))[1]} · confidence ${f.confidence.toFixed(2)}`));b.onclick=()=>pick(f);li.append(b);
   if(f===sel||F.length<=2){const d=el('dl');for(const[t,x]of[['Problem',f.problem],['Kind of error',c&&(c.sup=='graded'?'Overstated: the reason is some evidence, but the wording claims more.':'No support as stated: a wrong quantity, a wrong step or an irrelevant reason.')],['Best defence',f.defence],['Would be sound when',c?.when],['Name',c&&`${c.name} (${f.id})`]])if(x)d.append(el('dt','',t),el('dd','',x));li.append(d)}return li})));
  if(!S.edit&&(hid||S.lost))$('list').append(el('li','dim',[hid&&`${hid} more hidden by the threshold or group filter.`,S.lost&&`${S.lost} dropped because the quoted words are not in the text.`].filter(Boolean).join(' ')));
- const T=S.test,B=$('best');B.hidden=!T;if(T){B.textContent=`Best on test ${T.best.toFixed(2)}`;B.dataset.t=T.best;const r=at(T,S.thr);$('tn').textContent=`On the 72 test pairs this setting flags ${pc(r[0])} of unsound and ${pc(r[1])} of sound arguments.${T.v===PV?'':' That test used an older version of the checker, so run it again.'}`}else $('tn').textContent='Lower finds more errors and raises more false alarms. Confidence is Claude\u2019s own estimate; run the test below to see measured rates.';
+ const T=S.test,B=$('best');const bt=T&&best(T);B.hidden=bt==null;if(T){if(bt!=null){B.textContent=`Most informative ${bt.toFixed(2)}`;B.dataset.t=bt}const r=at(T,S.thr);$('tn').textContent=`On the 72 test pairs this setting flags ${pc(r[0])} of unsound and ${pc(r[1])} of sound arguments.${T.v===PV?'':' That test used an older version of the checker, so run it again.'}`}else $('tn').textContent='Lower finds more errors and raises more false alarms. 0.5 suits equal costs only if Claude\u2019s confidence is accurate, which is untested. Run the test below for measured rates.';
  roc()}
 const pc=x=>Math.round(100*x)+'%',at=(T,t)=>[T.bad,T.good].map(a=>a.filter(x=>x>=t-1e-9).length/a.length);
 const H=p=>p<=0||p>=1?0:-p*Math.log2(p)-(1-p)*Math.log2(1-p),TH=[...Array(18)].map((_,i)=>+(.1+i*.05).toFixed(2));
-const mi=([a,b])=>H((a+b)/2)-(H(a)+H(b))/2;
+const mi=([a,b])=>{const q=S.prev/100;return a>b?H(q*a+(1-q)*b)-q*H(a)-(1-q)*H(b):0};
+const best=T=>{const M=TH.map(t=>mi(at(T,t))),top=Math.max(...M),tie=TH.filter((_,i)=>M[i]>=top-1e-9);return top>1e-9?tie[tie.length>>1]:null};
 function roc(){const T=S.test;$('tres').hidden=$('tcopy').hidden=!T;if(!T)return;const s=$('roc'),w=s.clientWidth||600,h=240,X=t=>44+(t-.1)/.85*(w-60),Y=v=>12+(1-v)*(h-56),ln=(k,c,d)=>`<path d="M${TH.map(t=>X(t)+','+Y(at(T,t)[k])).join('L')}" fill="none" stroke="var(${c})" stroke-width="2.5" stroke-dasharray="${d}"/>`;
  s.setAttribute('viewBox',`0 0 ${w} ${h}`);s.innerHTML=`<path d="M44,12V${h-44}H${w-16}" fill="none" stroke="currentColor"/>`+[0,.5,1].map(v=>`<text x="38" y="${Y(v)+5}" text-anchor="end">${100*v}</text>`).join('')+[.1,.5,.9].map(v=>`<text x="${X(v)}" y="${h-24}" text-anchor="middle">${v}</text>`).join('')+`<text x="${(w+28)/2}" y="${h-4}" text-anchor="middle">Minimum confidence (flagged, %)</text>`+ln(0,'--p','')+ln(1,'--s','6 5')+`<line x1="${X(S.thr)}" x2="${X(S.thr)}" y1="12" y2="${h-44}" stroke="var(--dim)" stroke-dasharray="2 4"/>`;
  const low=TH.find(t=>at(T,t)[1]<=.05),row=(n,t)=>{const r=el('tr');r.append(el('td','',n),el('td','',t==null?'none':t.toFixed(2)),...(t==null?['–','–','–']:[...at(T,t),T.graded?T.graded.filter(x=>x>=t-1e-9).length/T.graded.length:NaN].map(x=>isNaN(x)?'–':pc(x))).map(x=>el('td','',x)));return r},hd=el('tr');['Setting','Threshold','Unsound flagged (solid)','Sound flagged (dashed)','Careful weak claims flagged'].forEach(x=>hd.append(el('th','',x)));
- $('tt').replaceChildren(hd,row('Most informative',T.best),row('At most 5% false alarms',low),row('Current',S.thr))}
+ $('tt').replaceChildren(hd,row('Most informative',best(T)),row('At most 5% false alarms',low),row('Current',S.thr))}
 const ready=async m=>{sample??=await window.claude?.use?.('sample');if(!sample)m.textContent='Checking needs Claude. Open this page on claude.ai while signed in.';return sample};
 const setT=t=>{S.thr=+t;keep();draw()};$('thr').oninput=e=>setT(e.target.value);$('pre').onclick=e=>e.target.dataset.t&&setT(e.target.dataset.t);
+$('prev').onchange=e=>{const v=Math.round(+e.target.value);S.prev=v>=1&&v<=99?v:50;e.target.value=S.prev;$('tmsg').textContent='';keep();draw()};
 $('edit').onclick=()=>{S.edit=true;$('txt').value=S.ex?'':S.text;$('msg').textContent='';draw();$('txt').focus()};
 $('stop').onclick=$('tstop').onclick=()=>ctl?.abort();
 $('check').onclick=async()=>{const t=$('txt').value.trim();if(!t){$('msg').textContent='Paste some text first.';return}
@@ -104,8 +106,8 @@ $('test').onclick=async()=>{const m=$('tmsg');$('test').disabled=true;m.textCont
  try{for(let i=0;i<jobs.length;i++){m.textContent=`Request ${i+1} of ${jobs.length+1}…`;const p={};jobs[i].forEach((x,j)=>p['t'+(j+1)]=x[2]);const r=await ask(p,ctl.signal);jobs[i].forEach((x,j)=>{const f=r['t'+(j+1)].flags.filter(y=>find(x[2],y.quote));res[x[0]+x[1]]={s:Math.max(0,...f.map(y=>y.confidence)),ids:f.map(y=>y.id)}})}
   const gp={};GRADED.forEach((x,j)=>gp['t'+(j+1)]=x);m.textContent='Request 13 of 13…';const gr=await ask(gp,ctl.signal);
   const T={v:PV,graded:GRADED.map((x,j)=>Math.max(0,...gr['t'+(j+1)].flags.filter(y=>find(x,y.quote)).map(y=>y.confidence))),date:new Date().toISOString(),ids:PAIRS.map(p=>p[0]),bad:PAIRS.map(p=>res[p[0]+0].s),good:PAIRS.map(p=>res[p[0]+1].s),types:PAIRS.map(p=>res[p[0]+0].ids)};
-  const M=TH.map(t=>{const r=at(T,t);return r[0]>r[1]?mi(r):0}),top=Math.max(...M),tie=TH.filter((_,i)=>M[i]>=top-1e-9);T.best=tie[tie.length>>1];S.test=T;keep();
-  m.textContent=top>0?`Done. The most informative threshold is ${T.best.toFixed(2)}.`:'Done, but no threshold separated unsound from sound arguments.'}
+  S.test=T;keep();const bt=best(T);
+  m.textContent=bt!=null?`Done. The most informative threshold is ${bt.toFixed(2)}.`:'Done, but no threshold separated unsound from sound arguments.'}
  catch(e){m.textContent=why(e)+' No test result was saved.'}finally{$('test').disabled=false;$('tstop').hidden=true;ctl=null;draw()}};
 const ro=new ResizeObserver(()=>roc());ro.observe($('tres').parentElement);
 const boot=d=>{if(d?.S){Object.assign(S,d.S);if(S.edit)$('txt').value=d.draft||''}draw()};
