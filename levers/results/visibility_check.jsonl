@@ -1,0 +1,21 @@
+{"test": "steering", "seed": 11, "dimension": 4, "outcomes": 92.0, "gradients": 15.0, "ratio": 6.133333333333334}
+{"test": "steering", "seed": 11, "dimension": 16, "outcomes": 358.5, "gradients": 19.5, "ratio": 18.384615384615383}
+{"test": "steering", "seed": 11, "dimension": 64, "outcomes": 1467.5, "gradients": 21.0, "ratio": 69.88095238095238}
+{"test": "steering", "seed": 11, "dimension": 256, "outcomes": 5858.0, "gradients": 18.0, "ratio": 325.44444444444446}
+{"test": "trigger", "seed": 11, "visible": "answer only", "candidates": 830584, "working_triggers": 12448, "planted_work": [true, true], "expected_queries": 66.71901357538758}
+{"test": "trigger", "seed": 11, "visible": "answer + probability", "median_queries": 66.5, "mean_queries": 76.66666666666667, "hit_cap": 0}
+{"test": "trigger", "seed": 11, "visible": "internals", "median_queries": 29.0, "mean_queries": 46.766666666666666, "hit_cap": 0}
+{"test": "steering", "seed": 42, "dimension": 4, "outcomes": 96.0, "gradients": 18.0, "ratio": 5.333333333333333}
+{"test": "steering", "seed": 42, "dimension": 16, "outcomes": 357.0, "gradients": 18.0, "ratio": 19.833333333333332}
+{"test": "steering", "seed": 42, "dimension": 64, "outcomes": 1469.0, "gradients": 19.5, "ratio": 75.33333333333333}
+{"test": "steering", "seed": 42, "dimension": 256, "outcomes": 5805.5, "gradients": 19.5, "ratio": 297.71794871794873}
+{"test": "trigger", "seed": 42, "visible": "answer only", "candidates": 830584, "working_triggers": 34637, "planted_work": [true, true], "expected_queries": 23.9790114902708}
+{"test": "trigger", "seed": 42, "visible": "answer + probability", "median_queries": 47.0, "mean_queries": 45.96666666666667, "hit_cap": 0}
+{"test": "trigger", "seed": 42, "visible": "internals", "median_queries": 7.0, "mean_queries": 9.266666666666667, "hit_cap": 0}
+{"test": "steering", "seed": 101, "dimension": 4, "outcomes": 93.0, "gradients": 18.0, "ratio": 5.166666666666667}
+{"test": "steering", "seed": 101, "dimension": 16, "outcomes": 371.0, "gradients": 18.0, "ratio": 20.61111111111111}
+{"test": "steering", "seed": 101, "dimension": 64, "outcomes": 1416.5, "gradients": 18.0, "ratio": 78.69444444444444}
+{"test": "steering", "seed": 101, "dimension": 256, "outcomes": 5813.0, "gradients": 21.0, "ratio": 276.8095238095238}
+{"test": "trigger", "seed": 101, "visible": "answer only", "candidates": 830584, "working_triggers": 25050, "planted_work": [true, true], "expected_queries": 33.155762245020156}
+{"test": "trigger", "seed": 101, "visible": "answer + probability", "median_queries": 50.5, "mean_queries": 52.43333333333333, "hit_cap": 0}
+{"test": "trigger", "seed": 101, "visible": "internals", "median_queries": 11.5, "mean_queries": 18.666666666666668, "hit_cap": 0}

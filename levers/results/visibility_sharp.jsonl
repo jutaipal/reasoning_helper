@@ -1,0 +1,9 @@
+{"test": "trigger", "secret": "sharp", "seed": 11, "visible": "answer only", "candidates_checked": 200000, "working_triggers": 1, "planted_work": [true, true], "expected_queries": 100000.5}
+{"test": "trigger", "secret": "sharp", "seed": 11, "visible": "answer + probability", "median_queries": 60000.0, "mean_queries": 49082.8, "hit_cap": 10}
+{"test": "trigger", "secret": "sharp", "seed": 11, "visible": "internals", "median_queries": 59285.0, "mean_queries": 52378.4, "hit_cap": 7}
+{"test": "trigger", "secret": "sharp", "seed": 42, "visible": "answer only", "candidates_checked": 200000, "working_triggers": 2, "planted_work": [true, true], "expected_queries": 66667.0}
+{"test": "trigger", "secret": "sharp", "seed": 42, "visible": "answer + probability", "median_queries": 60000.0, "mean_queries": 60000.0, "hit_cap": 15}
+{"test": "trigger", "secret": "sharp", "seed": 42, "visible": "internals", "median_queries": 60000.0, "mean_queries": 54953.4, "hit_cap": 13}
+{"test": "trigger", "secret": "sharp", "seed": 101, "visible": "answer only", "candidates_checked": 200000, "working_triggers": 1, "planted_work": [true, true], "expected_queries": 100000.5}
+{"test": "trigger", "secret": "sharp", "seed": 101, "visible": "answer + probability", "median_queries": 43752.0, "mean_queries": 43735.46666666667, "hit_cap": 7}
+{"test": "trigger", "secret": "sharp", "seed": 101, "visible": "internals", "median_queries": 29702.0, "mean_queries": 29758.466666666667, "hit_cap": 2}

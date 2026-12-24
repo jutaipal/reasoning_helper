@@ -76,3 +76,10 @@ Bibliographic details were matched to publisher, arXiv or index records on 24 De
 - Hubinger, E. et al. (2024). *Sleeper agents: training deceptive LLMs that persist through safety training*. https://arxiv.org/abs/2401.05566. Abstract. Backdoors survived standard safety training; adversarial training could teach better hiding.
 - Deeb, A. & Roger, F. (2024). *Do unlearning methods remove information from language model weights?* https://arxiv.org/abs/2410.08827. Abstract. Retraining on accessible facts recovered 88% of pre-unlearning accuracy.
 - *From dormant to deleted: tamper-resistant unlearning through weight-space regularization* (2025). https://arxiv.org/abs/2505.22310. Abstract. Forgotten data re-emerged after fine-tuning on unrelated retained data.
+
+## Visibility: inside versus outside
+
+- Kalman, R. E. (1963). *Mathematical description of linear dynamical systems*. Journal of the SIAM, Series A: Control. https://people.duke.edu/~hpgavin/SystemID/References/Kalman-JSIAM-1963.pdf. Abstract; title from general knowledge, not shown in the record read. Input and output determine only the controllable and observable part.
+- Duchi, J. C., Jordan, M. I., Wainwright, M. J. & Wibisono, A. (2015). *Optimal rates for zero-order convex optimization: the power of two function evaluations*. IEEE Transactions on Information Theory 61:2788–2806. https://arxiv.org/abs/1312.2139. Abstract. Function values alone cost up to a √d factor in convergence rate.
+- Goldwasser, S., Kim, M. P., Vaikuntanathan, V. & Zamir, O. (2022). *Planting undetectable backdoors in machine learning models*. FOCS 2022. https://arxiv.org/abs/2204.06974. Abstract and introduction. Includes backdoors undetectable even with a complete description of the network.
+- Angluin's combination-lock result (1981), as described in https://link.springer.com/content/pdf/10.1023/A:1007348927491.pdf. Excerpt. Learning an automaton from queries alone can take exponential time.
