@@ -4,9 +4,10 @@
 >
 > - **Holds:** Results 1 and 2 follow from standard definitions and were checked numerically (`misleading_bits.py`).
 > - **Not shown:** that real readers behave like the model, or that misleading bits can be measured for real texts. No data from people have been collected.
-> - **Not reviewed:** no one else has checked the proofs, and prior work has only been searched briefly. Mismatched decoding, scoring rules and semantic information theory need a proper look before any novelty is claimed.
+> - **Known, not new:** a brief search found the definition and the main result in earlier work (see Prior work). Anything that remains, such as the repeated-source example, may be known too.
+> - **Not reviewed:** no one else has checked the proofs.
 
-2026-12-24. A standard information-theory calculation applied to misleading statements. The ingredients are known (see Sources); no novelty claim.
+2026-12-24. A standard information-theory calculation applied to misleading statements. The definition and the main result are already known (see Prior work); this note collects and applies them.
 
 ## 1. The model
 
@@ -79,25 +80,61 @@ D = 0 exactly when the listener's reading is the correct one for every message. 
 
 This gives a reason for reporting how many tests were run, which samples were dropped and what a term means: disclosure repairs the listener's model. In these terms, most entries in `WAYS_TO_MISLEAD.md` raise D: lies, ambiguity, undisclosed omission, overclaiming, hidden process and stories fitted to each audience.
 
-## 6. Limits
+### Disclosure is not enough by itself
+
+The rule needs a listener who allows for what is disclosed. In [Enke (2020)](https://doi.org/10.1093/qje/qjaa012), participants knew how signals were selected, yet beliefs moved about halfway towards ignoring the selection. Individuals mostly either corrected fully or not at all. A hint to attend to the missing signals roughly halved the error.
+
+Let χ be the weight given to the naive reading (0 = corrects fully, 1 = ignores the disclosure). Net gain in bits, for experiments that are each right 70% of the time:
+
+| Shown | χ = 0 | χ = 0.5 | χ = 1 | Misleads on average above |
+|---|---|---|---|---|
+| Best of 2 | +0.15 | +0.14 | +0.12 | never |
+| Best of 5 | +0.08 | +0.05 | −0.03 | χ ≈ 0.87 |
+| Best of 10 | +0.01 | −0.02 | −0.11 | χ ≈ 0.34 |
+
+So the heavier the selection, the less a footnote helps. Showing all results, or a corrected estimate, does not depend on the reader making the correction.
+
+## 6. One source heard many times
+
+A source is right 90% of the time. The listener hears it k times, through reviews, news and citations, and counts each as new evidence (F08, F31).
+
+| Reports heard | Truly independent | One source, recognised | One source, taken as independent |
+|---|---|---|---|
+| 1 | +0.53 | +0.53 | +0.53 |
+| 2 | +0.74 | +0.53 | +0.35 |
+| 3 | +0.86 | +0.53 | +0.05 |
+| 4 | +0.92 | +0.53 | **−0.27** |
+
+![Net gain against the number of reports](repeated_sources.svg)
+
+Every report is accurate to the source, and nobody lies. By the fourth, the listener would have been better off hearing nothing, because they become almost certain and are wrong one time in ten. The listener's error is in counting. This is one reason to trace claims to their original data, and why agreement between similar AI models is weak evidence. The crossing point depends on the 90%.
+
+Numbers: `misleading_extensions.py`.
+
+## 7. Limits
 
 - Needs a known truth, or an agreed best estimate, and the listener's belief. In real texts neither is directly observed, so **the checker does not measure misleading bits**. Its flags are judgements.
 - D measures an effect, not intent. An honest speaker with a mistaken listener also has D > 0. Intent needs evidence about what the speaker knew.
 - Listeners differ, so one text has a different D for each audience.
 - Bits treat all errors about T alike. Where consequences differ, use expected cost.
 
-## 7. Open questions
+## 8. Prior work
 
-1. **Prior work.** Is "information minus mismatch" already used to define misinformation?
-2. **Measurement.** Ask readers for a probability before and after reading an abstract whose correct answer is known. The mean change in log₂ probability of the truth estimates the net gain. Splitting it into information and misleading bits also needs the correct posterior.
-3. **Falsification.** Section 5 predicts that disclosing "best of five" should raise net gain. If readers ignore the disclosure, D does not fall and the practical claim fails.
-4. **Dependent messages.** Extend to several messages that share a source, where a listener who assumes independence counts the same evidence twice (F08, F31).
-5. **Certainty.** Net gain is minus infinity when a listener is certain and wrong. Decide whether to keep this or use a bounded score.
-6. **Formalisation.** Prove Results 1 and 2 in Lean.
+- **Definition.** [Kong et al. (2025)](https://doi.org/10.1098/rsif.2025.0161) (not read in full) define a misinformative message as one that, given the receiver's decoding function, moves their beliefs away from the true state, and measure information gain as the change in Kullback–Leibler divergence between belief and reality. That is the definition used here.
+- **Earlier versions.** Skyrms (*Signals*, 2010) calls a signal misleading when it moves probability in the wrong direction. [Fallis and Lewis (2017)](https://doi.org/10.1007/s11229-017-1536-3) (not read in full) discuss which measure of inaccuracy to use.
+- **Result 1.** [Kelly (1956)](https://doi.org/10.1002/j.1538-7305.1956.tb03809.x) (not read in full) links mutual information to a gambler's growth rate. [Rivoire and Leibler (2011)](https://doi.org/10.1007/s10955-011-0166-2) (not read in full) write the growth of populations as an information term with a divergence cost for a suboptimal strategy. This is the same structure as Result 1.
+- **Single messages.** [Finn and Lizier (2018)](https://doi.org/10.3390/e20110826) (not read in full) split pointwise information into informative and misinformative parts.
+- **What may be useful here** is the application: separating uninformed from misinformed readers, the disclosure and repeated-source examples, and the link to scientific reporting. No claim that these are first.
+
+## 9. Open questions
+
+1. **Measurement.** See the plan in [READER_STUDY.md](READER_STUDY.md).
+2. **Certainty.** Net gain is minus infinity when a listener is certain and wrong. Decide whether to keep this or use a bounded score.
+3. **Overlapping sources.** Extend section 6 from exact copies to partly shared data.
+4. **Formalisation.** Prove Results 1 and 2 in Lean.
 
 ## Sources
 
 - Shannon (1948), [A mathematical theory of communication](https://doi.org/10.1002/j.1538-7305.1948.tb01338.x) (not read in full).
-- Kelly (1956), [A new interpretation of information rate](https://doi.org/10.1002/j.1538-7305.1956.tb03809.x) (not read in full): information as a gambler's growth rate; betting on wrong beliefs costs the divergence.
 - Crawford and Sobel (1982), [Strategic information transmission](https://doi.org/10.2307/1913390) (not read in full), and Kamenica and Gentzkow (2011), [Bayesian persuasion](https://doi.org/10.1257/aer.101.6.2590) (not read in full): speakers whose interests differ from the listener's.
 - Frank and Goodman (2012), [Predicting pragmatic reasoning in language games](https://doi.org/10.1126/science.1218633) (not read in full): listeners who reason about how speakers choose words.

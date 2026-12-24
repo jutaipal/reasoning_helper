@@ -28,6 +28,8 @@ For a measure of misleading in bits (work in progress), see [MISLEADING_BITS.md]
 - Ambiguity: S18, F01. Shifting claim: S18, S25. Wrong confidence: F42 and `GRADED_RULES.md`. Framing: F09, F42. Selection: F12, S23, S10. Borrowed support: F31. Hidden process: F16.
 - **Limit of the inference checker.** Comparing two texts can also show shifting claims, dropped caveats and different stories for each audience. From one text, it can flag ambiguity, framing, strength and some shifting claims. It cannot detect invented data, omissions, hidden process or false citations. No flags does not mean that a text is honest.
 
+**Repetition without a lie.** One source heard several times can mislead even when each retelling is accurate, if the listener counts each as new evidence. See section 6 of [MISLEADING_BITS.md](MISLEADING_BITS.md).
+
 ## For scientific writing
 
 1. State what was done, including what failed and what was decided after seeing the data.

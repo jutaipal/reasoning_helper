@@ -1,0 +1,59 @@
+{
+ "best_of_n": {
+  "2": {
+   "net_correct": 0.151,
+   "net_half": 0.142,
+   "net_ignored": 0.119,
+   "misleads_above": null
+  },
+  "5": {
+   "net_correct": 0.081,
+   "net_half": 0.05,
+   "net_ignored": -0.025,
+   "misleads_above": 0.87
+  },
+  "10": {
+   "net_correct": 0.014,
+   "net_half": -0.016,
+   "net_ignored": -0.109,
+   "misleads_above": 0.34
+  }
+ },
+ "one_source_heard_k_times": {
+  "1": {
+   "repeats_as_independent": 0.531,
+   "truly_independent": 0.531
+  },
+  "2": {
+   "repeats_as_independent": 0.348,
+   "truly_independent": 0.742
+  },
+  "3": {
+   "repeats_as_independent": 0.047,
+   "truly_independent": 0.862
+  },
+  "4": {
+   "repeats_as_independent": -0.268,
+   "truly_independent": 0.922
+  },
+  "5": {
+   "repeats_as_independent": -0.585,
+   "truly_independent": 0.957
+  },
+  "6": {
+   "repeats_as_independent": -0.902,
+   "truly_independent": 0.975
+  }
+ },
+ "power_12_items": {
+  "neglect 0.0, 50 per arm": 0.828,
+  "neglect 0.0, 100 per arm": 0.97,
+  "neglect 0.0, 200 per arm": 1.0,
+  "neglect 0.0, 400 per arm": 1.0,
+  "neglect 0.5, 50 per arm": 0.25,
+  "neglect 0.5, 100 per arm": 0.465,
+  "neglect 0.5, 200 per arm": 0.782,
+  "neglect 0.5, 400 per arm": 0.963,
+  "all ignore the disclosure, 200 per arm (false positives)": 0.057
+ }
+}
