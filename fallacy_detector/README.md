@@ -9,7 +9,7 @@ Flags steps in a text where the reason does not support the conclusion, written 
 | `pairs.tsv` | 72 matched pairs: same scheme and topic, one unsound and one sound |
 | `detect.py` | the checker (text, JSON or highlighted HTML output) |
 | `bench.py` | pair benchmark, wording-leak check, outside test |
-| `web/` | the highlighter page: groups, major and minor flags scored separately, threshold slider and a built-in false-alarm test. `python web/build.py` rebuilds it from the TSV files. It asks Claude through a claude.ai artifact, so it checks nothing when opened as a local file |
+| `web/` | the highlighter page: groups, major and minor flags scored separately, a comparison of two texts, threshold slider and a built-in false-alarm test. `python web/build.py` rebuilds it from the TSV files. It asks Claude through a claude.ai artifact, so it checks nothing when opened as a local file |
 | `pilot_literature/` | exploratory pilot on published abstracts, summaries only |
 | `enrich.py` | tests whether error types are enriched between two sets of documents |
 | `test_detector.py` | offline tests with fake models |

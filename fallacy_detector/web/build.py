@@ -8,6 +8,9 @@ cat = {r["id"]: {"name": r["name"], "from": r["from"], "to": r["to"], "when": r[
 t = (H / "template.html").read_text(encoding="utf-8")
 prompt = (H.parents[1] / "prompts" / "INFERENCE_CHECK.md").read_text(encoding="utf-8").strip()
 assert all(prompt.count(k) == 1 for k in ("{{FORMS}}", "{{PASSAGES}}", "{{KIND}}"))
+compare = (H.parents[1] / "prompts" / "COMPARE_TEXTS.md").read_text(encoding="utf-8").strip()
+assert compare.count("{{TEXTS}}") == 1 and t.count("__COMPARE__") == 1
+t = t.replace("__COMPARE__", js(compare))
 assert all(t.count(k) == 1 for k in ("__CAT__", "__PAIRS__", "__PROMPT__", "__VERSION__", "__GRADED__"))
 t = (t.replace("__PROMPT__", js(prompt)).replace("__VERSION__", js(hashlib.sha256((prompt + js(cat)).encode()).hexdigest()[:8]))
      .replace("__GRADED__", js([r["sound"] for r in rows("graded_controls.tsv")])))
