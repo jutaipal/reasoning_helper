@@ -21,6 +21,16 @@ Let the possible explanations of a dependence between X and Y be H₁…H_m: X c
 
 P(H_i | data) = P(H_i) P(data|H_i) / Σ_j P(H_j) P(data|H_j).
 
+**Assumption to state first: is the set of explanations open or closed?** The usual rule, "correlation does not establish causation", assumes an open set: possibly infinite, with some alternative always unexamined. It does not hold in that form for a closed set.
+
+| Set of explanations | What a correlation can do |
+|---|---|
+| Closed and finite, all listed | Raise the probability of a cause; with the alternatives eliminated, establish it |
+| Infinite, but covered by classes that a design can exclude | The same, class by class: randomisation makes all pre-existing common causes, however many, independent of the treatment |
+| Open: something unlisted may remain, finite or infinite | Raise the probability, but only up to the cap below |
+
+So the dividing line is open against closed. Infinity matters because an infinite set cannot be checked one member at a time. In no row is the correlation worthless.
+
 - **A closed list allows inference by elimination.** In a finite system whose variables and explanations are all listed, ruling out the others leaves the cause. Time order removes Y → X, randomisation removes common causes, and a suitable null makes chance unlikely.
 - **An open list caps the conclusion.** If "something not listed" keeps probability u after the data, no listed explanation can exceed 1 − u. The work is in showing that u is small.
 - **Direction needs more than one correlation.** Two linear-Gaussian models, X → Y and Y → X, can fit one correlation equally well. Time order, interventions or other variables must separate them.
