@@ -1,6 +1,6 @@
 # The repeated linear game: too few levers or too little information (T003, continued)
 
-State x is the gap from the goal. Each round x' = A x + B₁u₁ + B₂u₂ + noise. The controller has k levers and R bits per round about x. The opponent pays for effort; G is its strength (effect² / cost). Checked by `repeated_check.py` and `repeated_check.c` (seeds 11, 42, 101).
+State x is the gap from the goal. Each round x' = A x + B₁u₁ + B₂u₂ + noise. The controller has k levers and R bits per round about x. The opponent pays for effort; G is its strength (effect² / cost). Checked by `repeated_check.py`, `repeated_check.c` and, for section 4, `history_check.py` (seeds 11, 42, 101).
 
 | Claim | Status |
 |---|---|
@@ -50,6 +50,25 @@ For separate goals with equal growth a, one lever each and R bits shared equally
 
 This is a corollary, not separately tested. Coupled goals with different growth rates can share one lever, but with little resistance (table).
 
+## 4. Opponents that learn from history
+
+**Prediction made beforehand:** such an opponent should do better than a memoryless one, landing between "sees x" and "sees the estimate". **Not supported** for the controller of section 2.
+
+**Argument.** The controller cancels its whole estimate each round, and its channel noise is fresh and private. Then the next state depends on the past only through x, which the opponent already sees. The opponent's value α' is the maximum, for each x separately, of a concave quadratic in its push (α < 1/G), so the best push is linear in x. This holds for any memory, inference or nonlinearity, so below G* the controller's guarantee holds against every opponent strategy. Above G* the simple linear opponent already wins. This assumes that the controller knows the current variance of x, to scale its channel.
+
+History helps only when something hidden persists:
+
+| Controller | What the learner gains | Evidence |
+|---|---|---|
+| Cancels fully, fresh private noise | nothing | 345 optimised policies with three rounds of memory: gain below 1e-12; 180 nonlinear variants all did worse |
+| Corrects only 90%, 70%, 50% of the gap | 0.1%, 1%, 5% of what seeing the estimate would give | exact solution for one or two settings, confirmed by simulation |
+| Rounds with a secret but fixed offset | about 95% after 200 to 400 rounds | payoff 1.264-1.269, against 1.268-1.271 if the offset is known and 1.226-1.227 with no guessing |
+| Rounds with a fresh private offset | a loss | payoff 1.190-1.197: the learner fits a pattern that is not there |
+
+So a fixed secret leaks and private randomness renewed each round does not, as in poker. In this example the stakes are small: knowing the offset raised the opponent's payoff by about 3.5%.
+
+Limits: one setting for rounding (a = 1.2, 1.5 nominal bits), one or two for partial correction, opponent at half the relevant critical strength. With 50% correction and a = 1.2 no stationary solution was found. The learner in the last row wrongly assumed a fixed offset; one that considered both options could avoid the loss but could not gain.
+
 ## Checks
 
 | Test | Result |
@@ -71,7 +90,7 @@ So one lever can formally control both modes, but an opponent 40 to 80,000 times
 
 ## Limits
 
-- Linear dynamics, quadratic costs, Gaussian noise, known a and G. The opponent uses the current state plus random pushes; one that infers the controller's estimate from history could do better, up to the "sees the estimate" formula.
+- Linear dynamics, quadratic costs, Gaussian noise, known a and G. The opponent knows the controller's rule; section 4 covers opponents that learn from history.
 - The Gaussian channel is ideal. Real digital codes need somewhat more bits.
 - Pure conflict in section 2; section 1 covers partly shared goals but with perfect information.
 - Levers and information are combined only for separate goals. Nonlinear systems, learning, and several coupled goals with few bits are open.
@@ -80,5 +99,6 @@ So one lever can formally control both modes, but an opponent 40 to 80,000 times
 ## Reproduce
 
     cd levers && for s in 11 42 101; do nohup python repeated_check.py $s; done > repeated_check.jsonl 2>&1
+    for s in 11 42 101; do nohup python history_check.py $s; done > history_check.jsonl 2>&1
 
-Needs gcc, NumPy. Rerunning seed 11 gave identical output.
+Needs gcc, NumPy, SciPy. Rerunning seed 11 gave identical output for both.
