@@ -7,7 +7,8 @@ State x is the gap from the goal. Each round x' = A x + B₁u₁ + B₂u₂ + no
 | Without an opponent, a runaway mode with growth a > 1 needs more than log₂ a bits per round | Known: data-rate theorem |
 | k levers hold at most k independent persistent goals; k levers are needed for k uncoupled modes with equal growth | Known: Tinbergen; controllability |
 | With perfect information, a finite worst-case cost needs opponent strength below a limit | Known: H-infinity control as a game |
-| Formulas below, combining the three | Derived here for a linear-Gaussian class. Related work on rate-limited H-infinity control exists (REFERENCES.md); novelty not established |
+| Critical strength G* below | Derived here, then found to be a scalar special case of known work on control over channels that drop messages, with drop probability 4^(−R): see [PRIOR_ART.md](PRIOR_ART.md) |
+| Steady-state formulas and goal count | Derived here; simple consequences of standard theory, not claimed as new |
 
 ## 1. Steady state: the one-shot formula survives
 

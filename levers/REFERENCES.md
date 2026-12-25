@@ -93,3 +93,16 @@ Bibliographic details were matched to publisher, arXiv or index records on 24 De
 - Basar, T. & Bernhard, P. (1995). *H-infinity-optimal control and related minimax design problems: a dynamic game approach*. Birkhauser. Cited from another paper's reference list; not read.
 - Leike, J. & Hutter, M. (2015). *Bad universal priors and notions of optimality*. COLT 2015. https://arxiv.org/abs/1510.04931. Abstract. Optimality of the ideal agent AIXI depends on its prior.
 - Alfonseca, M. et al. (2021). *Superintelligence cannot be contained: lessons from computability theory*. JAIR 70:65-76. https://jair.org/index.php/jair/article/view/12202. Abstract. Undecidability for arbitrary programs, not for one built to be checkable.
+
+## Prior art for the repeated game
+
+- Moon, J. & Basar, T. (2015). *Minimax control over unreliable communication channels*. Automatica 59:182-193. https://doi.org/10.1016/j.automatica.2015.06.019. Abstract. Worst-case control with dropped messages; thresholds in attenuation level and loss rates.
+- Moon, J. & Basar, T. (2014). *Minimax control with dropped control and measurement messages*, IFAC World Congress paper 0912 (title paraphrased, authors inferred from later citations). https://skoge.folk.ntnu.no/prost/proceedings/ifac2014/media/files/0912.pdf. Read through an automatic summary. Riccati equation and existence conditions; no scalar closed form reported.
+- Pulgar & Silva (2012). *An equivalence between data loss and SNR constraints*. Technical report. http://altair.elo.utfsm.cl/uploads/pdf/1363112584.2016_Pulgar_Silva_2012_TR.pdf. Read through an automatic summary. Equal second moments and optimal costs; stochastic disturbances only.
+- Maass, A. & Silva, E. I. *Control with erasure channels: performance characterization using an equivalent SNR constrained problem*. https://www.researchgate.net/publication/320498191. Abstract; authors from general knowledge.
+- Seiler, P. & Sengupta, R. (2005). *An H-infinity approach to networked control*. https://www.researchgate.net/publication/3032062. Abstract.
+- Aumann, R. & Maschler, M. (1960s; book 1995). *Repeated games with incomplete information*. As described in https://arxiv.org/abs/1202.4845 and https://arxiv.org/abs/1509.01727. Not read directly.
+- Khojasteh, M. J., Khina, A., Franceschetti, M. & Javidi, T. *Learning-based attacks in cyber-physical systems*. https://arxiv.org/abs/1809.06023. Excerpt. A privacy-enhancing signal hampers an attacker's learning.
+- Aguirre, A. *Control Inversion*, Appendix A. https://control-inversion.ai/11-appendix/. Read through an automatic summary. Heuristic information-rate limit for human oversight of faster AI.
+- *The alignment bottleneck* (2025). https://arxiv.org/abs/2509.15932. Excerpt.
+- *Out of control: why alignment needs formal control theory* (2025). https://arxiv.org/abs/2506.17846. Excerpt.

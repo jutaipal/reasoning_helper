@@ -81,4 +81,5 @@ Python 3.13, PyTorch 2.16.0 (CPU, one thread per process), NumPy, SciPy. The cor
 - [THREATS.md](THREATS.md): bluffing, discounting and infinite threats (`threat_check.py`).
 - [VISIBILITY.md](VISIBILITY.md): what seeing the graph is worth compared with inputs and outputs only (`visibility_check.py`).
 - [REPEATED.md](REPEATED.md): the repeated game, with limits on both levers and information (`repeated_check.py`).
+- [PRIOR_ART.md](PRIOR_ART.md): what is already known, including the reduction of the main formula to known results (`equivalence_check.py`).
 - [REFERENCES.md](REFERENCES.md): all sources, with what was actually read.
