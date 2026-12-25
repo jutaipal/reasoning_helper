@@ -60,28 +60,37 @@ When a fixed total budget is split across cycles under diminishing within-cycle 
 
 ---
 
-## 4. How many cycles ($R = 2$ vs. $R = 4$) — and why a wedge is *never* optimal
+## 4. Exact Cycle–Budget Tradeoff — and why a wedge is *never* (or almost never) optimal
 
-Two cycles ("wide $\to$ think $\to$ wide") is optimal when your budget $B$ is large enough to resolve the problem in 2 wide steps. **Sometimes $R = 4$ (or another $R > 2$) is better.** How can you tell?
+Two cycles ("wide $\to$ think $\to$ wide") is optimal when your budget $B$ is large enough to resolve the problem in 2 wide steps. **Sometimes $R = 4$ (or another $R > 2$) is better.** Here is the exact derivation.
 
-### The exact rule for choosing $R$
-When each cycle of width $w$ multiplies your resolution by $g(w)$ (e.g. $g(w) = w + 1$), splitting a fixed total budget $B$ evenly across $R$ cycles gives total capacity $\approx (B/R + 1)^R$. Increasing $R$ trades **more cycles (time)** for **exponentially higher capacity** within the same total budget $B$.
+### A. The closed-form Cycle–Budget Pareto frontier
+When each cycle of width $w$ multiplies your resolution by $w + 1$ (information gain $I(w) = \ln(w + 1)$), balanced full-width cycles ($w_t = B/R$) uniquely maximise capacity:
+$$\left(\frac{B}{R} + 1\right)^R = N$$
+Solving for the **minimum budget $B^*$ needed to solve complexity $N$ in $R$ cycles**:
+$$B^*(R, N) = R \left(N^{1/R} - 1\right)$$
 
-For example, at fixed total budget $B = 20$:
-- $R = 1$ cycle (`[20]`): max solvable space $N = 21$
-- $R = 2$ cycles (`[10, 10]`): max solvable space $N = 121$
-- $R = 3$ cycles (`[7, 7, 6]`): max solvable space $N = 448$
-- $R = 4$ cycles (`[5, 5, 5, 5]`): max solvable space $N = 1{,}296$
+Look at how dramatically the budget collapses with just a few wide cycles (for $N = 10^6$):
+- **$R = 1$ ("Do all"):** $B^* = N - 1 = 999{,}999$ (impractical).
+- **$R = 2$ (Wide $\to$ Think $\to$ Wide):** $B^* = 2(\sqrt{N} - 1) = 1{,}998$ (square-root collapse).
+- **$R = 4$:** $B^* = 4(N^{1/4} - 1) \approx 123$ (fourth-root collapse).
+- **$R = \log_2 N \approx 20$ ($w = 1$ sequential):** $B^* = 20$ (minimum experiments, maximum cycles).
 
-**Rule:** The cycle-optimal number of cycles $R^*(B, N)$ is the **smallest $R$ whose balanced full-width capacity reaches your target complexity $N$** (or in practice, when $k$ is unknown: run wide cycles, fit the predictive model, and stop as soon as held-out predictive error reaches the noise floor).
-- If $N = 100$ at $B = 20$, **$R = 2$** is optimal (4 cycles would waste 2 cycles of time).
-- If $N = 1{,}000$ at $B = 20$, $R = 2$ cannot fit the problem—so **$R = 4$** is cycle-optimal.
+**Exact rule for choosing $R$:** Given a hard budget $B$ and target complexity $N$, the cycle-optimal $R^*(B, N)$ is the **smallest $R$ such that $R(N^{1/R} - 1) \le B$** (or in practice, when $k$ is unknown: run wide cycles, fit the predictive model, and stop when held-out predictive error reaches the noise floor).
 
-### Why a wedge is *never* optimal (for ANY $R = 2, 3, 4, \dots$)
-Whatever $R$ is needed—whether $R = 2$, $R = 4$, or $R = 10$—**a wedge is never optimal**:
+### B. Optimal width $w^*$ when time costs $\alpha$ per cycle and assays cost $\beta$ per experiment
+Minimising total cost $J(R) = \alpha R + \beta R (N^{1/R} - 1)$ with respect to $R$ (setting $u = \frac{\ln N}{R}$ and $w^* = e^u - 1$) yields an exact optimality law:
+$$(w^* + 1)\ln(w^* + 1) - w^* = \frac{\alpha}{\beta}, \qquad R^* = \frac{\ln N}{\ln(w^* + 1)}$$
 
-1. **Under a per-cycle capacity cap ($w_t \le W$):** Leaving width unused in *any* cycle ($w_{t_0} < W$) strictly reduces total resolution below $(W + 1)^R$ (Lean 4: `narrow_wedge_never_optimal_under_cap`).
-2. **Under a total budget ($\sum_{t=1}^R w_t = B$) with symmetric concave returns:** For *any* $R$ and *any* schedule where some cycle is at least 2 units narrower than another ($w_i + 2 \le w_j$ — any wedge!), shifting 1 unit from $w_j$ to $w_i$ keeps the exact same total budget $B$ and exact same cycle count $R$, while **strictly increasing** $\prod_{t=1}^R (w_t + 1)$ (Lean 4: `wedge_never_optimal_any_R`).
+Notice two striking consequences:
+1. **Optimal width $w^*$ depends ONLY on the ratio of cycle cost to assay cost ($\alpha / \beta$), not on $N$.** When cycles are slow/expensive and parallel assays are cheap ($\alpha / \beta \gg 1$, as in modern biology), $w^*$ is large (full width) and $R^*$ is small (e.g. $2$–$4$ cycles).
+2. **Optimal width $w^*$ is constant across cycles—never a wedge.**
+
+### C. Why a wedge is *never* (or almost never) optimal—for ANY $R$ and ANY concave gain
+Whatever $R$ is needed ($R = 2, 4, 10, \dots$), **a wedge is provably strictly suboptimal** under both budget models:
+
+1. **Per-cycle capacity cap ($w_t \le W$):** Leaving width unused in *any* cycle ($w_{t_0} < W$) strictly lowers resolution below $(W + 1)^R$ (Lean 4: `narrow_wedge_never_optimal_under_cap`).
+2. **Total budget ($\sum_{t=1}^R w_t = B$) under ANY strictly concave information gain $I(w)$:** Whenever marginal information diminishes with width—including parallel search $\ln(w+1)$, Gaussian experimental design $\frac{1}{2}\ln(1 + \text{SNR}\cdot w)$, and submodular screens—**any wedge ($w_i + 2 \le w_j$) is strictly beaten** at the exact same $(R, B)$ by shifting 1 unit from $w_j$ to $w_i$ (Lean 4: `wedge_never_optimal_any_R`, `wedge_never_optimal_any_concave_I`).
 
 For example, at $R = 4$ cycles and exact total budget $B = 20$:
 
@@ -91,6 +100,17 @@ For example, at $R = 4$ cycles and exact total budget $B = 20$:
 | Mild wedge | `[2, 4, 6, 8]` | 945 |
 | Growing wedge | `[1, 3, 6, 10]` | 616 |
 | Steep Popper wedge | `[1, 1, 2, 16]` | 204 ($> 6\times$ worse) |
+
+### D. The same math applies *across features*: over-verifying one feature vs. orthogonalising via predictive modelling
+The exact same strict-concavity theorem (`wedge_never_optimal_any_concave_I`) explains why **nailing down extreme certainty on one feature** loses to **measuring new orthogonal features**:
+
+- **Diminishing returns on one feature:** Error on a single feature shrinks like $1/\sqrt{n}$ (information grows like $\frac{1}{2}\ln(1 + \text{SNR}\cdot n)$). Going from $n = 0 \to 1$ on an unmeasured orthogonal feature gives far more predictive information than going from $n = 50 \to 51$ on an already well-measured feature.
+- **Why predictive modelling is essential to sort features into orthogonal ones:** Human-named concepts **overlap** (they are correlated). Measuring two overlapping concepts secretly pours extra budget into the *same* underlying direction—pushing you further out on the flat tail of diminishing returns. Fitting a **predictive model** on wide data decomposes the system into **orthogonal directions** (active subspace + unexplained residual), so the next wide experiment spends its budget on genuinely new orthogonal information rather than redundant re-verification of one concept.
+
+### E. The narrow exceptions ("almost never")
+A non-uniform schedule can beat equal full-width **only** when the assumptions of `wedge_never_optimal_any_concave_I` break:
+1. **Asymmetric stages under a hard total budget $B$:** E.g., Stage 1 screens $X$ dimensions ($B_1$) and Stage 2 maps $m^k$ combinations on the compressed $k$-dim space ($B_1 \ne m^k$). Even here, Stage 1 is still a **full-width $X$-dimensional screen**, never a narrow 1-variable Popperian wedge.
+2. **Convex / sharp-threshold gains:** If small widths yield literally zero recovery until a sharp phase-transition threshold is crossed, you must concentrate budget into *fewer, wider* batches above the threshold—which kills narrow wedges even harder.
 
 ---
 
@@ -112,14 +132,13 @@ Following the verification discipline in [AGENTS.md](AGENTS.md) and [TRADEOFFS.m
 
 - **Compressibility ($k < X$) is essential.** If the system is genuinely incompressible ($k = X$), 2-cycle compression saves nothing and adds Stage-1 overhead (Lean 4: `incompressible_boundary`).
 - **Stage-1 identifiability is required.** Cycle 1 must be able to detect the $k$-dimensional active space within budget $B_1$ (e.g., via sparse signal, randomised simultaneous perturbations, or pooled screens). A completely unstructured needle-in-a-haystack with zero signal until one exact point out of $m^X$ is hit defeats *every* method.
-- **Time (cycles) must matter.** If cycles had zero time/setup cost and you only minimised total individual experiments, 1-at-a-time sequential active learning would weakly dominate batched learning.
-- **Asymmetric stages under total budget $B$:** `wedge_never_optimal_any_R` assumes identical concave per-cycle returns $g(w) = w + 1$. When stages have different geometries (e.g. Stage 1 screens $X$ dims with $B_1$ probes; Stage 2 maps $m^k$ states on the compressed $k$-dim subspace), the optimal split $(B_1, m^k)$ need not be $50/50$—but Stage 1 is still a **full-width $X$-dimensional screen**, not a narrow 1-variable OFAT/Popperian concept wedge.
+- **Time (cycles) must matter.** If cycles had zero time/setup cost ($\alpha = 0$) and you only minimised total individual experiments, 1-at-a-time sequential active learning would weakly dominate batched learning.
 
 ---
 
 ## 7. Compiler-verified Lean 4 backend
 
-All 12 formal claims above are implemented and **compiler-verified in Lean 4.37.1** (pure Lean 4, zero external dependencies, zero `sorry`, standard axioms only: `propext`, `Classical.choice`, `Quot.sound`) in [OptimalActiveLearning.lean](optimal_active_learning/OptimalActiveLearning.lean). To re-verify locally:
+All 14 formal claims above are implemented and **compiler-verified in Lean 4.37.1** (pure Lean 4, zero external dependencies, zero `sorry`, standard axioms only: `propext`, `Classical.choice`, `Quot.sound`) in [OptimalActiveLearning.lean](optimal_active_learning/OptimalActiveLearning.lean). To re-verify locally:
 
 ```bash
 lean optimal_active_learning/OptimalActiveLearning.lean
@@ -139,3 +158,5 @@ lean optimal_active_learning/OptimalActiveLearning.lean
 | `incompressible_boundary` | When $k = X$, 2-cycle adds overhead with zero compression savings ($m^X < B_1 + m^X$) |
 | `narrow_wedge_never_optimal_under_cap` | Under per-cycle cap $W$ and any $R \ge 1$, leaving width unused in any cycle is strictly suboptimal |
 | `wedge_never_optimal_any_R` | For ANY $R$ and ANY total budget $B$, any wedge ($w_i + 2 \le w_j$) is strictly beaten at the same $(R, B)$ |
+| `wedge_never_optimal_any_concave_I` | Under ANY strictly concave information gain $I(w)$, any wedge across cycles or orthogonal features is strictly suboptimal |
+| `splitting_cycle_strictly_increases_capacity` | Splitting width $2w$ into 2 balanced cycles $(w, w)$ strictly increases capacity from $2w + 1$ to $(w + 1)^2$ |

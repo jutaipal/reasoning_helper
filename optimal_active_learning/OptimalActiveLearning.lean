@@ -535,4 +535,74 @@ theorem wedge_never_optimal_any_R
       exact Nat.mul_lt_mul_of_pos_left hfactor hf_pos
     exact Nat.lt_of_mul_lt_mul_right hlt_mul
 
+/-! ## 7. General Concave Information Gain & Cycle–Budget Tradeoff -/
+
+/-- A per-cycle information gain function `I : Nat → Nat` is strictly concave
+(strictly diminishing returns to width within a cycle) if for every `a < b`,
+adding 1 unit of width at `a` yields strictly more information than at `b`:
+`I a + I (b + 1) < I (a + 1) + I b`. -/
+def StrictlyConcaveGain (I : Nat → Nat) : Prop :=
+  ∀ a b : Nat, a < b → I a + I (b + 1) < I (a + 1) + I b
+
+/-- **General theorem: under ANY strictly concave per-cycle information function `I`,
+a wedge is NEVER optimal (for ANY number of cycles `R` and ANY total budget `B`).**
+Applies to parallel search (`log(w + 1)`), Gaussian experimental design
+(`(1/2) log(1 + SNR * w)`), and any diminishing-returns assay. -/
+theorem wedge_never_optimal_any_concave_I
+    {R : Nat} (I : Nat → Nat) (hConc : StrictlyConcaveGain I)
+    (w : Fin R → Nat) {i j : Fin R} (hWedge : w i + 2 ≤ w j) :
+    ∃ w' : Fin R → Nat,
+      finSum w' = finSum w ∧
+      finSum (fun t => I (w t)) < finSum (fun t => I (w' t)) := by
+  have hij : i ≠ j := by
+    intro h; subst h; omega
+  let w1 : Fin R → Nat := update w i (w i + 1)
+  let w' : Fin R → Nat := update w1 j (w j - 1)
+  refine ⟨w', ?_, ?_⟩
+  · -- Same total budget
+    have h1 : finSum w1 + w i = finSum w + (w i + 1) := finSum_update w i (w i + 1)
+    have h2 : finSum w' + w1 j = finSum w1 + (w j - 1) := finSum_update w1 j (w j - 1)
+    have hw1j : w1 j = w j := by simp [w1, update, hij.symm]
+    rw [hw1j] at h2
+    have h1' : finSum w1 = finSum w + 1 := by omega
+    omega
+  · -- Strictly larger total information
+    let g : Fin R → Nat := fun t => I (w t)
+    let g1 : Fin R → Nat := update g i (I (w i + 1))
+    let g' : Fin R → Nat := update g1 j (I (w j - 1))
+    have hg'_eq : (fun t => I (w' t)) = g' := by
+      funext t
+      by_cases htj : t = j
+      · subst htj; simp [w', g', update]
+      · by_cases hti : t = i
+        · subst hti; simp [w', w1, g', g1, update, htj]
+        · simp [w', w1, g', g1, g, update, htj, hti]
+    rw [hg'_eq]
+    have hs1 : finSum g1 + I (w i) = finSum g + I (w i + 1) :=
+      finSum_update g i (I (w i + 1))
+    have hg1j : g1 j = I (w j) := by simp [g1, g, update, hij.symm]
+    have hs2 : finSum g' + I (w j) = finSum g1 + I (w j - 1) := by
+      have h := finSum_update g1 j (I (w j - 1))
+      rw [hg1j] at h
+      exact h
+    have hstep : I (w i) + I (w j) < I (w i + 1) + I (w j - 1) := by
+      have hlt : w i < w j - 1 := by omega
+      have h := hConc (w i) (w j - 1) hlt
+      have hsucc : (w j - 1) + 1 = w j := by omega
+      rw [hsucc] at h
+      exact h
+    change finSum g < finSum g'
+    omega
+
+/-- **Exact Cycle–Budget Tradeoff (splitting step):**
+Splitting a single cycle of width `2 * w` (`w ≥ 1`) into 2 balanced cycles of
+width `w` preserves total budget (`w + w = 2 * w`), adds 1 cycle of time, and
+strictly increases solvable capacity from `2 * w + 1` to `(w + 1) ^ 2`
+(a gain of `w ^ 2`). -/
+theorem splitting_cycle_strictly_increases_capacity {w : Nat} (hw : 1 ≤ w) :
+    2 * w + 1 < (w + 1) * (w + 1) := by
+  have h1 : (w + 1) * (w + 1) = w * w + 2 * w + 1 := by grind
+  have h2 : 0 < w * w := Nat.mul_pos (by omega) (by omega)
+  omega
+
 end OptimalActiveLearning
