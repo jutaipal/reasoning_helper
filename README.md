@@ -82,7 +82,7 @@ Do not equate measured dimensionality or possible interactions with independentl
 
 ## Operational use
 
-Start with [AGENTS.md](AGENTS.md). Retrieve [CHECKLIST.md](CHECKLIST.md) or [FAILURE_MODES.md](FAILURE_MODES.md) when relevant rather than loading all notes routinely. See [TRADEOFFS.md](TRADEOFFS.md) for mathematical work and [REFERENCES.md](REFERENCES.md) for annotated literature on human and AI reasoning and further reading.
+Start with [AGENTS.md](AGENTS.md). Retrieve [CHECKLIST.md](CHECKLIST.md), [FAILURE_MODES.md](FAILURE_MODES.md), or [INFO_THEORY_AND_EXPLORATION.md](INFO_THEORY_AND_EXPLORATION.md) (Information Theory first, Bayes/MDL second, constructive guardrails, and exploratory freedom) when relevant rather than loading all notes routinely. See [TRADEOFFS.md](TRADEOFFS.md) for mathematical work and [REFERENCES.md](REFERENCES.md) for annotated literature on human and AI reasoning and further reading.
 
 ## Research programme
 
