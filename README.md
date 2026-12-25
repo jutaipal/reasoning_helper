@@ -80,9 +80,13 @@ Discovery agents should propose aggregate estimators and informative partitions 
 
 Do not equate measured dimensionality or possible interactions with independently encoded information. A DNA sequence of L bases has at most 2L bits in its nucleotide identities; a computable deterministic generator cannot increase Kolmogorov complexity beyond its inputs and description (up to a constant). Account for environmental inputs, randomness and cellular machinery. Low description length does not guarantee easy discovery. See F41.
 
+## Optimal active learning (wide experiments vs. concepts)
+
+When an $X$-dimensional system has a compressible predictive solution of strictly lower dimension $k < X$ and both **cycles (time)** and **budget** matter, running wide, high-information experiments ("wide $\to$ think $\to$ wide") beats both 1-cycle exhaustive testing (impractical $m^X$ budget) and narrow concept-extracting / Popperian wedges (excessive cycles, interaction blindness, and lossy non-compositional concepts). See [OPTIMAL_ACTIVE_LEARNING.md](OPTIMAL_ACTIVE_LEARNING.md) and its compiler-verified Lean 4 proofs in [optimal_active_learning/OptimalActiveLearning.lean](optimal_active_learning/OptimalActiveLearning.lean).
+
 ## Operational use
 
-Start with [AGENTS.md](AGENTS.md). Retrieve [CHECKLIST.md](CHECKLIST.md) or [FAILURE_MODES.md](FAILURE_MODES.md) when relevant rather than loading all notes routinely. See [TRADEOFFS.md](TRADEOFFS.md) for mathematical work and [REFERENCES.md](REFERENCES.md) for annotated literature on human and AI reasoning and further reading.
+Start with [AGENTS.md](AGENTS.md). Retrieve [CHECKLIST.md](CHECKLIST.md) or [FAILURE_MODES.md](FAILURE_MODES.md) when relevant rather than loading all notes routinely. See [OPTIMAL_ACTIVE_LEARNING.md](OPTIMAL_ACTIVE_LEARNING.md) and [TRADEOFFS.md](TRADEOFFS.md) for formalised mathematical work, and [REFERENCES.md](REFERENCES.md) for annotated literature on human and AI reasoning and further reading.
 
 ## Research programme
 
