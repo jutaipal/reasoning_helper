@@ -9,14 +9,14 @@ Generated from `catalogue.tsv` by `make_forms.py`. Each form is a fallacy only w
 | ID | Name | Argument from … | to … | Support | Sound when | Nearest standard |
 |---|---|---|---|---|---|---|
 | F01 | Objects versus kinds | the number of objects | the number of kinds | None | identical objects were collapsed first | ~ Equivocation |
-| F02 | Statistics to biology | a statistical enrichment | a biological mechanism | Graded | an intervention or equivalent design identifies the mechanism | ~ False cause |
+| F02 | Statistics to biology | a statistical enrichment, or the lack of one | a biological mechanism, or its absence | Graded | an intervention or equivalent design identifies the mechanism; for absence, the test would have shown it | ~ False cause |
 | F03 | Imposed pattern | a pattern fixed by selection | a preference of the system | None | it exceeds a null selected in the same way | ~ Circular reasoning |
 | F04 | Ecological fallacy | a group-level association | an individual-level association | Graded | the conclusion stays at group level, or individual data agree | ~ Division |
-| F05 | Known positives | recovery of known positives | correctness of the new candidates | Graded | specificity was measured separately | - |
+| F05 | Known positives | recovery of known positives, or few false positives | correctness of the new candidates, or that little was missed | Graded | the error rate in question was measured separately | - |
 | F06 | Incomplete possibilities | the cases considered | all possible cases | Graded | the listed cases are exhaustive | ~ False dilemma |
 | F07 | Assumed trade-off | an observed trade-off | a necessary trade-off | Graded | a bound or a failed search for joint improvement supports it | ~ False dilemma |
 | F08 | Assumed independence | separate probabilities | their product | None | independence is justified, or only a bound is claimed | - |
-| F09 | Significance as size | statistical significance | a large or important effect | Graded | the effect size and its interval are given | - |
+| F09 | Significance as size | statistical significance, or the lack of it | a large or important effect, or no effect | Graded | the effect size and its interval are given; for no effect, the interval excludes every effect that matters | - |
 | F10 | Resemblance as rule | superficial resemblance | the same rule | None | the derivation carries over | ~ False analogy |
 | F11 | Selection (collider) bias | an association among the selected | an association in the population | Graded | selection does not depend on both variables | ~ Hasty generalisation |
 | F12 | Survivorship bias | the survivors | everyone who started | Graded | failures are in the denominator | ~ Cherry picking |
@@ -47,7 +47,7 @@ Generated from `catalogue.tsv` by `make_forms.py`. Each form is a fallacy only w
 | F37 | Noisy parts | unreliable individual values | an unreliable average | None | errors are shared or biased | ~ Composition |
 | F38 | Completeness | incomplete sampling | no possible inference | None | the sampling is uninformative about the target | - |
 | F39 | Useless labels | the cost of labels | their lack of information | None | the labels reveal no grouping | - |
-| F40 | More data, no error | a large sample | an accurate answer | None | errors are unbiased and not shared | - |
+| F40 | Random and systematic error | a large sample, or noisy data | an accurate answer, or a useless one | None | the errors average out (accurate), or are biased or shared (useless) | - |
 | F41 | Many effects | many measured changes | many separate causes | Graded | the causes were separated | - |
 | F42 | All or nothing | an imperfect effect | no effect (or a complete one) | None | the magnitude is kept | ~ False dilemma |
 | F43 | Perfect measurement | a measured value | the true value | None | the error is small relative to the difference | - |

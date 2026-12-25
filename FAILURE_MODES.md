@@ -20,6 +20,8 @@ These errors can prevent true hypotheses from ever reaching review. The agent sh
   - **Priority rationale:** Low statistical power excludes real effects.
 - **F23.** **Conflating absence of evidence and evidence of absence.** Negative evidence becomes meaningful only if the observation would probably have occurred under the hypothesised effect. **Check:** calculate detection probability under the alternative.
   - **Priority rationale:** Non-detection is used as a veto.
+- **F02 (listed in B, applies here too).** **Statistics-to-biology leap, missed-discovery side.** Treating weak or absent statistical enrichment as evidence that a sequence, factor or mechanism is not used. **Check:** ask what the enrichment would be if the mechanism were real, given the background, the selection and the assay.
+  - **Priority rationale:** A real mechanism is dismissed because it is not enriched.
 - **F07.** **Assumed optimality and premature trade-offs.** Treating observed conflicting objectives as fundamental without testing whether common improvement directions remain. **Check:** seek Pareto-improving directions and quantify local Pareto stationarity; distinguish constraints, objective geometry and distance to stationarity. *See TRADEOFFS.md; broad dynamic principle remains a hypothesis.*
   - **Priority rationale:** Potential joint improvements are never attempted.
 - **F12.** **Survivorship and publication bias.** Inferring mechanism or success rates from visible successes while missing failed trials, unpublished negatives or discarded model runs. **Check:** account for the selection process and denominator.

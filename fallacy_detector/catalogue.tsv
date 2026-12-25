@@ -1,13 +1,13 @@
 id	name	from	to	sound_when	standard_equivalent	support
 F01	Objects versus kinds	the number of objects	the number of kinds	identical objects were collapsed first	~Equivocation	none
-F02	Statistics to biology	a statistical enrichment	a biological mechanism	an intervention or equivalent design identifies the mechanism	~False cause	graded
+F02	Statistics to biology	a statistical enrichment, or the lack of one	a biological mechanism, or its absence	an intervention or equivalent design identifies the mechanism; for absence, the test would have shown it	~False cause	graded
 F03	Imposed pattern	a pattern fixed by selection	a preference of the system	it exceeds a null selected in the same way	~Circular reasoning	none
 F04	Ecological fallacy	a group-level association	an individual-level association	the conclusion stays at group level, or individual data agree	~Division	graded
-F05	Known positives	recovery of known positives	correctness of the new candidates	specificity was measured separately	-	graded
+F05	Known positives	recovery of known positives, or few false positives	correctness of the new candidates, or that little was missed	the error rate in question was measured separately	-	graded
 F06	Incomplete possibilities	the cases considered	all possible cases	the listed cases are exhaustive	~False dilemma	graded
 F07	Assumed trade-off	an observed trade-off	a necessary trade-off	a bound or a failed search for joint improvement supports it	~False dilemma	graded
 F08	Assumed independence	separate probabilities	their product	independence is justified, or only a bound is claimed	-	none
-F09	Significance as size	statistical significance	a large or important effect	the effect size and its interval are given	-	graded
+F09	Significance as size	statistical significance, or the lack of it	a large or important effect, or no effect	the effect size and its interval are given; for no effect, the interval excludes every effect that matters	-	graded
 F10	Resemblance as rule	superficial resemblance	the same rule	the derivation carries over	~False analogy	none
 F11	Selection (collider) bias	an association among the selected	an association in the population	selection does not depend on both variables	~Hasty generalisation	graded
 F12	Survivorship bias	the survivors	everyone who started	failures are in the denominator	~Cherry picking	graded
@@ -38,7 +38,7 @@ F36	Failed transfer	a lesson learned in one field	a lesson only for that field	t
 F37	Noisy parts	unreliable individual values	an unreliable average	errors are shared or biased	~Composition	none
 F38	Completeness	incomplete sampling	no possible inference	the sampling is uninformative about the target	-	none
 F39	Useless labels	the cost of labels	their lack of information	the labels reveal no grouping	-	none
-F40	More data, no error	a large sample	an accurate answer	errors are unbiased and not shared	-	none
+F40	Random and systematic error	a large sample, or noisy data	an accurate answer, or a useless one	the errors average out (accurate), or are biased or shared (useless)	-	none
 F41	Many effects	many measured changes	many separate causes	the causes were separated	-	graded
 F42	All or nothing	an imperfect effect	no effect (or a complete one)	the magnitude is kept	~False dilemma	none
 F43	Perfect measurement	a measured value	the true value	the error is small relative to the difference	-	none
