@@ -83,3 +83,13 @@ Bibliographic details were matched to publisher, arXiv or index records on 24 De
 - Duchi, J. C., Jordan, M. I., Wainwright, M. J. & Wibisono, A. (2015). *Optimal rates for zero-order convex optimization: the power of two function evaluations*. IEEE Transactions on Information Theory 61:2788–2806. https://arxiv.org/abs/1312.2139. Abstract. Function values alone cost up to a √d factor in convergence rate.
 - Goldwasser, S., Kim, M. P., Vaikuntanathan, V. & Zamir, O. (2022). *Planting undetectable backdoors in machine learning models*. FOCS 2022. https://arxiv.org/abs/2204.06974. Abstract and introduction. Includes backdoors undetectable even with a complete description of the network.
 - Angluin's combination-lock result (1981), as described in https://link.springer.com/content/pdf/10.1023/A:1007348927491.pdf. Excerpt. Learning an automaton from queries alone can take exponential time.
+
+## Repeated control with limited information
+
+- Nair, G. N., Evans, R. J., Mareels, I. M. Y. & Moran, W. (2004). *Topological feedback entropy and nonlinear stabilization*. IEEE Transactions on Automatic Control 49:1585. https://people.eng.unimelb.edu.au/gnair/TAC04.pdf. Excerpt. Minimum data rate from the unstable eigenvalues; fourth author from general knowledge.
+- Minero, P., Franceschetti, M., Dey, S. & Nair, G. N. (2009). *Data rate theorem for stabilization over time-varying feedback channels*. IEEE Transactions on Automatic Control 54:243. https://mural.maynoothuniversity.ie/14422/1/data%20rate.pdf. Excerpt.
+- Touchette, H. & Lloyd, S. (2000). *Information-theoretic limits of control*. Physical Review Letters 84:1156. https://arxiv.org/abs/chao-dyn/9905039. Abstract and theorem 2. Feedback improves on blind control by at most the information gathered.
+- *Rate-cost trade-offs in H-infinity control with initial state uncertainty* (2026). https://arxiv.org/abs/2609.21270. Excerpt. Preprint. Closest work found to REPEATED.md; not compared in full.
+- Basar, T. & Bernhard, P. (1995). *H-infinity-optimal control and related minimax design problems: a dynamic game approach*. Birkhauser. Cited from another paper's reference list; not read.
+- Leike, J. & Hutter, M. (2015). *Bad universal priors and notions of optimality*. COLT 2015. https://arxiv.org/abs/1510.04931. Abstract. Optimality of the ideal agent AIXI depends on its prior.
+- Alfonseca, M. et al. (2021). *Superintelligence cannot be contained: lessons from computability theory*. JAIR 70:65-76. https://jair.org/index.php/jair/article/view/12202. Abstract. Undecidability for arbitrary programs, not for one built to be checkable.

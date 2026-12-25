@@ -1,0 +1,57 @@
+{"test": "steady_state_matrix", "seed": 11, "cases": 100, "max_error": 1.407494695726541e-05, "shuffled_median_error": 1.0179133433743, "min_levers_minus_share": 0.14391219987216242}
+{"test": "steady_state_reacting", "seed": 11, "cases": 300, "max_error": 7.682743330406083e-14, "max_gap_to_grid_best_reply": 0.0007736356052483462, "largest_strength_ratio_vs_fixed_plans": 0.9932701328203449, "total_share_persistent": [1.0, 1.0], "total_share_stable": [0.6297894331772037, 0.9975045406122756]}
+{"test": "critical_strength", "seed": 11, "cases": 200, "information_limited": 24, "max_error_hidden": 4.816401772966827e-07, "max_error_inside": 2.2359655699188963e-07, "shuffled_median_error": 0.23479246481334176, "max_critical_strength": 0.9996809, "max_bits_inversion_error": 4.1300296516055823e-14}
+{"test": "value_of_seeing_inside", "seed": 11, "max_rel_error_of_4powR": 8.000759323167905e-06}
+{"test": "monte_carlo", "seed": 11, "a": 0.8, "bits": 1.0, "strength_over_critical": 0.8, "push_variance": [0, 10, 100], "opponent_payoff": [1.234, -2.289, -33.68], "se": [0.002, 0.021, 0.172]}
+{"test": "monte_carlo", "seed": 11, "a": 0.8, "bits": 1.0, "strength_over_critical": 1.2, "push_variance": [0, 10, 100], "opponent_payoff": [1.286, 3.599, 24.546], "se": [0.002, 0.017, 0.141]}
+{"test": "monte_carlo", "seed": 11, "a": 1.2, "bits": 1.5, "strength_over_critical": 0.8, "push_variance": [0, 10, 100], "opponent_payoff": [1.242, -2.055, -31.414], "se": [0.002, 0.019, 0.159]}
+{"test": "monte_carlo", "seed": 11, "a": 1.2, "bits": 1.5, "strength_over_critical": 1.2, "push_variance": [0, 10, 100], "opponent_payoff": [1.262, 3.425, 23.038], "se": [0.002, 0.016, 0.13]}
+{"test": "monte_carlo", "seed": 11, "a": 1.2, "bits": 3.0, "strength_over_critical": 0.8, "push_variance": [0, 10, 100], "opponent_payoff": [1.021, -1.55, -24.559], "se": [0.002, 0.009, 0.059]}
+{"test": "monte_carlo", "seed": 11, "a": 1.2, "bits": 3.0, "strength_over_critical": 1.2, "push_variance": [0, 10, 100], "opponent_payoff": [1.021, 2.726, 18.079], "se": [0.002, 0.008, 0.047]}
+{"test": "monte_carlo", "seed": 11, "a": 3.0, "bits": 1.8, "strength_over_critical": 0.8, "push_variance": [0, 10, 100], "opponent_payoff": [4.41, -16.951, -205.684], "se": [0.008, 0.175, 1.576]}
+{"test": "monte_carlo", "seed": 11, "a": 3.0, "bits": 1.8, "strength_over_critical": 1.2, "push_variance": [0, 10, 100], "opponent_payoff": [5.743, 19.606, 147.248], "se": [0.01, 0.144, 1.292]}
+{"test": "equilibrium", "seed": 11, "cases": 200, "opponent_best_gain": 0.0, "controller_best_gain": 0.0}
+{"test": "lever_edge", "gap_in_growth": 0, "critical_one_lever": 0.0, "critical_two_levers": 0.9999985587783158}
+{"test": "lever_edge", "gap_in_growth": 0.01, "critical_one_lever": 1.185201108455658e-05, "critical_two_levers": 0.9999985350295901}
+{"test": "lever_edge", "gap_in_growth": 0.03, "critical_one_lever": 0.00010319240391254425, "critical_two_levers": 0.999998486135155}
+{"test": "lever_edge", "gap_in_growth": 0.1, "critical_one_lever": 0.00101865129545331, "critical_two_levers": 0.9999983087182045}
+{"test": "lever_edge", "gap_in_growth": 0.3, "critical_one_lever": 0.006523854564875364, "critical_two_levers": 0.9999977499246597}
+{"test": "lever_edge", "gap_in_growth": 1.0, "critical_one_lever": 0.024146236013621092, "critical_two_levers": 0.9999951599165797}
+{"test": "steady_state_matrix", "seed": 42, "cases": 100, "max_error": 8.26226993311252e-06, "shuffled_median_error": 0.8411542390086972, "min_levers_minus_share": 0.11891874528563251}
+{"test": "steady_state_reacting", "seed": 42, "cases": 300, "max_error": 7.550210456841455e-14, "max_gap_to_grid_best_reply": 0.0014038435986534203, "largest_strength_ratio_vs_fixed_plans": 0.9932457728389499, "total_share_persistent": [1.0, 1.0], "total_share_stable": [0.6487049876166306, 0.9989023442220779]}
+{"test": "critical_strength", "seed": 42, "cases": 200, "information_limited": 23, "max_error_hidden": 4.0790713565219683e-07, "max_error_inside": 2.416315684206083e-07, "shuffled_median_error": 0.2897596033303132, "max_critical_strength": 0.9997228, "max_bits_inversion_error": 1.1235457009206584e-13}
+{"test": "value_of_seeing_inside", "seed": 42, "max_rel_error_of_4powR": 1.4561453712813588e-05}
+{"test": "monte_carlo", "seed": 42, "a": 0.8, "bits": 1.0, "strength_over_critical": 0.8, "push_variance": [0, 10, 100], "opponent_payoff": [1.238, -2.254, -33.665], "se": [0.002, 0.019, 0.166]}
+{"test": "monte_carlo", "seed": 42, "a": 0.8, "bits": 1.0, "strength_over_critical": 1.2, "push_variance": [0, 10, 100], "opponent_payoff": [1.291, 3.625, 24.668], "se": [0.002, 0.016, 0.134]}
+{"test": "monte_carlo", "seed": 42, "a": 1.2, "bits": 1.5, "strength_over_critical": 0.8, "push_variance": [0, 10, 100], "opponent_payoff": [1.246, -2.019, -31.396], "se": [0.002, 0.018, 0.154]}
+{"test": "monte_carlo", "seed": 42, "a": 1.2, "bits": 1.5, "strength_over_critical": 1.2, "push_variance": [0, 10, 100], "opponent_payoff": [1.266, 3.449, 23.139], "se": [0.002, 0.015, 0.124]}
+{"test": "monte_carlo", "seed": 42, "a": 1.2, "bits": 3.0, "strength_over_critical": 0.8, "push_variance": [0, 10, 100], "opponent_payoff": [1.024, -1.534, -24.582], "se": [0.002, 0.009, 0.061]}
+{"test": "monte_carlo", "seed": 42, "a": 1.2, "bits": 3.0, "strength_over_critical": 1.2, "push_variance": [0, 10, 100], "opponent_payoff": [1.024, 2.731, 18.108], "se": [0.002, 0.008, 0.049]}
+{"test": "monte_carlo", "seed": 42, "a": 3.0, "bits": 1.8, "strength_over_critical": 0.8, "push_variance": [0, 10, 100], "opponent_payoff": [4.425, -16.856, -206.581], "se": [0.007, 0.161, 1.618]}
+{"test": "monte_carlo", "seed": 42, "a": 3.0, "bits": 1.8, "strength_over_critical": 1.2, "push_variance": [0, 10, 100], "opponent_payoff": [5.763, 19.74, 146.614], "se": [0.01, 0.133, 1.314]}
+{"test": "equilibrium", "seed": 42, "cases": 200, "opponent_best_gain": 0.0, "controller_best_gain": 0.0}
+{"test": "lever_edge", "gap_in_growth": 0, "critical_one_lever": 0.0, "critical_two_levers": 0.9999985587783158}
+{"test": "lever_edge", "gap_in_growth": 0.01, "critical_one_lever": 1.185201108455658e-05, "critical_two_levers": 0.9999985350295901}
+{"test": "lever_edge", "gap_in_growth": 0.03, "critical_one_lever": 0.00010319240391254425, "critical_two_levers": 0.999998486135155}
+{"test": "lever_edge", "gap_in_growth": 0.1, "critical_one_lever": 0.00101865129545331, "critical_two_levers": 0.9999983087182045}
+{"test": "lever_edge", "gap_in_growth": 0.3, "critical_one_lever": 0.006523854564875364, "critical_two_levers": 0.9999977499246597}
+{"test": "lever_edge", "gap_in_growth": 1.0, "critical_one_lever": 0.024146236013621092, "critical_two_levers": 0.9999951599165797}
+{"test": "steady_state_matrix", "seed": 101, "cases": 100, "max_error": 9.712567546449336e-06, "shuffled_median_error": 0.8863172042658316, "min_levers_minus_share": 0.20811668687504326}
+{"test": "steady_state_reacting", "seed": 101, "cases": 300, "max_error": 7.510658761589184e-14, "max_gap_to_grid_best_reply": 0.0003716844417524512, "largest_strength_ratio_vs_fixed_plans": 0.9945898315623388, "total_share_persistent": [1.0, 1.0], "total_share_stable": [0.501990319464219, 0.9984358765241248]}
+{"test": "critical_strength", "seed": 101, "cases": 200, "information_limited": 21, "max_error_hidden": 4.921342085933977e-07, "max_error_inside": 2.0646042631078387e-07, "shuffled_median_error": 0.3034141567183911, "max_critical_strength": 0.9995922, "max_bits_inversion_error": 3.3306690738754696e-14}
+{"test": "value_of_seeing_inside", "seed": 101, "max_rel_error_of_4powR": 9.273159774059181e-06}
+{"test": "monte_carlo", "seed": 101, "a": 0.8, "bits": 1.0, "strength_over_critical": 0.8, "push_variance": [0, 10, 100], "opponent_payoff": [1.238, -2.251, -33.896], "se": [0.002, 0.018, 0.175]}
+{"test": "monte_carlo", "seed": 101, "a": 0.8, "bits": 1.0, "strength_over_critical": 1.2, "push_variance": [0, 10, 100], "opponent_payoff": [1.291, 3.636, 24.414], "se": [0.002, 0.016, 0.137]}
+{"test": "monte_carlo", "seed": 101, "a": 1.2, "bits": 1.5, "strength_over_critical": 0.8, "push_variance": [0, 10, 100], "opponent_payoff": [1.245, -2.015, -31.649], "se": [0.002, 0.016, 0.16]}
+{"test": "monte_carlo", "seed": 101, "a": 1.2, "bits": 1.5, "strength_over_critical": 1.2, "push_variance": [0, 10, 100], "opponent_payoff": [1.266, 3.461, 22.891], "se": [0.002, 0.015, 0.127]}
+{"test": "monte_carlo", "seed": 101, "a": 1.2, "bits": 3.0, "strength_over_critical": 0.8, "push_variance": [0, 10, 100], "opponent_payoff": [1.022, -1.534, -24.678], "se": [0.002, 0.009, 0.06]}
+{"test": "monte_carlo", "seed": 101, "a": 1.2, "bits": 3.0, "strength_over_critical": 1.2, "push_variance": [0, 10, 100], "opponent_payoff": [1.022, 2.735, 18.032], "se": [0.002, 0.008, 0.047]}
+{"test": "monte_carlo", "seed": 101, "a": 3.0, "bits": 1.8, "strength_over_critical": 0.8, "push_variance": [0, 10, 100], "opponent_payoff": [4.428, -16.66, -208.343], "se": [0.007, 0.159, 1.665]}
+{"test": "monte_carlo", "seed": 101, "a": 3.0, "bits": 1.8, "strength_over_critical": 1.2, "push_variance": [0, 10, 100], "opponent_payoff": [5.767, 19.946, 145.046], "se": [0.01, 0.129, 1.394]}
+{"test": "equilibrium", "seed": 101, "cases": 200, "opponent_best_gain": 0.0, "controller_best_gain": 0.0}
+{"test": "lever_edge", "gap_in_growth": 0, "critical_one_lever": 0.0, "critical_two_levers": 0.9999985587783158}
+{"test": "lever_edge", "gap_in_growth": 0.01, "critical_one_lever": 1.185201108455658e-05, "critical_two_levers": 0.9999985350295901}
+{"test": "lever_edge", "gap_in_growth": 0.03, "critical_one_lever": 0.00010319240391254425, "critical_two_levers": 0.999998486135155}
+{"test": "lever_edge", "gap_in_growth": 0.1, "critical_one_lever": 0.00101865129545331, "critical_two_levers": 0.9999983087182045}
+{"test": "lever_edge", "gap_in_growth": 0.3, "critical_one_lever": 0.006523854564875364, "critical_two_levers": 0.9999977499246597}
+{"test": "lever_edge", "gap_in_growth": 1.0, "critical_one_lever": 0.024146236013621092, "critical_two_levers": 0.9999951599165797}

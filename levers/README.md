@@ -80,4 +80,5 @@ Python 3.13, PyTorch 2.16.0 (CPU, one thread per process), NumPy, SciPy. The cor
 - [ACCESS.md](ACCESS.md): reading versus writing the stronger party's internals, with a pilot (`access_pilot.py`).
 - [THREATS.md](THREATS.md): bluffing, discounting and infinite threats (`threat_check.py`).
 - [VISIBILITY.md](VISIBILITY.md): what seeing the graph is worth compared with inputs and outputs only (`visibility_check.py`).
+- [REPEATED.md](REPEATED.md): the repeated game, with limits on both levers and information (`repeated_check.py`).
 - [REFERENCES.md](REFERENCES.md): all sources, with what was actually read.
