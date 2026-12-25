@@ -335,4 +335,204 @@ theorem incompressible_boundary
     m ^ X < B₁ + m ^ X := by
   omega
 
+/-! ## 6. General `R`-Cycle Proof: Why a Wedge Is Never Optimal (for ANY `R = 2, 3, 4, ...`) -/
+
+/-- Sum of widths across `R` cycles. -/
+def finSum : ∀ {R : Nat}, (Fin R → Nat) → Nat
+  | 0, _ => 0
+  | _ + 1, w => w 0 + finSum (fun i => w i.succ)
+
+/-- Product of per-cycle resolution factors across `R` cycles. -/
+def finProd : ∀ {R : Nat}, (Fin R → Nat) → Nat
+  | 0, _ => 1
+  | _ + 1, w => w 0 * finProd (fun i => w i.succ)
+
+/-- Pointwise update of a schedule at a single cycle `k`. -/
+def update {R : Nat} (w : Fin R → Nat) (k : Fin R) (v : Nat) : Fin R → Nat :=
+  fun t => if t = k then v else w t
+
+theorem finProd_const {R c : Nat} : finProd (fun _ : Fin R => c) = c ^ R := by
+  induction R with
+  | zero => simp [finProd]
+  | succ R ih =>
+    simp [finProd, ih, Nat.pow_succ, Nat.mul_comm]
+
+theorem finProd_pos : ∀ {R : Nat} (f : Fin R → Nat), (∀ t, 0 < f t) → 0 < finProd f
+  | 0, _, _ => Nat.zero_lt_one
+  | _ + 1, f, hpos =>
+    Nat.mul_pos (hpos 0) (finProd_pos (fun i => f i.succ) (fun i => hpos i.succ))
+
+theorem finProd_le_finProd : ∀ {R : Nat} {f g : Fin R → Nat},
+    (∀ t, f t ≤ g t) → finProd f ≤ finProd g
+  | 0, _, _, _ => Nat.le_refl 1
+  | _ + 1, _, _, hle =>
+    Nat.mul_le_mul (hle 0) (finProd_le_finProd (fun i => hle i.succ))
+
+theorem finProd_lt_of_le_and_lt : ∀ {R : Nat} {f g : Fin R → Nat},
+    (∀ t, f t ≤ g t) → (∀ t, 0 < g t) → (∃ t₀, f t₀ < g t₀) →
+    finProd f < finProd g
+  | 0, _, _, _, _, ⟨t₀, _⟩ => Fin.elim0 t₀
+  | _ + 1, f, g, hle, hgpos, ⟨t₀, ht₀⟩ => by
+    cases t₀ with
+    | mk val isLt =>
+      cases val with
+      | zero =>
+        have hlt0 : f 0 < g 0 := ht₀
+        have hrest_le : finProd (fun i => f i.succ) ≤ finProd (fun i => g i.succ) :=
+          finProd_le_finProd (fun i => hle i.succ)
+        have hrest_pos : 0 < finProd (fun i => g i.succ) :=
+          finProd_pos (fun i => g i.succ) (fun i => hgpos i.succ)
+        dsimp [finProd]
+        calc f 0 * finProd (fun i => f i.succ)
+            ≤ f 0 * finProd (fun i => g i.succ) := Nat.mul_le_mul_left _ hrest_le
+          _ < g 0 * finProd (fun i => g i.succ) := Nat.mul_lt_mul_of_pos_right hlt0 hrest_pos
+      | succ k =>
+        have hrest_lt : finProd (fun i => f i.succ) < finProd (fun i => g i.succ) :=
+          finProd_lt_of_le_and_lt (fun i => hle i.succ) (fun i => hgpos i.succ)
+            ⟨⟨k, Nat.lt_of_succ_lt_succ isLt⟩, ht₀⟩
+        dsimp [finProd]
+        calc f 0 * finProd (fun i => f i.succ)
+            ≤ g 0 * finProd (fun i => f i.succ) := Nat.mul_le_mul_right _ (hle 0)
+          _ < g 0 * finProd (fun i => g i.succ) := Nat.mul_lt_mul_of_pos_left hrest_lt (hgpos 0)
+
+/-- **Per-cycle capacity cap (`w t ≤ W`): leaving width unused in ANY cycle is never optimal.**
+For any number of cycles `R ≥ 1` and per-cycle capacity `W`, if a schedule uses
+narrower width `w t₀ < W` in at least one cycle, its total resolution is strictly
+less than full-width `(W + 1) ^ R`. -/
+theorem narrow_wedge_never_optimal_under_cap
+    {R W : Nat} (w : Fin R → Nat)
+    (hCap : ∀ t, w t ≤ W) (hNarrow : ∃ t₀, w t₀ < W) :
+    finProd (fun t => w t + 1) < (W + 1) ^ R := by
+  rw [← finProd_const]
+  obtain ⟨t₀, ht₀⟩ := hNarrow
+  exact finProd_lt_of_le_and_lt
+    (fun t => Nat.succ_le_succ (hCap t))
+    (fun _ => Nat.succ_pos W)
+    ⟨t₀, Nat.succ_lt_succ ht₀⟩
+
+theorem finSum_update : ∀ {R : Nat} (w : Fin R → Nat) (k : Fin R) (v : Nat),
+    finSum (update w k v) + w k = finSum w + v
+  | 0, _, k, _ => Fin.elim0 k
+  | R + 1, w, k, v => by
+    refine Fin.cases ?_ ?_ k
+    · have htail : (fun i : Fin R => update w 0 v i.succ) = (fun i : Fin R => w i.succ) := by
+        funext i
+        simp [update, Fin.succ_ne_zero]
+      dsimp [finSum]
+      rw [htail]
+      simp [update]
+      omega
+    · intro k'
+      have hhead : update w k'.succ v 0 = w 0 := by
+        simp [update, (Fin.succ_ne_zero k').symm]
+      have htail : (fun i : Fin R => update w k'.succ v i.succ) =
+                   update (fun i : Fin R => w i.succ) k' v := by
+        funext i
+        by_cases hi : i = k'
+        · subst hi; simp [update]
+        · have hne : i.succ ≠ k'.succ := fun h => hi (Fin.succ_inj.mp h)
+          simp [update, hi, hne]
+      dsimp [finSum]
+      rw [hhead, htail]
+      have ih := finSum_update (fun i : Fin R => w i.succ) k' v
+      omega
+
+theorem finProd_update : ∀ {R : Nat} (f : Fin R → Nat) (k : Fin R) (v : Nat),
+    finProd (update f k v) * f k = finProd f * v
+  | 0, _, k, _ => Fin.elim0 k
+  | R + 1, f, k, v => by
+    refine Fin.cases ?_ ?_ k
+    · have htail : (fun i : Fin R => update f 0 v i.succ) = (fun i : Fin R => f i.succ) := by
+        funext i
+        simp [update, Fin.succ_ne_zero]
+      dsimp [finProd]
+      rw [htail]
+      simp [update]
+      grind
+    · intro k'
+      have hhead : update f k'.succ v 0 = f 0 := by
+        simp [update, (Fin.succ_ne_zero k').symm]
+      have htail : (fun i : Fin R => update f k'.succ v i.succ) =
+                   update (fun i : Fin R => f i.succ) k' v := by
+        funext i
+        by_cases hi : i = k'
+        · subst hi; simp [update]
+        · have hne : i.succ ≠ k'.succ := fun h => hi (Fin.succ_inj.mp h)
+          simp [update, hi, hne]
+      dsimp [finProd]
+      rw [hhead, htail]
+      have ih := finProd_update (fun i : Fin R => f i.succ) k' v
+      calc f 0 * finProd (update (fun i : Fin R => f i.succ) k' v) * f k'.succ
+          = f 0 * (finProd (update (fun i : Fin R => f i.succ) k' v) * f k'.succ) := by
+            rw [Nat.mul_assoc]
+        _ = f 0 * (finProd (fun i : Fin R => f i.succ) * v) := by rw [ih]
+        _ = f 0 * finProd (fun i : Fin R => f i.succ) * v := by rw [Nat.mul_assoc]
+
+/-- **General `R`-cycle theorem: an unbalanced wedge is NEVER optimal (for ANY `R = 2, 3, 4, ...`).**
+Given ANY number of cycles `R` and ANY total budget `B = finSum w`, if a schedule
+`w` is a wedge—meaning some cycle `i` is at least 2 units narrower than some cycle `j`
+(`w i + 2 ≤ w j`)—then shifting 1 unit of budget from `j` to `i` keeps the exact
+same total budget and exact same cycle count `R`, while STRICTLY increasing the
+total resolution `finProd (fun t => w t + 1)`.
+Therefore, only balanced full-width schedules (`|w i - w j| ≤ 1`) can be optimal. -/
+theorem wedge_never_optimal_any_R
+    {R : Nat} (w : Fin R → Nat) {i j : Fin R} (hWedge : w i + 2 ≤ w j) :
+    ∃ w' : Fin R → Nat,
+      finSum w' = finSum w ∧
+      finProd (fun t => w t + 1) < finProd (fun t => w' t + 1) := by
+  have hij : i ≠ j := by
+    intro h; subst h; omega
+  let w1 : Fin R → Nat := update w i (w i + 1)
+  let w' : Fin R → Nat := update w1 j (w j - 1)
+  refine ⟨w', ?_, ?_⟩
+  · -- Same total budget: `finSum w' = finSum w`
+    have h1 : finSum w1 + w i = finSum w + (w i + 1) := finSum_update w i (w i + 1)
+    have h2 : finSum w' + w1 j = finSum w1 + (w j - 1) := finSum_update w1 j (w j - 1)
+    have hw1j : w1 j = w j := by
+      simp [w1, update, hij.symm]
+    rw [hw1j] at h2
+    have h1' : finSum w1 = finSum w + 1 := by omega
+    omega
+  · -- Strictly larger resolution product
+    let f : Fin R → Nat := fun t => w t + 1
+    let f1 : Fin R → Nat := update f i (w i + 2)
+    let f' : Fin R → Nat := update f1 j (w j)
+    have hf'_eq : (fun t => w' t + 1) = f' := by
+      funext t
+      by_cases htj : t = j
+      · subst htj
+        simp [w', f', update]
+        omega
+      · by_cases hti : t = i
+        · subst hti
+          simp [w', w1, f', f1, update, htj]
+        · simp [w', w1, f', f1, f, update, htj, hti]
+    rw [hf'_eq]
+    have hp1 : finProd f1 * (w i + 1) = finProd f * (w i + 2) :=
+      finProd_update f i (w i + 2)
+    have hf1j : f1 j = w j + 1 := by
+      simp [f1, f, update, hij.symm]
+    have hp2 : finProd f' * (w j + 1) = finProd f1 * (w j) := by
+      have h := finProd_update f1 j (w j)
+      rw [hf1j] at h
+      exact h
+    have hprod_eq : finProd f' * ((w i + 1) * (w j + 1)) =
+                    finProd f * ((w i + 2) * w j) := by
+      calc finProd f' * ((w i + 1) * (w j + 1))
+          = (finProd f' * (w j + 1)) * (w i + 1) := by grind
+        _ = (finProd f1 * w j) * (w i + 1) := by rw [hp2]
+        _ = (finProd f1 * (w i + 1)) * w j := by grind
+        _ = (finProd f * (w i + 2)) * w j := by rw [hp1]
+        _ = finProd f * ((w i + 2) * w j) := by rw [Nat.mul_assoc]
+    have hfactor : (w i + 1) * (w j + 1) < (w i + 2) * w j := by
+      -- Difference is `w j - w i - 1 ≥ 1`.
+      have : (w i + 2) * w j = (w i + 1) * (w j + 1) + (w j - w i - 1) := by grind
+      omega
+    have hf_pos : 0 < finProd f := finProd_pos f (fun _ => Nat.succ_pos _)
+    have hlt_mul : finProd f * ((w i + 1) * (w j + 1)) <
+                   finProd f' * ((w i + 1) * (w j + 1)) := by
+      rw [hprod_eq]
+      exact Nat.mul_lt_mul_of_pos_left hfactor hf_pos
+    exact Nat.lt_of_mul_lt_mul_right hlt_mul
+
 end OptimalActiveLearning
