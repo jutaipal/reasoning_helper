@@ -95,20 +95,13 @@ All **11 theorems** compile cleanly in pure Lean 4.37.1 (`lean feature_injection
   - Newton (`100%-true` feature, $\Delta B^2 = 0.90$, $p_{\text{cal}} = 1$): **wins dramatically at every $N$** (`-1.032` at $N=40$ vs. exact `-1.027`; `-0.913` at $N=400$ vs. exact `-0.911`).
   - Shuffled null control ($\Delta B^2 = 0$, $p = 1$): exact positive tax (`+0.079` at $N=40$ down to `+0.0054` at $N=400$).
 
-- **Experiment 3 (Nonlinear 2-layer MLP SGD Bitter-Lesson Crossover, 6 seeds, $y = 1.5\,\text{sign}(x_0) + 1.5\,x_1 x_2 + \varepsilon$, DPI floor = `2.34`, noise floor = `0.09`):**
-  | Architecture | $N = 80$ Test MSE | $N = 400$ Test MSE | Mechanism demonstrated |
-  |---|---:|---:|---|
-  | Pure End-to-End MLP | `2.301 ± 0.151` | `0.354 ± 0.014` | Scales past DPI floor |
-  | Hard Bottleneck (`phi` only) | `2.347 ± 0.105` | `2.285 ± 0.154` | **Law 2:** permanently trapped at `2.34` DPI floor (`6.5×` worse at $N=400$) |
-  | Blind Internal Overwrite | `2.309 ± 0.184` | `0.490 ± 0.072` | **Law 1:** collateral damage degrades learned circuit (`+39%` at $N=400$) |
-  | Wide Uncalibrated Side-Channel | `4.484 ± 0.333` | `4.143 ± 0.576` | **Law 3:** $p \cdot m$ uncalibrated weights wreck generalisation (`11.7×` worse at $N=400$) |
-  | **Zero-Init Calibrated Residual ($p_{\text{cal}}=1$)** | **`1.382 ± 0.199`** | **`0.182 ± 0.013`** | **Constructive recipe:** beats E2E by ~`2×` at both scales with zero DPI ceiling |
+- **Neural architecture & SGD pilots:** Moved to [`jutaipal/self-abstracting-networks`](https://github.com/jutaipal/self-abstracting-networks/tree/feature-injection-neural-pilot/benchmarks/feature_injection_overhead) (nonlinear MLP Bitter-Lesson crossover + downstream `PWM500`/`DREAM`/`TFin3D` prior-integration benchmarks), keeping `reasoning_helper` strictly to domain-general information theory and formal proofs.
 
 ---
 
 ## Explicit Boundaries & Falsifiers
 
-1. **What is NOT yet solved here (the remaining deep CS problem):** In deep non-convex SGD, even a $p_{\text{cal}} = 1$ bypassable side-channel can still trigger **gradient capture / shortcut lock-in** if the injected coarse feature dominates early gradients and steers the main trunk into a poorer local minimum before subtle interactions are learned. Notice that in Experiment 3 above, `zero_init_calibrated_res` did *not* suffer shortcut lock-in (it beat E2E 2×), because the residual was additive (`y_hat = MLP(X) + alpha * phi`); testing coupled/multiplicative non-convex shortcut lock-in on larger architectures (`PWM500`, `DREAM`) is an explicit next step in `self-abstracting-networks`.
+1. **What is NOT yet solved here (the remaining deep CS problem):** In deep non-convex SGD, even a $p_{\text{cal}} = 1$ bypassable side-channel can still trigger **gradient capture / shortcut lock-in** if the injected coarse feature dominates early gradients and steers the main trunk into a poorer local minimum before subtle interactions are learned. Testing coupled/multiplicative non-convex shortcut lock-in and differentiable lift–flow–contract self-abstraction belongs in `self-abstracting-networks`.
 2. **Falsifier:** If injecting a low-rank, zero-initialised, calibrated external physical prior (`TFin3D`) with genuinely non-redundant out-of-sample bits $I(\phi_{\text{ext}}; Y \mid \hat{f}_N) \gg p_{\text{cal}}/(2N)$ consistently underperforms pure end-to-end baselines at matched compute, then non-convex SGD lock-in dominates the equilibrium information-theoretic terms derived here.
 
 ## Reproduce
