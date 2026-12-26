@@ -1,0 +1,54 @@
+# Reasoning Checker — Grammarly for Science & Reasoning
+
+A long-context scientific reasoning checker (Web UI + CLI + Python API) grounded directly in [FAILURE_MODES.md](FAILURE_MODES.md) (`F01`–`F41`) and [REASONING_LAYERS.md](REASONING_LAYERS.md).
+
+Unlike a sentence-level grammar checker, scientific reasoning errors usually live **across sections or across text and code** (for example, a causal claim in the Abstract contradicted by an observational design in Methods, a "no effect" claim in Discussion resting on an underpowered $p = 0.24$ in Results, or a reported AUROC of `0.96` invalidated by `StandardScaler().fit_transform(X)` before `train_test_split` in a paired Python script).
+
+## Architecture
+
+1. **Dynamic Catalog (`reasoning_checker/catalog.py`)** — Parses all 41 failure modes (`F01`–`F41`) live from [FAILURE_MODES.md](FAILURE_MODES.md) across four layers: Discovery (`FN`), Verification (`FP`), Structural (`both`), and Aggregation (`both`).
+2. **Multi-Format Ingestion (`reasoning_checker/ingest.py`)** — Ingests Markdown, plain text, LaTeX (`.tex`), PDF (`.pdf`, via `pypdf`/`PyMuPDF`/`pdftotext` with a built-in pure-Python fallback), Jupyter notebooks (`.ipynb`), and **multi-file paired bundles** (e.g. `paper.tex` + `analysis.py`).
+3. **4-Stage Layered Engine (`reasoning_checker/engine.py`)**:
+   - **Stage 1 (Formalisation):** Builds a whole-document `EvidenceMap` (claims + claim types, biological vs. technical units, selection/filtering steps, statistical tests, independence assumptions, null controls, code artifacts).
+   - **Stage 2 (Asymmetric Dual-Lens Audit):** Audits cross-section consistency separately for Verification (`FP`), Discovery (`FN`), and Structural/Aggregation errors, optionally seeded by the offline heuristic checker.
+   - **Stage 3 (Adversarial Precision Filter):** Checks whether the document already qualifies or mitigates each caveat elsewhere (e.g. Limitations, Methods, TOST bounds, mixed-effects model) to suppress pedantic false alarms.
+   - **Stage 4 (Exact Span Anchoring):** Anchors both `flagged_span` and cross-section `related_spans` to exact character and line offsets for inline Grammarly-style highlighting, jump links, and one-click rewrites.
+   - **Long-Context Scaling:** Runs in **Full-Context Mode** when the bundle fits within 72% of the model's context window (e.g. Gemini's 1M+ token window) and automatically switches to **Hierarchical Map-Reduce Mode** (per-chunk evidence ledgers merged into a global ledger) for ultra-long multi-file bundles.
+4. **Provider-Agnostic Backends (`reasoning_checker/providers.py`)**:
+   - `heuristic` — Instant offline cross-section & code+text structural checker (zero API key required).
+   - `gemini` — Google Gemini REST API (`GEMINI_API_KEY`, default `gemini-2.5-pro`, 1M+ context).
+   - `anthropic` — Anthropic Messages API (`ANTHROPIC_API_KEY`, default `claude-sonnet-4-6`).
+   - `openai` — OpenAI or any OpenAI-compatible endpoint (`OPENAI_API_KEY`, optional `OPENAI_BASE_URL` for local Ollama/vLLM).
+
+## Quick Start
+
+```bash
+# Install in editable mode (optional `[pdf]` adds pypdf for complex PDFs)
+pip install -e .
+
+# Launch the Grammarly-style Web UI
+python3 -m reasoning_checker serve --port 8000
+
+# Audit a manuscript + paired analysis script from the CLI
+python3 -m reasoning_checker check manuscript.tex analysis.py --format html -o audit.html
+
+# Use a long-context LLM backend (set GEMINI_API_KEY, ANTHROPIC_API_KEY, or OPENAI_API_KEY)
+python3 -m reasoning_checker check preprint.pdf --provider gemini --format markdown
+
+# Search the F01-F41 catalog
+python3 -m reasoning_checker catalog --search leakage
+
+# Run the F01-F41 benchmark suite (19 error cases + 5 clean negative controls)
+python3 -m reasoning_checker benchmark --provider heuristic
+```
+
+## Benchmark Baseline (`benchmarks/cases.jsonl`)
+
+The curated benchmark spans all 4 target workflows (cross-section manuscripts, grant proposals, paired code + text, and short arguments), including 5 hard semantic cases (`F04`, `F11`, `F12`, `F19`, `F26`) designed specifically to distinguish shallow pattern matching from deep long-context reasoning, plus 5 clean negative controls to measure false-positive rate.
+
+| Backend | Cases | Exact Recall | Clean-Control Specificity (FPR) | Case Precision / F1 | Cross-Section Links | Elapsed |
+|---|---|---|---|---|---|---|
+| `heuristic` (`offline-heuristic-v1`, measured) | 24 (19 error, 5 clean) | 73.7% (14/19) | 100.0% (0.0% FPR) | 100.0% / 84.9% | 50.0% | 0.055s |
+| `gemini` / `anthropic` / `openai` (live LLM) | 24 | *Pending live API run* | *Pending live API run* | *Pending* | *Pending* | — |
+
+**Status & limitations:** The offline heuristic baseline, multi-format ingestion, 4-stage full-context & map-reduce orchestration (tested with deterministic mocks), FastAPI Web UI, and CLI are verified by automated tests (`tests/`). Live LLM recall/FPR across all 24 benchmark cases and full real-world preprints remain to be measured once an API key is supplied.

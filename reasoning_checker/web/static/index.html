@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reasoning Helper — Science &amp; Reasoning Checker</title>
+  <style>
+    :root {
+      --bg: #f6f7fb;
+      --surface: #ffffff;
+      --surface-alt: #f1f4f9;
+      --border: #dfe4ee;
+      --text: #162032;
+      --muted: #5a677d;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --verification: #dc2626;
+      --verification-bg: rgba(220, 38, 38, 0.13);
+      --discovery: #d97706;
+      --discovery-bg: rgba(217, 119, 6, 0.15);
+      --structural: #7c3aed;
+      --structural-bg: rgba(124, 58, 237, 0.13);
+      --aggregation: #0d9488;
+      --aggregation-bg: rgba(13, 148, 136, 0.14);
+      --related: #0284c7;
+      --related-bg: rgba(2, 132, 199, 0.22);
+      --ok: #15803d;
+      --radius: 12px;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+      --font-sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      color: var(--text);
+      background: var(--bg);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* Header */
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      z-index: 10;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: -0.01em;
+      margin-right: 8px;
+    }
+    .brand-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #1d4ed8, #7c3aed);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 14px;
+    }
+    .brand small {
+      display: block;
+      font-weight: 500;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .toolbar-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .spacer { flex: 1; }
+
+    select, input[type="text"], input[type="password"] {
+      height: 34px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0 10px;
+      font-size: 13px;
+      background: var(--surface);
+      color: var(--text);
+    }
+    input[type="password"] { width: 155px; }
+
+    button {
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 0 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.14s ease;
+    }
+    button:hover { background: var(--surface-alt); }
+    button.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    button.primary:hover { background: #1d4ed8; }
+    button.primary:disabled { opacity: 0.6; cursor: wait; }
+    button.sm { height: 28px; font-size: 12px; padding: 0 10px; }
+    button.apply-btn {
+      background: #ecfdf5;
+      border-color: #86efac;
+      color: #166534;
+    }
+    button.apply-btn:hover { background: #dcfce7; }
+
+    /* Sub-bar */
+    .subbar {
+      background: var(--surface-alt);
+      border-bottom: 1px solid var(--border);
+      padding: 6px 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 12px;
+      color: var(--muted);
+      flex-wrap: wrap;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-weight: 600;
+      color: var(--text);
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+    .dot.verification { background: var(--verification); }
+    .dot.discovery { background: var(--discovery); }
+    .dot.structural { background: var(--structural); }
+    .dot.aggregation { background: var(--aggregation); }
+    .dot.related { background: var(--related); }
+
+    /* Workspace */
+    .workspace {
+      flex: 1;
+      display: grid;
+      grid-template-columns: minmax(0, 1.38fr) minmax(350px, 1fr);
+      gap: 0;
+      overflow: hidden;
+    }
+    @media (max-width: 980px) {
+      .workspace { grid-template-columns: 1fr; overflow-y: auto; }
+      body { overflow: auto; height: auto; }
+    }
+
+    /* Left Pane: Document */
+    .doc-pane {
+      display: flex;
+      flex-direction: column;
+      border-right: 1px solid var(--border);
+      background: var(--surface);
+      overflow: hidden;
+    }
+    .pane-header {
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface);
+    }
+    .segmented {
+      display: inline-flex;
+      background: var(--surface-alt);
+      padding: 3px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+    }
+    .segmented button {
+      height: 27px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      padding: 0 11px;
+      border-radius: 6px;
+    }
+    .segmented button.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+    }
+
+    .doc-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 24px 32px 60px;
+    }
+    #editorTextarea {
+      width: 100%;
+      height: 100%;
+      min-height: 460px;
+      border: none;
+      outline: none;
+      resize: none;
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: var(--text);
+      background: transparent;
+    }
+    #annotatedView {
+      white-space: pre-wrap;
+      word-wrap: break-word;
+      font-family: Georgia, "Iowan Old Style", "Times New Roman", serif;
+      font-size: 15.5px;
+      line-height: 1.78;
+      color: #1a2433;
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    /* Inline Grammarly-style marks */
+    .hl {
+      border-radius: 4px;
+      padding: 1px 2px;
+      cursor: pointer;
+      transition: background 0.15s ease, box-shadow 0.15s ease;
+    }
+    .hl.verification {
+      background: var(--verification-bg);
+      border-bottom: 2.5px wavy var(--verification);
+    }
+    .hl.discovery {
+      background: var(--discovery-bg);
+      border-bottom: 2.5px wavy var(--discovery);
+    }
+    .hl.structural {
+      background: var(--structural-bg);
+      border-bottom: 2.5px wavy var(--structural);
+    }
+    .hl.aggregation {
+      background: var(--aggregation-bg);
+      border-bottom: 2.5px wavy var(--aggregation);
+    }
+    .hl.selected {
+      box-shadow: 0 0 0 2.5px var(--accent);
+    }
+    .hl-related {
+      background: var(--related-bg);
+      border-bottom: 2px dashed var(--related);
+      border-radius: 4px;
+      padding: 1px 2px;
+      animation: pulseRelated 1.1s ease 2;
+    }
+    @keyframes pulseRelated {
+      0% { box-shadow: 0 0 0 0 rgba(2, 132, 199, 0.55); }
+      70% { box-shadow: 0 0 0 8px rgba(2, 132, 199, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(2, 132, 199, 0); }
+    }
+
+    /* Right Pane: Diagnostics */
+    .side-pane {
+      display: flex;
+      flex-direction: column;
+      background: var(--bg);
+      overflow: hidden;
+    }
+    .side-tabs {
+      display: flex;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+      padding: 0 12px;
+    }
+    .side-tabs button {
+      border: none;
+      border-bottom: 2px solid transparent;
+      border-radius: 0;
+      height: 40px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 13px;
+      padding: 0 12px;
+    }
+    .side-tabs button.active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    .filters {
+      padding: 10px 14px;
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .filter-chip {
+      height: 26px;
+      font-size: 11.5px;
+      padding: 0 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+    }
+    .filter-chip.active {
+      background: var(--text);
+      color: #fff;
+      border-color: var(--text);
+    }
+
+    .side-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .summary-banner {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      font-size: 13px;
+      line-height: 1.5;
+      box-shadow: var(--shadow);
+    }
+    .summary-banner.clean {
+      border-color: #86efac;
+      background: #f0fdf4;
+      color: #166534;
+    }
+
+    /* Finding Card */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 13px 14px;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: transform 0.1s ease, box-shadow 0.14s ease;
+    }
+    .card:hover { box-shadow: 0 4px 14px rgba(15, 23, 42, 0.09); }
+    .card.selected { box-shadow: 0 0 0 2px var(--accent); }
+    .card.verification { border-left-color: var(--verification); }
+    .card.discovery { border-left-color: var(--discovery); }
+    .card.structural { border-left-color: var(--structural); }
+    .card.aggregation { border-left-color: var(--aggregation); }
+    .card.resolved { opacity: 0.55; }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+    .badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+    .badge.fm { background: #1e293b; color: #fff; }
+    .badge.verification { background: #fee2e2; color: #991b1b; }
+    .badge.discovery { background: #fef3c7; color: #92400e; }
+    .badge.structural { background: #ede9fe; color: #5b21b6; }
+    .badge.aggregation { background: #ccfbf1; color: #115e59; }
+    .badge.sev-critical { background: #7f1d1d; color: #fff; }
+    .badge.sev-major { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
+    .badge.sev-minor { background: #f8fafc; color: #475569; border: 1px solid var(--border); }
+    .badge.sev-suggestion { background: #eff6ff; color: #1d4ed8; }
+
+    .card-title {
+      font-weight: 700;
+      font-size: 14px;
+      margin: 2px 0 6px;
+      line-height: 1.35;
+    }
+    .card-quote {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      background: var(--surface-alt);
+      padding: 6px 9px;
+      border-radius: 7px;
+      color: #334155;
+      margin-bottom: 8px;
+      border-left: 2px solid #94a3b8;
+    }
+    .card-body {
+      font-size: 12.8px;
+      line-height: 1.52;
+      color: #334155;
+      margin-bottom: 8px;
+    }
+
+    .related-box {
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      border-radius: 8px;
+      padding: 8px 10px;
+      margin-bottom: 8px;
+      font-size: 12px;
+    }
+    .related-link {
+      color: #0369a1;
+      font-weight: 700;
+      text-decoration: underline;
+      cursor: pointer;
+      display: inline-block;
+      margin-top: 3px;
+    }
+
+    .rewrite-box {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: 8px;
+      padding: 9px 10px;
+      margin-bottom: 8px;
+      font-size: 12.3px;
+      line-height: 1.48;
+      color: #14532d;
+    }
+    .test-box {
+      background: #faf5ff;
+      border: 1px solid #e9d5ff;
+      border-radius: 8px;
+      padding: 8px 10px;
+      margin-bottom: 8px;
+      font-size: 12px;
+      color: #581c87;
+    }
+    .card-actions {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+    .meta-note {
+      font-size: 11px;
+      color: var(--muted);
+      margin-left: auto;
+    }
+
+    .kv-block {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      font-size: 12.5px;
+    }
+    .kv-block h4 { margin: 0 0 8px; font-size: 13px; color: var(--text); }
+    .kv-block ul { margin: 0; padding-left: 18px; line-height: 1.55; color: #334155; }
+
+    .error-toast {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #991b1b;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="brand-badge">R</div>
+      <div>
+        Reasoning Helper
+        <small>Grammarly for Science &amp; Reasoning (F01–F41)</small>
+      </div>
+    </div>
+
+    <div class="toolbar-group">
+      <select id="exampleSelect" title="Load built-in scientific example">
+        <option value="">Load example…</option>
+      </select>
+      <label style="display:inline-flex;align-items:center;">
+        <input type="file" id="fileInput" multiple accept=".md,.txt,.tex,.pdf,.ipynb,.py,.r,.R,.jl,.sql" style="display:none" />
+        <button type="button" id="uploadBtn" title="Upload Markdown, LaTeX, PDF, Jupyter notebook, or paired paper + code">Upload File(s)</button>
+      </label>
+    </div>
+
+    <div class="spacer"></div>
+
+    <div class="toolbar-group">
+      <select id="providerSelect" title="Select checking backend">
+        <option value="heuristic">Offline Heuristic (Instant, No API Key)</option>
+        <option value="gemini">Gemini (1M+ Context)</option>
+        <option value="anthropic">Anthropic Claude (200k+ Context)</option>
+        <option value="openai">OpenAI / Local vLLM</option>
+      </select>
+      <input type="text" id="modelInput" placeholder="Model (optional)" style="width:140px;display:none" />
+      <input type="password" id="apiKeyInput" placeholder="API key (or env var)" style="display:none" />
+      <button type="button" class="primary" id="checkBtn">Check Reasoning</button>
+    </div>
+  </header>
+
+  <div class="subbar">
+    <span class="pill" id="tokenPill">0 tokens</span>
+    <span class="pill" id="modePill">Ready</span>
+    <span><span class="dot verification"></span> Verification (FP)</span>
+    <span><span class="dot discovery"></span> Discovery (FN)</span>
+    <span><span class="dot structural"></span> Structural</span>
+    <span><span class="dot aggregation"></span> Aggregation</span>
+    <span><span class="dot related"></span> Cross-Section Evidence</span>
+    <div class="spacer"></div>
+    <button type="button" class="sm" id="undoBtn" disabled>Undo Rewrite</button>
+    <button type="button" class="sm" id="exportMdBtn">Export Report</button>
+    <button type="button" class="sm" id="exportJsonBtn">JSON</button>
+  </div>
+
+  <main class="workspace">
+    <!-- Left Pane: Document Editor & Annotated View -->
+    <section class="doc-pane">
+      <div class="pane-header">
+        <div class="segmented">
+          <button type="button" id="viewAnnotatedBtn" class="active">Annotated View</button>
+          <button type="button" id="viewEditBtn">Edit Draft</button>
+        </div>
+        <input type="text" id="docTitleInput" value="Untitled Draft" style="flex:1;max-width:340px;height:30px;font-weight:600;" />
+        <span id="fileBadge" style="font-size:12px;color:var(--muted);"></span>
+      </div>
+
+      <div class="doc-scroll" id="docScroll">
+        <div id="annotatedView"></div>
+        <textarea id="editorTextarea" style="display:none" placeholder="Paste a scientific manuscript, grant proposal, LaTeX, or paired text + Python/R code here..."></textarea>
+      </div>
+    </section>
+
+    <!-- Right Pane: Diagnostics, Evidence Map, Catalog -->
+    <aside class="side-pane">
+      <div class="side-tabs">
+        <button type="button" class="active" data-tab="findings">Findings (<span id="countAll">0</span>)</button>
+        <button type="button" data-tab="evidence">Evidence Map</button>
+        <button type="button" data-tab="catalog">F01–F41 Catalog</button>
+      </div>
+
+      <div class="filters" id="filterBar">
+        <button type="button" class="filter-chip active" data-layer="all">All</button>
+        <button type="button" class="filter-chip" data-layer="verification">Verification</button>
+        <button type="button" class="filter-chip" data-layer="discovery">Discovery</button>
+        <button type="button" class="filter-chip" data-layer="structural">Structural</button>
+        <button type="button" class="filter-chip" data-layer="aggregation">Aggregation</button>
+      </div>
+
+      <div class="side-scroll" id="sideScroll">
+        <div class="error-toast" id="errorToast"></div>
+        <div id="findingsPanel"></div>
+        <div id="evidencePanel" style="display:none"></div>
+        <div id="catalogPanel" style="display:none"></div>
+      </div>
+    </aside>
+  </main>
+
+  <script>
+    const state = {
+      text: "",
+      title: "Untitled Draft",
+      filename: "draft.md",
+      result: null,
+      selectedFindingId: null,
+      activeRelatedSpan: null,
+      activeLayer: "all",
+      activeTab: "findings",
+      viewMode: "annotated", // 'annotated' | 'edit'
+      resolvedIds: new Set(),
+      dismissedIds: new Set(),
+      undoStack: [],
+      examples: [],
+      catalog: [],
+    };
+
+    const el = (id) => document.getElementById(id);
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function estimateTokens(text) {
+      return text ? Math.max(1, Math.ceil(text.length / 3.6)) : 0;
+    }
+
+    function updateTokenPill() {
+      const toks = estimateTokens(state.text);
+      el("tokenPill").textContent = `~${toks.toLocaleString()} tokens · ${state.text.length.toLocaleString()} chars`;
+    }
+
+    function showError(msg) {
+      const toast = el("errorToast");
+      if (!msg) {
+        toast.style.display = "none";
+        return;
+      }
+      toast.textContent = msg;
+      toast.style.display = "block";
+    }
+
+    function setViewMode(mode) {
+      state.viewMode = mode;
+      el("viewAnnotatedBtn").classList.toggle("active", mode === "annotated");
+      el("viewEditBtn").classList.toggle("active", mode === "edit");
+      el("annotatedView").style.display = mode === "annotated" ? "block" : "none";
+      el("editorTextarea").style.display = mode === "edit" ? "block" : "none";
+      if (mode === "edit") {
+        el("editorTextarea").value = state.text;
+      } else {
+        renderAnnotatedDocument();
+      }
+    }
+
+    function renderAnnotatedDocument() {
+      const container = el("annotatedView");
+      const text = state.text || "";
+      if (!text) {
+        container.innerHTML = `<div style="color:var(--muted);font-family:var(--font-sans);">Paste scientific text or load an example above, then click <b>Check Reasoning</b>.</div>`;
+        return;
+      }
+
+      // Collect non-overlapping highlight ranges
+      const ranges = [];
+      const findings = (state.result && state.result.findings) || [];
+      for (const f of findings) {
+        if (state.dismissedIds.has(f.id) || state.resolvedIds.has(f.id)) continue;
+        if (state.activeLayer !== "all" && f.layer !== state.activeLayer) continue;
+        const sp = f.flagged_span;
+        if (sp && sp.start_char >= 0 && sp.end_char > sp.start_char && sp.end_char <= text.length) {
+          ranges.push({
+            start: sp.start_char,
+            end: sp.end_char,
+            kind: "finding",
+            layer: f.layer,
+            id: f.id,
+            title: `${f.failure_mode_id}: ${f.title}`,
+          });
+        }
+      }
+
+      if (state.activeRelatedSpan) {
+        const rs = state.activeRelatedSpan;
+        if (rs.start_char >= 0 && rs.end_char > rs.start_char && rs.end_char <= text.length) {
+          ranges.push({
+            start: rs.start_char,
+            end: rs.end_char,
+            kind: "related",
+            id: "related-anchor",
+            title: "Cross-referenced evidence span",
+          });
+        }
+      }
+
+      ranges.sort((a, b) => a.start - b.start || (a.kind === "related" ? -1 : 1));
+      const clean = [];
+      let cursor = 0;
+      for (const r of ranges) {
+        if (r.start < cursor) continue;
+        clean.push(r);
+        cursor = r.end;
+      }
+
+      let html = "";
+      let pos = 0;
+      for (const r of clean) {
+        if (r.start > pos) html += escapeHtml(text.slice(pos, r.start));
+        const seg = escapeHtml(text.slice(r.start, r.end));
+        if (r.kind === "related") {
+          html += `<span id="hl-related" class="hl-related" title="${escapeHtml(r.title)}">${seg}</span>`;
+        } else {
+          const sel = state.selectedFindingId === r.id ? " selected" : "";
+          html += `<span id="hl-${r.id}" class="hl ${r.layer}${sel}" data-fid="${r.id}" title="${escapeHtml(r.title)}">${seg}</span>`;
+        }
+        pos = r.end;
+      }
+      if (pos < text.length) html += escapeHtml(text.slice(pos));
+      container.innerHTML = html;
+
+      container.querySelectorAll(".hl").forEach((node) => {
+        node.addEventListener("click", () => {
+          selectFinding(node.getAttribute("data-fid"), false);
+        });
+      });
+    }
+
+    function selectFinding(fid, scrollDoc = true) {
+      state.selectedFindingId = fid;
+      state.activeRelatedSpan = null;
+      renderAnnotatedDocument();
+      renderFindings();
+      if (scrollDoc) {
+        const spanEl = document.getElementById(`hl-${fid}`);
+        if (spanEl) spanEl.scrollIntoView({ behavior: "smooth", block: "center" });
+      } else {
+        const cardEl = document.getElementById(`card-${fid}`);
+        if (cardEl) cardEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+    }
+
+    function jumpToRelated(span) {
+      if (state.viewMode !== "annotated") setViewMode("annotated");
+      state.activeRelatedSpan = span;
+      renderAnnotatedDocument();
+      const relEl = document.getElementById("hl-related");
+      if (relEl) relEl.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    function applyRewrite(fid) {
+      const f = (state.result?.findings || []).find((x) => x.id === fid);
+      if (!f || !f.suggested_rewrite) return;
+      const quote = f.flagged_span?.quote;
+      if (!quote || !state.text.includes(quote)) {
+        showError("Could not locate original span in modified text; re-run Check Reasoning to refresh offsets.");
+        return;
+      }
+      state.undoStack.push(state.text);
+      el("undoBtn").disabled = false;
+      state.text = state.text.replace(quote, f.suggested_rewrite);
+      state.resolvedIds.add(fid);
+      el("editorTextarea").value = state.text;
+      updateTokenPill();
+      // Re-run fast check in heuristic mode or re-render
+      if (el("providerSelect").value === "heuristic") {
+        runCheck();
+      } else {
+        renderAnnotatedDocument();
+        renderFindings();
+      }
+    }
+
+    function renderFindings() {
+      const panel = el("findingsPanel");
+      if (!state.result) {
+        panel.innerHTML = `<div class="summary-banner">Click <b>Check Reasoning</b> to audit claims, cross-section consistency, code splits, and discovery opportunities.</div>`;
+        el("countAll").textContent = "0";
+        return;
+      }
+
+      const allFindings = state.result.findings || [];
+      const visible = allFindings.filter(
+        (f) => !state.dismissedIds.has(f.id) && (state.activeLayer === "all" || f.layer === state.activeLayer)
+      );
+      el("countAll").textContent = String(allFindings.filter((f) => !state.dismissedIds.has(f.id) && !state.resolvedIds.has(f.id)).length);
+
+      let html = `<div class="summary-banner ${allFindings.length === 0 ? "clean" : ""}">
+        <b>${allFindings.length === 0 ? "Clean Pass" : "Audit Summary"}:</b> ${escapeHtml(state.result.summary)}
+        <div style="margin-top:4px;font-size:11.5px;color:var(--muted);">
+          Mode: ${escapeHtml(state.result.metrics.execution_mode)} · Model: ${escapeHtml(state.result.metrics.model)} · ${state.result.metrics.elapsed_seconds}s
+        </div>
+      </div>`;
+
+      if (visible.length === 0 && allFindings.length > 0) {
+        html += `<div class="summary-banner">No findings in this filter category.</div>`;
+      }
+
+      for (const f of visible) {
+        const isResolved = state.resolvedIds.has(f.id);
+        const sel = state.selectedFindingId === f.id ? " selected" : "";
+        const loc = f.flagged_span?.section ? `${f.flagged_span.section}${f.flagged_span.line_start ? " · L" + f.flagged_span.line_start : ""}` : "";
+
+        let relatedHtml = "";
+        if (f.related_spans && f.related_spans.length > 0) {
+          relatedHtml = f.related_spans
+            .map((rs, idx) => {
+              const rloc = rs.span?.section ? `${rs.span.section}${rs.span.line_start ? " L" + rs.span.line_start : ""}` : "Document";
+              return `<div class="related-box">
+                <div><b>Cross-section link (${escapeHtml(rloc)}):</b> ${escapeHtml(rs.note)}</div>
+                <span class="related-link" data-rel-fid="${f.id}" data-rel-idx="${idx}">Jump to "${escapeHtml((rs.span?.quote || "").slice(0, 70))}…"</span>
+              </div>`;
+            })
+            .join("");
+        }
+
+        const rewriteHtml = f.suggested_rewrite
+          ? `<div class="rewrite-box"><b>Suggested correction:</b><br/>${escapeHtml(f.suggested_rewrite)}</div>`
+          : "";
+
+        const testHtml = f.discriminating_test
+          ? `<div class="test-box"><b>Methodological fix / discriminating test:</b> ${escapeHtml(f.discriminating_test)}</div>`
+          : "";
+
+        html += `<article id="card-${f.id}" class="card ${f.layer}${sel}${isResolved ? " resolved" : ""}" data-fid="${f.id}">
+          <div class="card-top">
+            <span class="badge fm">${escapeHtml(f.failure_mode_id)}</span>
+            <span class="badge ${f.layer}">${escapeHtml(f.layer)}</span>
+            <span class="badge sev-${f.severity}">${escapeHtml(f.severity)}</span>
+            <span class="meta-note">${escapeHtml(loc)} · ${Math.round(f.confidence * 100)}%</span>
+          </div>
+          <div class="card-title">${escapeHtml(f.title)}</div>
+          ${f.flagged_span?.quote ? `<div class="card-quote">“${escapeHtml(f.flagged_span.quote)}”</div>` : ""}
+          <div class="card-body">${escapeHtml(f.explanation)}</div>
+          ${relatedHtml}
+          ${rewriteHtml}
+          ${testHtml}
+          <div class="card-actions">
+            ${f.suggested_rewrite && !isResolved ? `<button type="button" class="sm apply-btn" data-apply="${f.id}">Apply Rewrite</button>` : ""}
+            <button type="button" class="sm" data-dismiss="${f.id}">Dismiss</button>
+            <span class="meta-note">${escapeHtml(f.status.replace("_", " "))}</span>
+          </div>
+        </article>`;
+      }
+
+      panel.innerHTML = html;
+
+      panel.querySelectorAll(".card").forEach((card) => {
+        card.addEventListener("click", (ev) => {
+          if (ev.target.closest("button") || ev.target.closest(".related-link")) return;
+          selectFinding(card.getAttribute("data-fid"), true);
+        });
+      });
+      panel.querySelectorAll("[data-apply]").forEach((btn) => {
+        btn.addEventListener("click", (ev) => {
+          ev.stopPropagation();
+          applyRewrite(btn.getAttribute("data-apply"));
+        });
+      });
+      panel.querySelectorAll("[data-dismiss]").forEach((btn) => {
+        btn.addEventListener("click", (ev) => {
+          ev.stopPropagation();
+          state.dismissedIds.add(btn.getAttribute("data-dismiss"));
+          renderAnnotatedDocument();
+          renderFindings();
+        });
+      });
+      panel.querySelectorAll(".related-link").forEach((lnk) => {
+        lnk.addEventListener("click", (ev) => {
+          ev.stopPropagation();
+          const fid = lnk.getAttribute("data-rel-fid");
+          const idx = Number(lnk.getAttribute("data-rel-idx"));
+          const f = (state.result?.findings || []).find((x) => x.id === fid);
+          if (f && f.related_spans[idx]) jumpToRelated(f.related_spans[idx].span);
+        });
+      });
+    }
+
+    function renderEvidenceMap() {
+      const panel = el("evidencePanel");
+      const em = state.result?.evidence_map;
+      if (!em) {
+        panel.innerHTML = `<div class="summary-banner">Run an audit to build the whole-document Evidence Map.</div>`;
+        return;
+      }
+      const listBlock = (title, items) =>
+        `<div class="kv-block"><h4>${title} (${items.length})</h4>${
+          items.length ? `<ul>${items.map((x) => `<li>${escapeHtml(x)}</li>`).join("")}</ul>` : `<div style="color:var(--muted)">None detected</div>`
+        }</div>`;
+
+      const claimsHtml = `<div class="kv-block"><h4>Extracted Claims (${em.claims.length})</h4>${
+        em.claims.length
+          ? `<ul>${em.claims.map((c) => `<li><b>[${escapeHtml(c.claim_type)}]</b> (${escapeHtml(c.section || "Doc")}): ${escapeHtml(c.claim)}</li>`).join("")}</ul>`
+          : `<div style="color:var(--muted)">None extracted</div>`
+      }</div>`;
+
+      panel.innerHTML = [
+        `<div class="kv-block"><h4>Document Structure</h4><div>Kind: <b>${escapeHtml(em.document_kind)}</b> · Sections: ${escapeHtml(em.sections_detected.join(" → "))}</div></div>`,
+        claimsHtml,
+        listBlock("Experimental Units & Replicates", em.experimental_units),
+        listBlock("Statistical Methods", em.statistical_methods),
+        listBlock("Selection & Preprocessing", em.selection_and_preprocessing),
+        listBlock("Null Controls & Equivalence Bounds", em.null_controls),
+        listBlock("Code Artifacts", em.code_artifacts),
+      ].join("");
+    }
+
+    function renderCatalog(query = "") {
+      const panel = el("catalogPanel");
+      const q = query.trim().toLowerCase();
+      const filtered = state.catalog.filter(
+        (m) => !q || m.id.toLowerCase().includes(q) || m.title.toLowerCase().includes(q) || m.description.toLowerCase().includes(q)
+      );
+      panel.innerHTML =
+        `<input type="text" id="catSearch" placeholder="Filter F01–F41 (e.g. leakage, null, UMI)..." value="${escapeHtml(query)}" style="width:100%;margin-bottom:4px;" />` +
+        filtered
+          .map(
+            (m) => `<div class="kv-block" style="padding:10px 12px;">
+              <div class="card-top">
+                <span class="badge fm">${escapeHtml(m.id)}</span>
+                <span class="badge ${m.layer}">${escapeHtml(m.layer)} (${escapeHtml(m.primary_harm)})</span>
+              </div>
+              <div style="font-weight:700;font-size:13px;margin-bottom:4px;">${escapeHtml(m.title)}</div>
+              <div style="font-size:12px;color:#334155;line-height:1.45;">${escapeHtml(m.description)}</div>
+              ${m.check ? `<div style="font-size:11.5px;color:#475569;margin-top:4px;"><b>Check:</b> ${escapeHtml(m.check)}</div>` : ""}
+            </div>`
+          )
+          .join("");
+      const input = document.getElementById("catSearch");
+      if (input) {
+        input.focus();
+        input.setSelectionRange(input.value.length, input.value.length);
+        input.addEventListener("input", (e) => renderCatalog(e.target.value));
+      }
+    }
+
+    async function runCheck() {
+      if (state.viewMode === "edit") {
+        state.text = el("editorTextarea").value;
+      }
+      if (!state.text.trim()) {
+        showError("Please paste text, load an example, or upload a file first.");
+        return;
+      }
+      showError("");
+      const btn = el("checkBtn");
+      btn.disabled = true;
+      btn.textContent = "Checking…";
+      el("modePill").textContent = "Auditing…";
+
+      const provider = el("providerSelect").value;
+      const model = el("modelInput").value.trim() || null;
+      const apiKey = el("apiKeyInput").value.trim() || null;
+      const headers = { "Content-Type": "application/json" };
+      if (apiKey) headers["X-API-Key"] = apiKey;
+
+      try {
+        const res = await fetch("/api/check", {
+          method: "POST",
+          headers,
+          body: JSON.stringify({
+            text: state.text,
+            title: el("docTitleInput").value.trim() || state.title,
+            filename: state.filename,
+            config: { provider, model },
+          }),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || `HTTP ${res.status}`);
+
+        state.result = data;
+        state.text = data.text;
+        state.resolvedIds.clear();
+        state.dismissedIds.clear();
+        state.selectedFindingId = data.findings[0]?.id || null;
+        state.activeRelatedSpan = null;
+        el("editorTextarea").value = state.text;
+        el("modePill").textContent = `${data.metrics.provider} · ${data.metrics.execution_mode.replace(/_/g, " ")}`;
+        updateTokenPill();
+        setViewMode("annotated");
+        renderFindings();
+        renderEvidenceMap();
+      } catch (err) {
+        showError(err.message || String(err));
+        el("modePill").textContent = "Error";
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Check Reasoning";
+      }
+    }
+
+    function downloadFile(filename, content, mime) {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function exportMarkdown() {
+      if (!state.result) return;
+      const r = state.result;
+      const lines = [
+        `# Reasoning Audit: ${r.document_title}`,
+        "",
+        `**Summary:** ${r.summary}`,
+        `**Engine:** ${r.metrics.provider} (${r.metrics.model}, ${r.metrics.execution_mode})`,
+        "",
+        "## Findings",
+        "",
+      ];
+      for (const f of r.findings) {
+        lines.push(`### [${f.failure_mode_id}] ${f.title} (${f.layer} / ${f.severity})`);
+        lines.push(`- **Quote:** "${f.flagged_span.quote}"`);
+        lines.push(`- **Diagnosis:** ${f.explanation}`);
+        if (f.suggested_rewrite) lines.push(`- **Suggested rewrite:** ${f.suggested_rewrite}`);
+        if (f.discriminating_test) lines.push(`- **Discriminating test:** ${f.discriminating_test}`);
+        lines.push("");
+      }
+      downloadFile("reasoning-audit.md", lines.join("\n"), "text/markdown");
+    }
+
+    // Event wiring
+    el("checkBtn").addEventListener("click", runCheck);
+    el("viewAnnotatedBtn").addEventListener("click", () => {
+      state.text = el("editorTextarea").value;
+      updateTokenPill();
+      setViewMode("annotated");
+    });
+    el("viewEditBtn").addEventListener("click", () => setViewMode("edit"));
+    el("editorTextarea").addEventListener("input", (e) => {
+      state.text = e.target.value;
+      updateTokenPill();
+    });
+
+    el("providerSelect").addEventListener("change", (e) => {
+      const isLlm = e.target.value !== "heuristic";
+      el("modelInput").style.display = isLlm ? "inline-block" : "none";
+      el("apiKeyInput").style.display = isLlm ? "inline-block" : "none";
+    });
+
+    el("uploadBtn").addEventListener("click", () => el("fileInput").click());
+    el("fileInput").addEventListener("change", async (e) => {
+      const files = e.target.files;
+      if (!files || !files.length) return;
+      showError("");
+      const fd = new FormData();
+      for (const f of files) fd.append("files", f);
+      try {
+        const res = await fetch("/api/ingest", { method: "POST", body: fd });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || `Upload failed (${res.status})`);
+        state.text = data.text;
+        state.title = data.title;
+        state.filename = data.source_files[0] || "upload.md";
+        el("docTitleInput").value = state.title;
+        el("fileBadge").textContent = data.source_files.join(" + ");
+        el("editorTextarea").value = state.text;
+        updateTokenPill();
+        runCheck();
+      } catch (err) {
+        showError(err.message || String(err));
+      } finally {
+        e.target.value = "";
+      }
+    });
+
+    el("exampleSelect").addEventListener("change", (e) => {
+      const ex = state.examples.find((x) => x.id === e.target.value);
+      if (!ex) return;
+      state.text = ex.text;
+      state.title = ex.title;
+      state.filename = `${ex.id}.md`;
+      el("docTitleInput").value = ex.title;
+      el("fileBadge").textContent = ex.document_kind;
+      el("editorTextarea").value = ex.text;
+      updateTokenPill();
+      runCheck();
+    });
+
+    el("undoBtn").addEventListener("click", () => {
+      if (!state.undoStack.length) return;
+      state.text = state.undoStack.pop();
+      el("undoBtn").disabled = state.undoStack.length === 0;
+      el("editorTextarea").value = state.text;
+      updateTokenPill();
+      runCheck();
+    });
+
+    el("exportMdBtn").addEventListener("click", exportMarkdown);
+    el("exportJsonBtn").addEventListener("click", () => {
+      if (!state.result) return;
+      downloadFile("reasoning-audit.json", JSON.stringify(state.result, null, 2), "application/json");
+    });
+
+    document.querySelectorAll(".filter-chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        document.querySelectorAll(".filter-chip").forEach((c) => c.classList.remove("active"));
+        chip.classList.add("active");
+        state.activeLayer = chip.getAttribute("data-layer");
+        renderAnnotatedDocument();
+        renderFindings();
+      });
+    });
+
+    document.querySelectorAll(".side-tabs button").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll(".side-tabs button").forEach((t) => t.classList.remove("active"));
+        tab.classList.add("active");
+        const name = tab.getAttribute("data-tab");
+        state.activeTab = name;
+        el("filterBar").style.display = name === "findings" ? "flex" : "none";
+        el("findingsPanel").style.display = name === "findings" ? "block" : "none";
+        el("evidencePanel").style.display = name === "evidence" ? "block" : "none";
+        el("catalogPanel").style.display = name === "catalog" ? "block" : "none";
+        if (name === "catalog") renderCatalog();
+      });
+    });
+
+    // Bootstrap
+    (async () => {
+      const [exRes, catRes] = await Promise.all([fetch("/api/examples"), fetch("/api/catalog")]);
+      const exData = await exRes.json();
+      const catData = await catRes.json();
+      state.examples = exData.examples || [];
+      state.catalog = catData.modes || [];
+      const sel = el("exampleSelect");
+      for (const ex of state.examples) {
+        const opt = document.createElement("option");
+        opt.value = ex.id;
+        opt.textContent = ex.label;
+        sel.appendChild(opt);
+      }
+      // Auto-load first example so the UI is immediately interactive
+      if (state.examples.length) {
+        sel.value = state.examples[0].id;
+        sel.dispatchEvent(new Event("change"));
+      }
+    })();
+  </script>
+</body>
+</html>

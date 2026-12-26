@@ -1,0 +1,188 @@
+"""Tests for the 4-stage layered ReasoningChecker engine (heuristic, full-context LLM, map-reduce LLM)."""
+
+from __future__ import annotations
+
+from typing import Any
+
+from benchmarks.evaluate import run_benchmark
+from reasoning_checker.engine import ReasoningChecker, check_text
+from reasoning_checker.ingest import ingest_text
+from reasoning_checker.models import AuditConfig
+from reasoning_checker.providers import LLMProvider, LLMResponse
+
+
+class MockLLMProvider(LLMProvider):
+    """Deterministic mock LLM provider returning scripted JSON responses per call."""
+
+    provider_name = "gemini"
+
+    def __init__(self, responses: list[dict[str, Any]]) -> None:
+        self.model = "mock-long-context-v1"
+        self._responses = list(responses)
+        self.calls: list[tuple[str, str]] = []
+
+    def complete_json(
+        self,
+        system_prompt: str,
+        user_prompt: str,
+        temperature: float = 0.1,
+        max_output_tokens: int = 8192,
+    ) -> LLMResponse:
+        self.calls.append((system_prompt, user_prompt))
+        idx = min(len(self.calls) - 1, len(self._responses) - 1)
+        return LLMResponse(
+            data=self._responses[idx],
+            raw_text="{}",
+            prompt_tokens=1000,
+            completion_tokens=200,
+            model=self.model,
+        )
+
+
+def test_full_context_4stage_llm_pipeline_and_fp_filter() -> None:
+    doc = (
+        "# Study\n\n"
+        "## Abstract\n"
+        "Drug A cures condition Z.\n\n"
+        "## Methods\n"
+        "We performed an observational survey of 100 patients.\n"
+    )
+    bundle = ingest_text(doc, title="Mock Paper")
+
+    mock = MockLLMProvider(
+        responses=[
+            # Stage 1: EvidenceMap
+            {
+                "document_kind": "manuscript",
+                "claims": [
+                    {
+                        "claim": "Drug A cures condition Z",
+                        "claim_type": "causation",
+                        "section": "Abstract",
+                        "quote": "Drug A cures condition Z.",
+                    }
+                ],
+                "experimental_units": ["100 patients"],
+                "statistical_methods": ["observational survey"],
+            },
+            # Stage 2: 2 candidate findings (1 real, 1 bogus false positive)
+            {
+                "summary": "Initial audit found 2 candidates.",
+                "findings": [
+                    {
+                        "failure_mode_id": "F15",
+                        "severity": "critical",
+                        "status": "verified_error",
+                        "confidence": 0.92,
+                        "title": "Causal claim from observational survey",
+                        "explanation": "Abstract claims cure while Methods is an observational survey.",
+                        "flagged_quote": "Drug A cures condition Z.",
+                        "flagged_section": "Abstract",
+                        "related_spans": [
+                            {
+                                "role": "contradicting_evidence",
+                                "note": "Methods specifies an observational survey.",
+                                "quote": "We performed an observational survey of 100 patients.",
+                                "section": "Methods",
+                            }
+                        ],
+                        "suggested_rewrite": "Drug A use was associated with improved condition Z outcomes.",
+                        "discriminating_test": "Run a randomized controlled trial.",
+                    },
+                    {
+                        "failure_mode_id": "F01",
+                        "severity": "minor",
+                        "status": "unresolved_question",
+                        "confidence": 0.55,
+                        "title": "Pedantic UMI complaint",
+                        "explanation": "No UMIs mentioned.",
+                        "flagged_quote": "100 patients",
+                    },
+                ],
+            },
+            # Stage 3: Precision filter drops F01 and keeps F15
+            {
+                "summary": "1 verified causal overclaim after filtering 1 false alarm.",
+                "dropped_count": 1,
+                "kept_findings": [
+                    {
+                        "failure_mode_id": "F15",
+                        "severity": "critical",
+                        "status": "verified_error",
+                        "confidence": 0.93,
+                        "title": "Causal claim from observational survey",
+                        "explanation": "Abstract claims cure while Methods is an observational survey.",
+                        "flagged_quote": "Drug A cures condition Z.",
+                        "flagged_section": "Abstract",
+                        "related_spans": [
+                            {
+                                "role": "contradicting_evidence",
+                                "note": "Methods specifies an observational survey.",
+                                "quote": "We performed an observational survey of 100 patients.",
+                                "section": "Methods",
+                            }
+                        ],
+                        "suggested_rewrite": "Drug A use was associated with improved condition Z outcomes.",
+                        "discriminating_test": "Run a randomized controlled trial.",
+                        "caveat_check": "Verified no interventional design or causal disclaimer exists.",
+                    }
+                ],
+            },
+        ]
+    )
+
+    checker = ReasoningChecker(provider_override=mock)
+    res = checker.audit(bundle, config=AuditConfig(provider="gemini", enable_precision_filter=True))
+
+    assert res.metrics.execution_mode == "full_context_llm"
+    assert res.metrics.api_calls == 3
+    assert res.metrics.filtered_false_positives == 1
+    assert len(res.findings) == 1
+    f = res.findings[0]
+    assert f.failure_mode_id == "F15"
+    assert f.flagged_span.start_char >= 0
+    assert f.flagged_span.section == "Abstract"
+    assert len(f.related_spans) == 1
+    assert f.related_spans[0].span.section == "Methods"
+    assert f.related_spans[0].span.start_char >= 0
+
+
+def test_hierarchical_map_reduce_triggers_above_context_limit() -> None:
+    # Build a document of ~12,000 tokens and force max_context_tokens=6000
+    long_doc = "\n\n".join(
+        f"## Section {i}\n" + ("Scientific observation detail across cohort samples. " * 60)
+        for i in range(15)
+    )
+    bundle = ingest_text(long_doc, title="Huge Supplement")
+    mock = MockLLMProvider(
+        responses=[
+            {"document_kind": "manuscript", "claims": [], "statistical_methods": ["regression"]},
+        ]
+    )
+    checker = ReasoningChecker(provider_override=mock)
+    res = checker.audit(
+        bundle,
+        config=AuditConfig(
+            provider="gemini",
+            max_context_tokens=6000,
+            enable_precision_filter=False,
+            include_heuristic_seeds=False,
+        ),
+    )
+    assert res.metrics.execution_mode == "hierarchical_map_reduce_llm"
+    assert res.metrics.chunk_count >= 2
+    assert res.metrics.api_calls == res.metrics.chunk_count * 2
+
+
+def test_heuristic_benchmark_zero_false_positives_on_clean_controls() -> None:
+    report = run_benchmark(config=AuditConfig(provider="heuristic"))
+    assert report.clean_controls == 5
+    assert report.clean_control_fpr == 0.0
+    assert report.clean_control_specificity == 1.0
+    assert report.case_precision == 1.0
+    assert report.exact_recall >= 0.70  # 14/19 positive cases including 5 hard semantic LLM-only cases
+
+
+def test_check_text_convenience_function() -> None:
+    res = check_text("We tested 40 genes and 3 had p < 0.05.")
+    assert any(f.failure_mode_id == "F16" for f in res.findings)

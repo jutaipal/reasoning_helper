@@ -1,0 +1,292 @@
+"""Provider-agnostic long-context LLM adapters (Gemini, Anthropic, OpenAI-compatible).
+
+Uses only Python's standard library for HTTP requests to avoid heavy SDK lock-in.
+"""
+
+from __future__ import annotations
+
+import abc
+import json
+import os
+import re
+import urllib.error
+import urllib.request
+from dataclasses import dataclass
+from typing import Any
+
+
+DEFAULT_MODELS: dict[str, str] = {
+    "gemini": "gemini-2.5-pro",
+    "anthropic": "claude-sonnet-4-6",
+    "openai": "gpt-5.4",
+    "heuristic": "offline-heuristic-v1",
+}
+
+DEFAULT_CONTEXT_LIMITS: dict[str, int] = {
+    "gemini": 900_000,
+    "anthropic": 180_000,
+    "openai": 120_000,
+    "heuristic": 1_000_000,
+}
+
+
+@dataclass
+class LLMResponse:
+    """Normalized JSON response and token usage returned by a provider."""
+
+    data: dict[str, Any]
+    raw_text: str
+    prompt_tokens: int = 0
+    completion_tokens: int = 0
+    model: str = ""
+
+
+class ProviderError(RuntimeError):
+    """Raised when an LLM provider call fails or returns invalid structured output."""
+
+
+def extract_json_object(raw_text: str) -> dict[str, Any]:
+    """Parse a JSON object from raw model output, stripping code fences if present."""
+    cleaned = raw_text.strip()
+    if cleaned.startswith("```"):
+        cleaned = re.sub(r"^```(?:json)?\s*", "", cleaned)
+        cleaned = re.sub(r"\s*```$", "", cleaned)
+    try:
+        parsed = json.loads(cleaned)
+        if isinstance(parsed, dict):
+            return parsed
+    except json.JSONDecodeError:
+        pass
+
+    # Fallback: locate the outermost JSON object braces
+    start = cleaned.find("{")
+    end = cleaned.rfind("}")
+    if start != -1 and end > start:
+        try:
+            parsed = json.loads(cleaned[start : end + 1])
+            if isinstance(parsed, dict):
+                return parsed
+        except json.JSONDecodeError as exc:
+            raise ProviderError(f"Model did not return valid JSON: {exc}") from exc
+    raise ProviderError("Model response did not contain a JSON object.")
+
+
+class LLMProvider(abc.ABC):
+    """Abstract interface for structured JSON completions over long contexts."""
+
+    provider_name: str
+    model: str
+
+    @abc.abstractmethod
+    def complete_json(
+        self,
+        system_prompt: str,
+        user_prompt: str,
+        temperature: float = 0.1,
+        max_output_tokens: int = 8192,
+    ) -> LLMResponse:
+        """Execute a structured JSON completion and return parsed output + usage."""
+
+
+def _http_post_json(
+    url: str,
+    payload: dict[str, Any],
+    headers: dict[str, str],
+    timeout_s: int = 180,
+) -> dict[str, Any]:
+    body = json.dumps(payload).encode("utf-8")
+    req = urllib.request.Request(url, data=body, headers=headers, method="POST")
+    try:
+        with urllib.request.urlopen(req, timeout=timeout_s) as resp:
+            return json.loads(resp.read().decode("utf-8"))
+    except urllib.error.HTTPError as exc:
+        detail = exc.read().decode("utf-8", errors="replace")[:800]
+        raise ProviderError(f"HTTP {exc.code} from {url}: {detail}") from exc
+    except urllib.error.URLError as exc:
+        raise ProviderError(f"Network error calling {url}: {exc.reason}") from exc
+
+
+class GeminiProvider(LLMProvider):
+    """Google Gemini REST adapter (optimized for 1M+ token scientific documents)."""
+
+    provider_name = "gemini"
+
+    def __init__(
+        self,
+        model: str | None = None,
+        api_key: str | None = None,
+        base_url: str | None = None,
+    ) -> None:
+        self.model = model or DEFAULT_MODELS["gemini"]
+        self.api_key = api_key or os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY")
+        if not self.api_key:
+            raise ProviderError(
+                "Missing Gemini API key. Set GEMINI_API_KEY (or GOOGLE_API_KEY), or use provider='heuristic'."
+            )
+        self.base_url = (base_url or "https://generativelanguage.googleapis.com/v1beta").rstrip("/")
+
+    def complete_json(
+        self,
+        system_prompt: str,
+        user_prompt: str,
+        temperature: float = 0.1,
+        max_output_tokens: int = 8192,
+    ) -> LLMResponse:
+        url = f"{self.base_url}/models/{self.model}:generateContent"
+        payload: dict[str, Any] = {
+            "system_instruction": {"parts": [{"text": system_prompt}]},
+            "contents": [{"role": "user", "parts": [{"text": user_prompt}]}],
+            "generationConfig": {
+                "temperature": temperature,
+                "maxOutputTokens": max_output_tokens,
+                "responseMimeType": "application/json",
+            },
+        }
+        headers = {
+            "Content-Type": "application/json",
+            "x-goog-api-key": self.api_key,
+        }
+        resp = _http_post_json(url, payload, headers)
+        candidates = resp.get("candidates", [])
+        if not candidates:
+            raise ProviderError(f"Gemini returned no candidates: {resp}")
+        parts = candidates[0].get("content", {}).get("parts", [])
+        raw_text = "".join(p.get("text", "") for p in parts)
+        usage = resp.get("usageMetadata", {})
+        return LLMResponse(
+            data=extract_json_object(raw_text),
+            raw_text=raw_text,
+            prompt_tokens=int(usage.get("promptTokenCount", 0)),
+            completion_tokens=int(usage.get("candidatesTokenCount", 0)),
+            model=self.model,
+        )
+
+
+class AnthropicProvider(LLMProvider):
+    """Anthropic Claude Messages API adapter."""
+
+    provider_name = "anthropic"
+
+    def __init__(
+        self,
+        model: str | None = None,
+        api_key: str | None = None,
+        base_url: str | None = None,
+    ) -> None:
+        self.model = model or DEFAULT_MODELS["anthropic"]
+        self.api_key = api_key or os.environ.get("ANTHROPIC_API_KEY")
+        if not self.api_key:
+            raise ProviderError(
+                "Missing Anthropic API key. Set ANTHROPIC_API_KEY, or use provider='heuristic'."
+            )
+        self.base_url = (base_url or "https://api.anthropic.com/v1").rstrip("/")
+
+    def complete_json(
+        self,
+        system_prompt: str,
+        user_prompt: str,
+        temperature: float = 0.1,
+        max_output_tokens: int = 8192,
+    ) -> LLMResponse:
+        url = f"{self.base_url}/messages"
+        payload: dict[str, Any] = {
+            "model": self.model,
+            "max_tokens": max_output_tokens,
+            "temperature": temperature,
+            "system": system_prompt + "\n\nRespond ONLY with a single valid JSON object.",
+            "messages": [{"role": "user", "content": user_prompt}],
+        }
+        headers = {
+            "Content-Type": "application/json",
+            "x-api-key": self.api_key,
+            "anthropic-version": "2023-06-01",
+        }
+        resp = _http_post_json(url, payload, headers)
+        blocks = resp.get("content", [])
+        raw_text = "".join(b.get("text", "") for b in blocks if b.get("type") == "text")
+        usage = resp.get("usage", {})
+        return LLMResponse(
+            data=extract_json_object(raw_text),
+            raw_text=raw_text,
+            prompt_tokens=int(usage.get("input_tokens", 0)),
+            completion_tokens=int(usage.get("output_tokens", 0)),
+            model=self.model,
+        )
+
+
+class OpenAICompatibleProvider(LLMProvider):
+    """OpenAI Chat Completions adapter (also works with vLLM, Ollama, OpenRouter via base_url)."""
+
+    provider_name = "openai"
+
+    def __init__(
+        self,
+        model: str | None = None,
+        api_key: str | None = None,
+        base_url: str | None = None,
+    ) -> None:
+        self.model = model or DEFAULT_MODELS["openai"]
+        self.base_url = (base_url or os.environ.get("OPENAI_BASE_URL") or "https://api.openai.com/v1").rstrip("/")
+        self.api_key = api_key or os.environ.get("OPENAI_API_KEY")
+        # Allow local OpenAI-compatible servers (e.g. Ollama/vLLM on localhost) without a real key
+        if not self.api_key:
+            if "localhost" in self.base_url or "127.0.0.1" in self.base_url:
+                self.api_key = "local"
+            else:
+                raise ProviderError(
+                    "Missing OpenAI API key. Set OPENAI_API_KEY (or point OPENAI_BASE_URL to localhost), "
+                    "or use provider='heuristic'."
+                )
+
+    def complete_json(
+        self,
+        system_prompt: str,
+        user_prompt: str,
+        temperature: float = 0.1,
+        max_output_tokens: int = 8192,
+    ) -> LLMResponse:
+        url = f"{self.base_url}/chat/completions"
+        payload: dict[str, Any] = {
+            "model": self.model,
+            "temperature": temperature,
+            "max_tokens": max_output_tokens,
+            "response_format": {"type": "json_object"},
+            "messages": [
+                {"role": "system", "content": system_prompt + "\n\nRespond ONLY with a single valid JSON object."},
+                {"role": "user", "content": user_prompt},
+            ],
+        }
+        headers = {
+            "Content-Type": "application/json",
+            "Authorization": f"Bearer {self.api_key}",
+        }
+        resp = _http_post_json(url, payload, headers)
+        choices = resp.get("choices", [])
+        if not choices:
+            raise ProviderError(f"OpenAI-compatible endpoint returned no choices: {resp}")
+        raw_text = choices[0].get("message", {}).get("content", "") or ""
+        usage = resp.get("usage", {})
+        return LLMResponse(
+            data=extract_json_object(raw_text),
+            raw_text=raw_text,
+            prompt_tokens=int(usage.get("prompt_tokens", 0)),
+            completion_tokens=int(usage.get("completion_tokens", 0)),
+            model=self.model,
+        )
+
+
+def build_provider(
+    provider_name: str,
+    model: str | None = None,
+    api_key: str | None = None,
+    base_url: str | None = None,
+) -> LLMProvider:
+    """Instantiate the requested LLMProvider."""
+    name = provider_name.lower().strip()
+    if name == "gemini":
+        return GeminiProvider(model=model, api_key=api_key, base_url=base_url)
+    if name == "anthropic":
+        return AnthropicProvider(model=model, api_key=api_key, base_url=base_url)
+    if name == "openai":
+        return OpenAICompatibleProvider(model=model, api_key=api_key, base_url=base_url)
+    raise ValueError(f"Unsupported LLM provider: {provider_name}")
