@@ -29,3 +29,8 @@ Record candidate provenance, assumptions, negative results, reasons for rejectio
 ## Transfer corrections
 
 After a substantive correction, extract the invariant, its assumptions and a counterexample. Test a structurally equivalent unfamiliar case and a superficially similar but structurally different case. Retrieve rules by mathematical structure, not just topic keywords. Discovery agents should not discard candidates because a familiar domain heuristic says they are useless; reviewers must check that the invariant actually applies.
+
+## Literature calibration and collegiality
+
+This work is theoretical and intended to help researchers improve reasoning, not to single out peers or create unnecessary commotion. Normal scholarly citations and methodological references belong in the repository as usual, but when calibrating or benchmarking automated checking tools against published papers, do not commit PMIDs, PMCIDs, DOIs, author or paper identifiers, verbatim literature excerpts, or paper-specific critiques to the repository. Record only anonymized aggregate summary statistics, overall corpus descriptions and general structural invariants, and use synthetic examples for committed tests and benchmarks.
+
