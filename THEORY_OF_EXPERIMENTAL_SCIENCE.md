@@ -23,13 +23,29 @@ Suppose a real system has $S$ distinct states (e.g. valid sentences in a languag
 - **Lossy compression cannot predict:** Any mapping from $S$ states to $C < S$ concept labels must collapse distinct states onto the same label. Therefore, **no predictive model built solely on those concepts can reconstruct or predict the system** (Lean 4: `concept_compression_loses_distinctions`, `no_exact_predictor_from_lossy_concepts`).
 - **Overlapping, multi-level concepts do not compose:** Because human concepts are carved out at different scales and share underlying causes, adding their separate effects double-counts shared mechanisms and misses interactions. Even in a 2-variable system, **no sum of separate 1-variable concept scores $g_1(x) + g_2(y)$ can reproduce a simple `AND` interaction $x \land y$** (Lean 4: `additive_concepts_cannot_predict_interaction`).
 
-### What Sutton's *Bitter Lesson* (2019) really means—and why prior knowledge is still hard
-In [*The Bitter Lesson*](http://www.incompleteideas.net/IncIdeas/BitterLesson.html) (2019), Rich Sutton observed that general methods leveraging computation and learning consistently beat hand-engineered human domain knowledge. Two distinct mechanisms explain why, and separating them matters:
+### What Sutton's *Bitter Lesson* (2019) really means—and why abstractions that are *true* can still hurt (Newton vs. linguistics)
+In [*The Bitter Lesson*](http://www.incompleteideas.net/IncIdeas/BitterLesson.html) (2019), Rich Sutton observed that general methods leveraging computation and learning consistently beat hand-engineered human domain knowledge. Yet not all abstractions behave alike: **Newtonian mechanics** helps dramatically, whereas **linguistic abstractions** (*subject–verb–object*, part-of-speech tags, phrase trees) often *hurt* even when the linguistic categories are factually true. Separating these two regimes is essential:
 
-1. **Verbal concepts carry almost no information:** *Subject*, *verb*, and *object* are immediately obvious from a few short paragraphs. Because they contain vanishingly few bits relative to the full language, a general self-abstracting learner discovers them effortlessly from data—hard-coding them adds almost nothing.
-2. **Prior knowledge is difficult to inject—not useless in principle:** Information theory guarantees that genuine prior knowledge *must* help whenever an optimal way to integrate it is found (conditioning on true information cannot increase uncertainty: $H(Y \mid X, \text{Prior}) \le H(Y \mid X)$). Hand-crafted priors fail in practice when they are low-information *or* when injecting them into an architecture rigidly constrains the learner instead of informing it.
+| Property | Helpful abstraction (e.g. Newton: $F=ma$, gravitation) | Harmful-when-injected abstraction (e.g. linguistics: `SVO`, verbal gene-regulation tags) |
+|---|---|---|
+| **Predictive sufficiency** | High-sufficiency compression: a few bits predict ~99.9% of macroscopic trajectories; residuals are small and structured. | Low-sufficiency coarse-graining: true as a coarse description, yet leaves conditional entropy $H(Y \mid \phi(X)) \approx H(Y)$ almost untouched. |
+| **Interface & composability** | Continuous, calibrated physical quantities that compose algebraically (`F_total = ∑ F_i`) across arbitrary contexts. | Discrete, overlapping, multi-scale verbal categories that do not compose into a quantitative predictor (`additive_concepts_cannot_predict_interaction`). |
+| **Layering role** | Exact base layer in a hierarchical stack—higher-resolution layers (relativity, QM) refine the residual without undoing the base. | Lossy side taxonomy—forcing data through it destroys information via the data-processing inequality. |
+| **Net balance vs. injection cost** | Information gain $\gg$ feature-injection overhead. | Low true bit content $<$ feature-injection overhead. |
 
-Human concepts are useful for *talking* about a system after you can predict it, or for suggesting perturbations to include in a wide experiment. They are the wrong target for the learning loop itself.
+#### The open CS problem: feature-injection overhead and self-abstracting circuits
+In idealised Shannon information theory, conditioning an unbounded Bayes-optimal learner on *any* true feature $\phi(X)$ can never hurt: $H(Y \mid X, \phi(X)) \le H(Y \mid X)$. **In finite-compute, gradient-trained learners, however, injecting even a true feature can strictly degrade performance (*feature-injection overhead*).** We do not yet have a complete computer-science theory of either feature-injection overhead or autonomous **self-abstracting circuits**, though several concrete candidate mechanisms are visible (open hypotheses, not established theorems):
+
+1. **Hard-bottleneck loss:** Routing data *through* a lossy abstraction $\phi(X)$ instead of supplying it as a soft, bypassable residual side-channel permanently discards $I(X; Y) - I(\phi(X); Y)$.
+2. **Gradient capture & representation lock-in:** A pre-injected coarse feature explains easy variance early, starving gradients for subtler true mechanisms or trapping the network in an awkward coordinate basis that prevents discovering a cleaner unified representation.
+3. **Coordinate & calibration mismatch:** External priors sitting on mismatched scales or assay coordinates force the learner to spend sample complexity and capacity learning an adapter—net-negative when the prior carries few bits (linguistics), net-positive only when the prior carries large quantitative information (Newton, or high-information biophysical energy/geometry tables such as `TFin3D`).
+4. **Missing circuit primitive:** We still lack a general, compute-efficient algorithm for self-abstracting circuits that can autonomously discover sparse compositional abstractions, attach or detach external priors without lock-in, and preserve residuals cleanly down to the empirical reproducibility ceiling.
+
+#### Mission-command (*Auftragstaktik*) readiness
+Solving feature-injection overhead and self-abstracting circuits is a hard computer-science problem, but far closer than pure-mathematics monuments like the Riemann hypothesis—it is reasonable to plan as if clean architectural solutions will emerge relatively soon. Under *Auftragstaktik*, we therefore keep the scientific pipeline ready for that transition rather than hard-wiring today's limitations:
+- **Keep high-information quantitative priors curated and value-free** (Newton-like calibrated biophysical energies, 3D steric geometry, anchored assay data) so they can plug directly into future self-abstracting circuits without re-running experiments.
+- **Never hard-wire low-information verbal taxonomies** (linguistics-like labels) as model bottlenecks; use them only for human communication or suggesting broad perturbations.
+- **Require every injected prior to be bypassable and empirically audited** against an end-to-end baseline at matched compute—retaining it only where its quantitative predictive gain strictly exceeds its feature-injection overhead.
 
 ---
 
@@ -88,15 +104,15 @@ Look at how dramatically the budget collapses with just a few wide cycles (for $
 Minimising total cost $J(R) = \alpha R + \beta R (N^{1/R} - 1)$ with respect to $R$ (setting $u = \frac{\ln N}{R}$ and $w^* = e^u - 1$) yields an exact optimality law:
 $$(w^* + 1)\ln(w^* + 1) - w^* = \frac{\alpha}{\beta}, \qquad R^* = \frac{\ln N}{\ln(w^* + 1)}$$
 
-Notice two striking consequences:
+Notice two striking consequences (under a **symmetric** per-cycle gain function $I(w)$):
 1. **Optimal width $w^*$ depends ONLY on the ratio of cycle cost to assay cost ($\alpha / \beta$), not on $N$.** When cycles are slow/expensive and parallel assays are cheap ($\alpha / \beta \gg 1$, as in modern biology), $w^*$ is large (full width) and $R^*$ is small (e.g. $2$–$4$ cycles).
-2. **Optimal width $w^*$ is constant across cycles—never a wedge.**
+2. **Optimal width $w^*$ is constant across symmetric cycles—never a wedge** (see §4E for the exact water-filling adjustment when per-assay efficiency differs across stages).
 
-### C. Why a wedge is *never* (or almost never) optimal—for ANY $R$ and ANY concave gain
-Whatever $R$ is needed ($R = 2, 4, 10, \dots$), **a wedge is provably strictly suboptimal** under both budget models:
+### C. Why a wedge is strictly suboptimal under symmetric concave gains—for ANY $R$
+Whatever $R$ is needed ($R = 2, 4, 10, \dots$), **a wedge is provably strictly suboptimal** under both symmetric budget models:
 
 1. **Per-cycle capacity cap ($w_t \le W$):** Leaving width unused in *any* cycle ($w_{t_0} < W$) strictly lowers resolution below $(W + 1)^R$ (Lean 4: `narrow_wedge_never_optimal_under_cap`).
-2. **Total budget ($\sum_{t=1}^R w_t = B$) under ANY strictly concave information gain $I(w)$:** Whenever marginal information diminishes with width—including parallel search $\ln(w+1)$, Gaussian experimental design $\frac{1}{2}\ln(1 + \text{SNR}\cdot w)$, and submodular screens—**any wedge ($w_i + 2 \le w_j$) is strictly beaten** at the exact same $(R, B)$ by shifting 1 unit from $w_j$ to $w_i$ (Lean 4: `wedge_never_optimal_any_R`, `wedge_never_optimal_any_concave_I`).
+2. **Total budget ($\sum_{t=1}^R w_t = B$) under ANY identical strictly concave information gain $I(w)$ across cycles:** Whenever marginal information diminishes with width—including parallel search $\ln(w+1)$, Gaussian experimental design $\frac{1}{2}\ln(1 + \text{SNR}\cdot w)$, and submodular screens—**any wedge ($w_i + 2 \le w_j$) is strictly beaten** at the exact same $(R, B)$ by shifting 1 unit from $w_j$ to $w_i$ (Lean 4: `wedge_never_optimal_any_R`, `wedge_never_optimal_any_concave_I`).
 
 For example, at $R = 4$ cycles and exact total budget $B = 20$:
 
@@ -114,9 +130,9 @@ The exact same strict-concavity theorem (`wedge_never_optimal_any_concave_I`) ex
 - **Why predictive modelling is essential to sort features into orthogonal ones:** Human-named concepts **overlap** (they are correlated). Measuring two overlapping concepts secretly pours extra budget into the *same* underlying direction—pushing you further out on the flat tail of diminishing returns. Fitting a **predictive model** on wide data decomposes the system into **orthogonal directions** (active subspace + unexplained residual), so the next wide experiment spends its budget on genuinely new orthogonal information rather than redundant re-verification of one concept.
 
 ### E. The narrow exceptions ("almost never")
-A non-uniform schedule can beat equal full-width **only** when the assumptions of `wedge_never_optimal_any_concave_I` break:
-1. **Asymmetric stages under a hard total budget $B$:** E.g., Stage 1 screens $X$ dimensions ($B_1$) and Stage 2 maps $m^k$ combinations on the compressed $k$-dim space ($B_1 \ne m^k$). Even here, Stage 1 is still a **full-width $X$-dimensional screen**, never a narrow 1-variable Popperian wedge.
-2. **Convex / sharp-threshold gains:** If small widths yield literally zero recovery until a sharp phase-transition threshold is crossed, you must concentrate budget into *fewer, wider* batches above the threshold—which kills narrow wedges even harder.
+A non-uniform schedule can beat equal full-width **only** when the symmetry or concavity assumptions of `wedge_never_optimal_any_concave_I` break:
+1. **Stage-varying per-assay SNR (water-filling asymmetry):** If cycle $t$ has concave gain $\ln(1 + c_t w_t)$ with distinct per-assay efficiencies $c_t$ (e.g., an uninformative global Stage-1 screen with $c_1$ followed by a focused Stage-2 active-subspace assay with $c_2 > c_1$), KKT water-filling yields $w_t + 1/c_t = \text{const}$—giving an unequal optimal split $w_2 - w_1 = 1/c_1 - 1/c_2$ (for example, $c_1=0.2, c_2=2.0, B=10 \implies w_1^*=2.75, w_2^*=7.25$). Similarly, under asymmetric stage targets ($B_1$ for Stage-1 subspace detection vs. $m^k$ for Stage-2 mapping), $B_1 \ne m^k$. Even here, Stage 1 remains a **wide $X$-dimensional screen**, never a 1-variable Popperian wedge when $\alpha/\beta \gg 1$ and $k \ll X$.
+2. **Convex / sharp-threshold gains:** If small widths yield literally zero recovery until a sharp phase-transition threshold is crossed (such as a compressed-sensing recovery threshold), you must concentrate budget into *fewer, wider* batches above the threshold—which kills narrow wedges even harder.
 
 ---
 
