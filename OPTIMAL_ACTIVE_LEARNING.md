@@ -126,7 +126,26 @@ Run `python3 optimal_active_learning/pilot.py` (pure Python standard library, 10
 
 ---
 
-## 6. Explicit boundaries (what is *not* claimed)
+## 6. Why Popper is king—and why objecting to simultaneous random perturbation is irrational
+
+If narrow wedges are mathematically suboptimal, why does scientific training still treat Popperian single-variable testing as the gold standard?
+
+1. **1930s hardware, not timeless logic:** When Popper wrote *The Logic of Scientific Discovery* (1934), labs could only run a few manual experiments at a time, and human working memory (~4 variables) was the only modelling engine. A 20th-century hardware limit was mistaken for a universal law of discovery.
+2. **Demarcation mistaken for search:** Popper's falsifiability is a valid **verification gate** (separating science from unfalsifiable claims; see [REASONING_LAYERS.md](REASONING_LAYERS.md)), **not** an optimal **discovery algorithm**.
+3. **Storytelling vs. prediction:** Low-bandwidth verbal concepts fit grant aims and journal abstracts; high-information predictive models do not. Wide screens were dismissed as "fishing expeditions" even though, when cycles are slow and parallel assays are cheap ($\alpha / \beta \gg 1$), they dominate narrow wedges.
+
+### The irrational objection to perturbing everything at once
+A closely related reflex in scientific training is the objection to **randomised simultaneous perturbation** (perturbing all $X$ variables at once and observing which features are active): *"If you change everything at the same time, you won't know what caused what."*
+
+That objection **implicitly assumes complete incompressibility ($k = X$)**—as if every variable and every higher-order interaction were densely active at once (see F33 and F34 in [FAILURE_MODES.md](FAILURE_MODES.md)).
+- If the system truly were incompressible ($k = X$), **no** method—including one-factor-at-a-time—could solve it within a feasible budget anyway.
+- Whenever the system **is** compressible ($k < X$), random simultaneous perturbations are *better*, not worse: the $X - k$ inactive variables contribute zero signal and are decorrelated by randomisation, while **interactions** that are completely invisible to one-variable-at-a-time perturbations light up immediately (as shown in `pilot.py`, where OFAT sees $0/21$ nonzero responses while 128 random simultaneous perturbations recover the exact active set in $100/100$ seeds).
+
+*(Note on originality: the underlying mathematical components—factorial design, compressed sensing, and batched active learning—are established in separate technical fields. What remains widely overlooked in scientific practice is their unified implication: under modern high-throughput bandwidth and compressibility $k < X$, wide predictive modelling strictly dominates narrow concept-extracting wedges.)*
+
+---
+
+## 7. Explicit boundaries (what is *not* claimed)
 
 Following the verification discipline in [AGENTS.md](AGENTS.md) and [TRADEOFFS.md](TRADEOFFS.md):
 
@@ -136,7 +155,7 @@ Following the verification discipline in [AGENTS.md](AGENTS.md) and [TRADEOFFS.m
 
 ---
 
-## 7. Compiler-verified Lean 4 backend
+## 8. Compiler-verified Lean 4 backend
 
 All 14 formal claims above are implemented and **compiler-verified in Lean 4.37.1** (pure Lean 4, zero external dependencies, zero `sorry`, standard axioms only: `propext`, `Classical.choice`, `Quot.sound`) in [OptimalActiveLearning.lean](optimal_active_learning/OptimalActiveLearning.lean). To re-verify locally:
 
