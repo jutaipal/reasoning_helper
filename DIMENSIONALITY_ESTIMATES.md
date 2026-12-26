@@ -33,7 +33,9 @@ The cycle–budget advantage of wide active learning ([THEORY_OF_EXPERIMENTAL_SC
 
 ---
 
-## 3. Epistasis, DNA/3D geometric constraints, and expected extra bits
+## 3. Epistasis as dimensionality, DNA/3D geometric constraints, and expected extra bits
+
+**Specific epistasis *is* dimensionality:** $s_m$ independent $m$-order interactions add $s_m$ new basis coordinates to the predictive space—expanding the effective dimension from $k$ to $k + \sum_{m \ge 2} s_m$ (see H8 in [PRINCIPLES_OF_HOW.md](PRINCIPLES_OF_HOW.md)). By contrast, a global nonlinearity $g(\sum_i w_i x_i)$ adds only $O(1)$ dimension (~10–50 bits) while producing apparent all-order epistasis.
 
 ### Empirical epistasis scale in gene expression and proteins
 - **Yeast promoters (de Boer et al., 2020, with Author Correction 2020; Vaishnav et al., 2022):**
