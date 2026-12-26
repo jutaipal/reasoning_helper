@@ -1,6 +1,6 @@
-# Optimal Active Learning: Wide Experiments and Predictive Models vs. Concept-Based Science
+# Theory of Experimental Science: Optimal Active Learning vs. Concept-Based Science
 
-> **Core thesis:** Labelling sentences as *subject–verb–object* captures a vanishingly small fraction of the information in a language. Yet much of science still tries to understand $X$-dimensional systems by carving out low-information, overlapping verbal "concepts" one narrow experiment at a time—instead of running **wide experiments** to build a **predictive model** of the system's true $k$-dimensional reality ($k < X$).
+> **Core thesis (The Bitter Lesson for experimental science):** Labelling sentences as *subject–verb–object* captures a vanishingly small fraction of the information in a language. AI solved language by abandoning hand-crafted verbal concepts in favour of **full-width predictive modelling**. Yet experimental science—and much of "AI for Bio" built to impress peers with familiar narratives rather than solve the prediction problem—still tries to understand $X$-dimensional systems by carving out low-information, overlapping verbal "concepts" one narrow experiment at a time, instead of running **wide experiments** to learn the system's true $k$-dimensional reality ($k < X$).
 
 ---
 
