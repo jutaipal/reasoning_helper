@@ -1,6 +1,6 @@
 # Reasoning failure modes
 
-Categorised by where the principal downstream harm occurs: missed discoveries (false negatives), unsupported accepted claims (false positives), or both. Stable IDs F01–F32 retain the previous catalogue numbering; F33–F35 add dimensionality, perturbation design and imposed-information concerns. These are operational priorities, not mutually exclusive psychological categories or measured rates. All layers should know the rules relevant to their task; do not require exhaustive expensive verification before a candidate can be proposed.
+Categorised by where the principal downstream harm occurs: missed discoveries (false negatives), unsupported accepted claims (false positives), or both. Stable IDs F01–F32 retain the previous catalogue numbering; F33–F35 add dimensionality, perturbation design and imposed-information concerns; F36–F41 add structural transfer, statistical aggregation, informative partitions and generative complexity; and F42–F43 add ceiling/released-domain gaming and ontology lock-in. These are operational priorities, not mutually exclusive psychological categories or measured rates. All layers should know the rules relevant to their task; do not require exhaustive expensive verification before a candidate can be proposed.
 
 ## A. Discovery: prevent false negatives (highest priority for lower-level agents)
 

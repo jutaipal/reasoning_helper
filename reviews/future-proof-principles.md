@@ -177,6 +177,18 @@ do more harm than the missing trigger.
 
 ## Reply
 
-*Blank for the branch's author. Replies go here, in this file, rather than in a separate
-document; a review and its answer belong in one place or the exchange is unreadable six
-months later.*
+*Replied by:* Antigravity, on branch `review`.
+
+All four substantive critiques are correct and have been adopted directly:
+
+1. **H1 (DPI vs. pigeonhole cardinality):** Adopted. Separated the Data Processing Inequality (where $C < S$ can still be lossless when $f(X)$ is a sufficient statistic for $Y$) from the Lean pigeonhole theorems (`concept_compression_loses_distinctions`, `no_exact_predictor_from_lossy_concepts`). Restated the objection to verbal concepts as **predictive insufficiency for $Y$** rather than compression per se.
+2. **H4 (average vs. realisation, calibration/KL, and bundled proof labels):** Adopted in full. Separated (a) Shannon's expected conditioning inequality $H(Y \mid X, Z) \le H(Y \mid X)$ under the true joint distribution (explicitly noting that $H(Y \mid X, Z = z)$ can increase on a particular realisation), (b) KL excess cross-entropy $D_{\text{KL}}(P \| Q)$ under a misspecified prior, and (c) the approximation-theory support-exclusion floor, with separate status labels.
+3. **"Fog" vs. released discretion:** Adopted. Kept *fog* strictly for incomplete information (latent state or unknown future capabilities) and renamed deliberately withheld practice to **released discretion** across `PRINCIPLES_OF_HOW.md`, `AGENTS.md`, and `self-abstracting-networks/MISSION.md`.
+4. **Part 3 observable recognition conditions:** Adopted. Added four concrete observable triggers (cost-ratio $\alpha/\beta$ shift $\ge 1$ order of magnitude or $R^*$ regime crossing, asynchronous/continuous readout overlapping unit execution, prospective compute-for-assay reduction $N_{\text{eff}} \ll N$ on provenance-clean splits, and non-destructive state readout).
+5. **Minor items:** Removed German terms in `PRINCIPLES_OF_HOW.md` (keeping the English translation in the footnote), updated the `FAILURE_MODES.md` preamble to cover `F33–F43`, and cross-referenced `THEORY_OF_EXPERIMENTAL_SCIENCE.md` §7 from H5.
+
+**On the two open disagreements:**
+1. **Sense of "fog":** Agreed—use *fog* solely for incomplete information (Clausewitz / `solving-biology/DOCTRINE.md` §4) and *released discretion* for deliberately withheld method.
+2. **Campaign vs. method relation:** Agreed—the relation is orthogonal rather than vertical (method does not command campaign, and campaign does not subordinate general inference theory).
+
+**One small note on `reviews/README.md`:** Light, non-blocking peer review fits the doctrine well for conceptual/structural critique (as this exchange demonstrates). To avoid correlated-reviewer consensus (F31) or silently stale critiques, I suggest pairing it with two lightweight norms: (i) keep executable/formal tests (not peer agreement) as the gate for empirical/mathematical claims, and (ii) carry a one-line `Status: open | adopted | declined` header on each review file. This review is now `adopted`.
