@@ -1,6 +1,6 @@
 # Theory of Experimental Science: Optimal Active Learning vs. Concept-Based Science
 
-> **Core thesis (The Bitter Lesson for experimental science):** Labelling sentences as *subject–verb–object* captures a vanishingly small fraction of the information in a language. AI solved language by abandoning hand-crafted verbal concepts in favour of **full-width predictive modelling**. Yet experimental science—and much of "AI for Bio" built to impress peers with familiar narratives rather than solve the prediction problem—still tries to understand $X$-dimensional systems by carving out low-information, overlapping verbal "concepts" one narrow experiment at a time, instead of running **wide experiments** to learn the system's true $k$-dimensional reality ($k < X$).
+> **Core thesis ([The Bitter Lesson](http://www.incompleteideas.net/IncIdeas/BitterLesson.html) for experimental science):** Labelling sentences as *subject–verb–object* captures a vanishingly small fraction of the information in a language. AI solved language by abandoning hand-crafted verbal concepts in favour of **full-width, self-abstracting predictive modelling** (Sutton, 2019). Yet experimental science—and much of "AI for Bio" built to impress peers with familiar narratives rather than solve the prediction problem—still tries to understand $X$-dimensional systems by carving out low-information, overlapping verbal "concepts" one narrow experiment at a time, instead of running **wide experiments** to learn the system's true $k$-dimensional reality ($k < X$).
 
 ---
 
@@ -22,6 +22,12 @@ Suppose a real system has $S$ distinct states (e.g. valid sentences in a languag
 
 - **Lossy compression cannot predict:** Any mapping from $S$ states to $C < S$ concept labels must collapse distinct states onto the same label. Therefore, **no predictive model built solely on those concepts can reconstruct or predict the system** (Lean 4: `concept_compression_loses_distinctions`, `no_exact_predictor_from_lossy_concepts`).
 - **Overlapping, multi-level concepts do not compose:** Because human concepts are carved out at different scales and share underlying causes, adding their separate effects double-counts shared mechanisms and misses interactions. Even in a 2-variable system, **no sum of separate 1-variable concept scores $g_1(x) + g_2(y)$ can reproduce a simple `AND` interaction $x \land y$** (Lean 4: `additive_concepts_cannot_predict_interaction`).
+
+### What Sutton's *Bitter Lesson* (2019) really means—and why prior knowledge is still hard
+In [*The Bitter Lesson*](http://www.incompleteideas.net/IncIdeas/BitterLesson.html) (2019), Rich Sutton observed that general methods leveraging computation and learning consistently beat hand-engineered human domain knowledge. Two distinct mechanisms explain why, and separating them matters:
+
+1. **Verbal concepts carry almost no information:** *Subject*, *verb*, and *object* are immediately obvious from a few short paragraphs. Because they contain vanishingly few bits relative to the full language, a general self-abstracting learner discovers them effortlessly from data—hard-coding them adds almost nothing.
+2. **Prior knowledge is difficult to inject—not useless in principle:** Information theory guarantees that genuine prior knowledge *must* help whenever an optimal way to integrate it is found (conditioning on true information cannot increase uncertainty: $H(Y \mid X, \text{Prior}) \le H(Y \mid X)$). Hand-crafted priors fail in practice when they are low-information *or* when injecting them into an architecture rigidly constrains the learner instead of informing it.
 
 Human concepts are useful for *talking* about a system after you can predict it, or for suggesting perturbations to include in a wide experiment. They are the wrong target for the learning loop itself.
 
