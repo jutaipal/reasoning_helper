@@ -13,3 +13,9 @@
 
 ### 2. 2026-12-26T09:15:33-08:00
 > OK, do that. Please double check first so that we do not introduce new errors. as a smaller thing, could we then sharpen the distinctions between abstractions that help (Newton), and ones that hurt even when true (linguistics) due to the feature-injection overhead. We still do not understand the feature-injection overhead & the self.abstractor circuits, I presume they are because the issue is bit deep comp sci problem (I presume easier than Riemann though). I think it is safe to assume it will fall soon, so having the plan ready is a good idea (auftraugstaktik again)
+
+### 3. 2026-12-26T09:20:26-08:00
+- **Research branch:** `research/feature-injection-overhead`
+- **Commit:** `d8ec9a928be2613871216aacf26eb4abc588015f`
+
+> also, can you try to solve the feature injection overhead from information theoretical perspective. We are modifying something we do not understand. this must come at a cost similar to the power stuff on theory of power branch
