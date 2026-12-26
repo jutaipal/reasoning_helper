@@ -12,7 +12,7 @@ This repository is intended as a targeted patch to reasoning, not a comprehensiv
 
 Systematic failures in human reasoning are experimentally documented ([Johnson-Laird, 2010](https://doi.org/10.1073/pnas.1012933107)), and several of these failure patterns are reproduced by large language models ([Lampinen et al., 2024](https://doi.org/10.1093/pnasnexus/pgae233); [Eisape et al., 2024](https://doi.org/10.18653/v1/2024.naacl-long.466)). Such shared defects may be particularly difficult for human supervisors to detect, motivating targeted corrective reasoning procedures. Similarity of errors does not by itself establish that they were causally inherited from human training data.
 
-Much scientific knowledge has already been discovered through conventional reasoning applied to available data. The remaining undiscovered mechanisms and solutions may therefore be disproportionately enriched in those obscured by systematic reasoning errors. Correcting these errors could yield substantial benefits even if they affect only a small fraction of reasoning tasks.
+Much scientific knowledge has already been discovered through conventional reasoning applied to available data. The remaining undiscovered mechanisms and solutions may therefore be disproportionately enriched in those obscured by systematic reasoning errors (formalised as H6 in [PRINCIPLES_OF_HOW.md](PRINCIPLES_OF_HOW.md)). Correcting these errors could yield substantial benefits even if they affect only a small fraction of reasoning tasks.
 
 Most of the failure modes catalogued here relate to two complementary processes:
 
