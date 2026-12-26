@@ -29,3 +29,8 @@ Record candidate provenance, assumptions, negative results, reasons for rejectio
 ## Transfer corrections
 
 After a substantive correction, extract the invariant, its assumptions and a counterexample. Test a structurally equivalent unfamiliar case and a superficially similar but structurally different case. Retrieve rules by mathematical structure, not just topic keywords. Discovery agents should not discard candidates because a familiar domain heuristic says they are useless; reviewers must check that the invariant actually applies.
+
+## Operating under capability fog
+
+Apply only mathematically or statistically invariant principles of *how* (see `PRINCIPLES_OF_HOW.md`); leave specific architectures, optimisers, and assay instantiations in the fog unless required by a local constraint. When a new tool collapses a cost or measurement assumption behind an existing strategy (such as $\alpha/\beta$, synchronous batching, or destructive readout), re-derive the task from the inherited purpose rather than executing obsolete scaffolding. Pair every reproducibility ceiling with a decision-utility floor, report coverage whenever domain selection is released (F42), and treat problem decompositions as replaceable hypotheses subject to prospective predictive tests (F43).
+

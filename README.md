@@ -54,7 +54,7 @@ These principles concern how information enters a representation, how evidence d
 2. **Independence is a hypothesis, not a default.** Real observations often share origins, common causes, constraints or selection. Even very weak dependence can dominate uncertainty in large datasets. Identify what must be independent (variables, errors, experimental units, training/test examples) and justify that assumption or bound its consequences. Independence can be designed or approximated; do not equate zero correlation with independence. Fisher's own randomisation and factorial design work is not the source of the one-factor-at-a-time restriction.
 3. **Seek lower-dimensional general solutions before accepting combinatorial barriers.** The number of possible input configurations is not the intrinsic dimension of the predictive mechanism. Randomised simultaneous perturbations can discover relevant variables, interactions and reusable rules without exhaustive enumeration. Do not insist on varying one variable at a time or that every possible interaction must be independently evaluated. Assess sparsity, modularity, low-order interactions or latent structure, and test against dense/rare-interaction counterexamples. Local controlled perturbations remain useful for confirmation.
 
-These principles apply asymmetrically: the first two primarily protect verification from false positives, while the third protects exploration from false negatives. Each can also affect the other error type. See [THEORETICAL_FOUNDATIONS.md](THEORETICAL_FOUNDATIONS.md) for proofs, examples, assumptions and test plans.
+These principles apply asymmetrically: the first two primarily protect verification from false positives, while the third protects exploration from false negatives. Each can also affect the other error type. See [THEORETICAL_FOUNDATIONS.md](https://github.com/jutaipal/reasoning_helper/blob/research/theory/THEORETICAL_FOUNDATIONS.md) (on the `research/theory` branch) for proofs, examples, assumptions and test plans.
 
 ## Principal reasoning concerns
 
@@ -74,7 +74,7 @@ These principles apply asymmetrically: the first two primarily protect verificat
 
 A recurring reasoning error is to demand reliable individual measurements before accepting a reliable aggregate, or to assume that adding molecular identifiers requires deeper sequencing. Neither follows mathematically. Random errors can average out; labels can reveal which observations belong to the same latent object and thereby change the information available to an estimator. Incomplete sampling of groups need not prevent inference. Systematic bias, dependence, label collisions and read-budget costs must nevertheless be evaluated explicitly.
 
-Discovery agents should propose aggregate estimators and informative partitions without requiring exhaustive coverage; verification agents should compare bias, variance and cost against appropriate baselines. See [INFORMATIVE_PARTITIONS.md](INFORMATIVE_PARTITIONS.md) for exact examples and the proposed research programme.
+Discovery agents should propose aggregate estimators and informative partitions without requiring exhaustive coverage; verification agents should compare bias, variance and cost against appropriate baselines. See [INFORMATIVE_PARTITIONS.md](https://github.com/jutaipal/reasoning_helper/blob/research/theory/INFORMATIVE_PARTITIONS.md) (on the `research/theory` branch) for exact examples and the proposed research programme.
 
 ## Generative complexity
 
@@ -82,11 +82,13 @@ Do not equate measured dimensionality or possible interactions with independentl
 
 ## Theory of experimental science (wide experiments vs. concepts)
 
-When an $X$-dimensional system has a compressible predictive solution of strictly lower dimension $k < X$ and both **cycles (time)** and **budget** matter, running wide, high-information experiments ("wide $\to$ think $\to$ wide") beats both 1-cycle exhaustive testing (impractical $m^X$ budget) and narrow concept-extracting / Popperian wedges (excessive cycles, interaction blindness, and lossy non-compositional concepts). See [THEORY_OF_EXPERIMENTAL_SCIENCE.md](THEORY_OF_EXPERIMENTAL_SCIENCE.md) and its compiler-verified Lean 4 proofs in [optimal_active_learning/OptimalActiveLearning.lean](optimal_active_learning/OptimalActiveLearning.lean).
+When an $X$-dimensional system has a compressible predictive solution of strictly lower dimension $k < X$ and both **cycles (time)** and **budget** matter, running wide, high-information experiments ("wide $\to$ think $\to$ wide") beats both 1-cycle exhaustive testing (impractical $m^X$ budget) and narrow concept-extracting / Popperian wedges (excessive cycles, interaction blindness, and lossy non-compositional concepts). See [THEORY_OF_EXPERIMENTAL_SCIENCE.md](THEORY_OF_EXPERIMENTAL_SCIENCE.md), its compiler-verified Lean 4 proofs in [optimal_active_learning/OptimalActiveLearning.lean](optimal_active_learning/OptimalActiveLearning.lean), and [PRINCIPLES_OF_HOW.md](PRINCIPLES_OF_HOW.md) for the separation between mathematically invariant principles of *how* and method choices that must remain in the fog.
 
 ## Operational use
 
-Start with [AGENTS.md](AGENTS.md). Retrieve [CHECKLIST.md](CHECKLIST.md) or [FAILURE_MODES.md](FAILURE_MODES.md) when relevant rather than loading all notes routinely. See [THEORY_OF_EXPERIMENTAL_SCIENCE.md](THEORY_OF_EXPERIMENTAL_SCIENCE.md) and [TRADEOFFS.md](TRADEOFFS.md) for formalised mathematical work, and [REFERENCES.md](REFERENCES.md) for annotated literature on human and AI reasoning and further reading.
+Start with [AGENTS.md](AGENTS.md). Retrieve [CHECKLIST.md](CHECKLIST.md), [FAILURE_MODES.md](FAILURE_MODES.md), or [PRINCIPLES_OF_HOW.md](PRINCIPLES_OF_HOW.md) when relevant rather than loading all notes routinely. See [THEORY_OF_EXPERIMENTAL_SCIENCE.md](THEORY_OF_EXPERIMENTAL_SCIENCE.md) and [TRADEOFFS.md](TRADEOFFS.md) for formalised mathematical work, and [REFERENCES.md](REFERENCES.md) for annotated literature on human and AI reasoning and further reading.
+
+**Campaign hierarchy:** This repository serves as the shared reasoning and experimental-science doctrine under the directing campaign plan [`jutaipal/solving-biology`](https://github.com/jutaipal/solving-biology), alongside empirical modelling and structural benchmarks in [`jutaipal/self-abstracting-networks`](https://github.com/jutaipal/self-abstracting-networks) and [`jutaipal/TFin3D`](https://github.com/jutaipal/TFin3D).
 
 ## Research programme
 
@@ -100,7 +102,7 @@ Status: preliminary operational guide and research programme; effectiveness and 
 
 ## Transfer of reasoning corrections
 
-A correction is not fully learned until it transfers to unfamiliar contexts with the same formal structure. Distinguish under-generalisation from overgeneralisation based on superficial similarity. See [worked examples and transfer tests](REASONING_TRANSFER.md), including the original Jolma et al. Figure 1b panel. The project reports repeated initial errors by humans and AI (including ChatGPT and Claude); this is an anecdotal observation, not a measured universal failure rate.
+A correction is not fully learned until it transfers to unfamiliar contexts with the same formal structure. Distinguish under-generalisation from overgeneralisation based on superficial similarity. See [worked examples and transfer tests](https://github.com/jutaipal/reasoning_helper/blob/research/theory/REASONING_TRANSFER.md) (on the `research/theory` branch), including the original Jolma et al. Figure 1b panel. The project reports repeated initial errors by humans and AI (including ChatGPT and Claude); this is an anecdotal observation, not a measured universal failure rate.
 
 ## References for scope and rationale
 

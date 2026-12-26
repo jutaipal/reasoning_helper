@@ -37,3 +37,10 @@ Use only the relevant section; scale review to the downstream consequence.
 - What abstract rule explains the correction? Which assumptions matter?
 - Would the same reasoning hold if objects, domain and vocabulary changed? Test an isomorphic example and a misleading near-match.
 - Is a previously corrected error recurring in a new context? Record the invariant, not merely the answer.
+
+## Capability fog and anti-Goodhart audit
+
+- Have new tools or changed cost ratios ($\alpha/\beta$, streaming closed-loop labs, simulation substitution) invalidated an assumption behind the current strategy? If so, re-derive from the inherited *Why* rather than obeying obsolete scaffolding (see [PRINCIPLES_OF_HOW.md](PRINCIPLES_OF_HOW.md)).
+- Is every reproducibility ceiling paired with a decision-utility / signal-to-noise floor, and is coverage reported when domain or dataset selection is released (F42)?
+- Could a different problem decomposition or state-variable ontology beat the current one prospectively on provenance-clean held-out splits (F43)?
+

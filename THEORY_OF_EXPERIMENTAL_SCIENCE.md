@@ -172,7 +172,8 @@ Following the verification discipline in [AGENTS.md](AGENTS.md) and [TRADEOFFS.m
 
 - **Compressibility ($k < X$) is essential.** If the system is genuinely incompressible ($k = X$), 2-cycle compression saves nothing and adds Stage-1 overhead (Lean 4: `incompressible_boundary`).
 - **Stage-1 identifiability is required.** Cycle 1 must be able to detect the $k$-dimensional active space within budget $B_1$ (e.g., via sparse signal, randomised simultaneous perturbations, or pooled screens). A completely unstructured needle-in-a-haystack with zero signal until one exact point out of $m^X$ is hit defeats *every* method.
-- **Time (cycles) must matter.** If cycles had zero time/setup cost ($\alpha = 0$) and you only minimised total individual experiments, 1-at-a-time sequential active learning would weakly dominate batched learning.
+- **Time (cycles) must matter, and cycles must be discrete.** If cycles had zero time/setup cost ($\alpha = 0$)—or if future automated laboratories operate as continuous, asynchronous closed-loop streams rather than discrete synchronous batches—1-at-a-time or streaming active learning can displace wide synchronous batching, and the cycle–budget law must be re-solved for the new cost geometry.
+- **Compute-for-assay substitution.** The cost model $J(R) = \alpha R + \beta R (N^{1/R} - 1)$ assumes every bit of resolution is purchased through wet-lab units of uniform marginal cost $\beta$. If physical simulation or cross-domain models shrink the effective hypothesis space $N$ before experimentation, the budget law applies only to the residual uncertainty that computation cannot resolve. See [PRINCIPLES_OF_HOW.md](PRINCIPLES_OF_HOW.md) for capability-shift triggers.
 
 ---
 
