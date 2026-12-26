@@ -148,9 +148,9 @@ That objection **implicitly assumes complete incompressibility ($k = X$)**—as 
 - Whenever the system **is** compressible ($k < X$), random simultaneous perturbations are *better*, not worse: the $X - k$ inactive variables contribute zero signal and are decorrelated by randomisation, while **interactions** that are completely invisible to one-variable-at-a-time perturbations light up immediately (as shown in `pilot.py`, where OFAT sees $0/21$ nonzero responses while 128 random simultaneous perturbations recover the exact active set in $100/100$ seeds).
 
 ### Why biology is different: Linnaeus vs. physics-style over-abstraction
-Biology is inherently **information-rich**—something obvious to naturalists and demonstrated systematically by Linnaeus centuries ago in cataloguing the vast, contingent diversity of living systems, and confirmed today by genomes containing millions of regulatory elements and context-specific interactions.
+Biology is inherently **information-rich**—something obvious to naturalists and demonstrated systematically by Linnaeus (*Systema Naturae*, 1735) in cataloguing the vast, contingent diversity of living systems, and confirmed today by genomes containing millions of regulatory elements and context-specific interactions.
 
-Early molecular biology was largely founded by physicists who imported physics' habit of aggressive low-dimensional abstraction. That style of abstraction produced landmark early breakthroughs where clean, near-universal mechanisms existed (DNA structure, the genetic code, simple bacterial switches)—and then **stopped helping** once the field moved into genuinely high-information, combinatorial biology (such as eukaryotic gene regulation and tissue-specific cellular states). In those regimes, the system is still compressible ($k < X$), but the true predictive dimension $k$ is far too large and context-dependent to survive physics-style compression into a handful of verbal concepts.
+Early molecular biology—launched from physics-inspired work such as the "Three-Man Paper" (Timoféeff-Ressovsky, Zimmer & Delbrück, 1935), alongside foundational discoveries establishing DNA as the hereditary material (Avery, MacLeod & McCarty, 1944), DNA structure, the genetic code, transcriptional regulation of the *lac* operon on DNA (Jacob & Monod, 1961), and direct sequence-specific binding of the phage $\lambda$ repressor to DNA (Ptashne, 1967)—imported physics' habit of aggressive low-dimensional abstraction. That style of abstraction produced landmark breakthroughs precisely where clean, near-universal, low-dimensional mechanisms existed—and then **stopped helping** once the field moved into genuinely high-information, combinatorial biology (such as eukaryotic gene regulation and tissue-specific cellular states). In those regimes, the system is still compressible ($k < X$), but the true predictive dimension $k$ is far too large and context-dependent to survive physics-style compression into a handful of verbal concepts.
 
 ### Falsification does not escape inductive logic
 Popper's deeper motivation was to rescue science from Hume's problem of induction by replacing inductive confirmation with deductive falsification (*if $H \implies O$ and not-$O$, then not-$H$*). In real empirical science, that escape does not work:
@@ -197,3 +197,16 @@ lean optimal_active_learning/OptimalActiveLearning.lean
 | `wedge_never_optimal_any_R` | For ANY $R$ and ANY total budget $B$, any wedge ($w_i + 2 \le w_j$) is strictly beaten at the same $(R, B)$ |
 | `wedge_never_optimal_any_concave_I` | Under ANY strictly concave information gain $I(w)$, any wedge across cycles or orthogonal features is strictly suboptimal |
 | `splitting_cycle_strictly_increases_capacity` | Splitting width $2w$ into 2 balanced cycles $(w, w)$ strictly increases capacity from $2w + 1$ to $(w + 1)^2$ |
+
+---
+
+## References
+
+- Avery, O. T., MacLeod, C. M., & McCarty, M. (1944). Studies on the chemical nature of the substance inducing transformation of pneumococcal types. *Journal of Experimental Medicine*, 79(2), 137–158.
+- Fisher, R. A. (1935). *The Design of Experiments*. Oliver and Boyd.
+- Jacob, F., & Monod, J. (1961). Genetic regulatory mechanisms in the synthesis of proteins. *Journal of Molecular Biology*, 3(3), 318–356.
+- Linnaeus, C. (1735). *Systema Naturae*.
+- Popper, K. R. (1934 / 1959). *Logik der Forschung* (*The Logic of Scientific Discovery*).
+- Ptashne, M. (1967). Isolation of the $\lambda$ phage repressor. *PNAS*, 57(2), 306–313; and Specific binding of the $\lambda$ phage repressor to $\lambda$ DNA. *Nature*, 214, 232–234.
+- Sutton, R. S. (2019). [The Bitter Lesson](http://www.incompleteideas.net/IncIdeas/BitterLesson.html).
+- Timoféeff-Ressovsky, N. W., Zimmer, K. G., & Delbrück, M. (1935). Über die Natur der Genmutation und der Genstruktur ("Three-Man Paper"). *Nachrichten von der Gesellschaft der Wissenschaften zu Göttingen*, 1(13), 189–245.
