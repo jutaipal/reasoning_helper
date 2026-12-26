@@ -38,3 +38,19 @@ These support investigating shared reasoning patterns, not the stronger claim th
 
 Lampinen et al. and Eisape et al. above provide direct empirical evidence of some human-like reasoning patterns in language models, while showing that model and human errors are not identical. The proposed FN/FP layering, actual optimal thresholds, and causal explanation of shared reasoning errors need independent experimental evaluation.
 
+## Command by intent, information theory, hierarchy, and Goodhart's law
+
+- Moltke, H. von (1871). *Über Strategie* (*On Strategy*), in *Militärische Werke*, Vol. II, Part 2, pp. 287–293; English translation in Hughes, D. J. (Ed.) (1993), *Moltke on the Art of War: Selected Writings*, Presidio Press. Origin of *Auftragstaktik* (command by intent) and the principle that plans do not survive first contact beyond the initial encounter.
+- Clausewitz, C. von (1832). *Vom Kriege* (*On War*), edited and translated by M. Howard & P. Paret (1976), Princeton University Press. Source of friction, fog of war (incomplete information about the present), economy of force, and the culminating point.
+- Shannon, C. E. (1948). *A mathematical theory of communication*. Bell System Technical Journal 27(3):379–423; 27(4):623–656.
+- Cover, T. M. & Thomas, J. A. (2006). *Elements of Information Theory* (2nd ed.). Wiley-Interscience. Standard reference for the Data Processing Inequality and conditional entropy bounds.
+- Jensen, J. L. W. V. (1906). *Sur les fonctions convexes et les inégalités entre les valeurs moyennes*. Acta Mathematica 30(1):175–193. Concavity basis for balanced vs. wedge allocation.
+- Fisher, R. A. (1935). *The Design of Experiments*. Oliver and Boyd. Randomised and factorial experimental design.
+- Candès, E. J. & Tao, T. (2006). *Near-optimal signal recovery from random projections: Universal encoding strategies?* IEEE Transactions on Information Theory 52(12):5406–5425.
+- Donoho, D. L. (2006). *Compressed sensing*. IEEE Transactions on Information Theory 52(4):1289–1306.
+- Simon, H. A. (1962). *The architecture of complexity*. Proceedings of the American Philosophical Society 106(6):467–482. Near-decomposability and timescale separation across hierarchical levels.
+- Goodhart, C. A. E. (1975). *Problems of monetary management: The U.K. experience*. Papers in Monetary Economics, Reserve Bank of Australia, Vol. 1; and Strathern, M. (1997), *'Improving ratings': Audit in the British University system*, European Review 5(3):305–321.
+- Manheim, D. & Garrabrant, S. (2019). *Categorizing variants of Goodhart's Law*. arXiv:1803.04585.
+- Sutton, R. S. (2019). *The Bitter Lesson*. http://www.incompleteideas.net/IncIdeas/BitterLesson.html
+
+
