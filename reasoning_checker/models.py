@@ -112,6 +112,7 @@ class AuditConfig(BaseModel):
     enable_verification_lens: bool = True
     enable_structural_lens: bool = True
     enable_precision_filter: bool = True
+    fast_mode: bool = False
     include_heuristic_seeds: bool = True
     min_confidence: float = Field(0.45, ge=0.0, le=1.0)
     max_context_tokens: int = Field(200_000, ge=4_000)

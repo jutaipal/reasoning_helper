@@ -48,29 +48,30 @@ class ProviderError(RuntimeError):
 
 
 def extract_json_object(raw_text: str) -> dict[str, Any]:
-    """Parse a JSON object from raw model output, stripping code fences if present."""
+    """Parse a JSON object from raw model output, stripping code fences and repairing trailing commas."""
     cleaned = raw_text.strip()
     if cleaned.startswith("```"):
         cleaned = re.sub(r"^```(?:json)?\s*", "", cleaned)
         cleaned = re.sub(r"\s*```$", "", cleaned)
-    try:
-        parsed = json.loads(cleaned)
-        if isinstance(parsed, dict):
-            return parsed
-    except json.JSONDecodeError:
-        pass
 
-    # Fallback: locate the outermost JSON object braces
+    candidates = [cleaned]
     start = cleaned.find("{")
     end = cleaned.rfind("}")
     if start != -1 and end > start:
-        try:
-            parsed = json.loads(cleaned[start : end + 1])
-            if isinstance(parsed, dict):
-                return parsed
-        except json.JSONDecodeError as exc:
-            raise ProviderError(f"Model did not return valid JSON: {exc}") from exc
-    raise ProviderError("Model response did not contain a JSON object.")
+        sliced = cleaned[start : end + 1]
+        if sliced != cleaned:
+            candidates.append(sliced)
+
+    last_err: Exception | None = None
+    for cand in candidates:
+        for variant in (cand, re.sub(r",\s*([}\]])", r"\1", cand)):
+            try:
+                parsed = json.loads(variant)
+                if isinstance(parsed, dict):
+                    return parsed
+            except json.JSONDecodeError as exc:
+                last_err = exc
+    raise ProviderError(f"Model did not return valid JSON: {last_err}")
 
 
 class LLMProvider(abc.ABC):
@@ -157,33 +158,47 @@ class GeminiProvider(LLMProvider):
         max_output_tokens: int = 8192,
     ) -> LLMResponse:
         url = f"{self.base_url}/chat/completions"
-        payload: dict[str, Any] = {
-            "model": self.model,
-            "temperature": temperature,
-            "max_tokens": max_output_tokens,
-            "response_format": {"type": "json_object"},
-            "messages": [
-                {"role": "system", "content": system_prompt + "\n\nRespond ONLY with a single valid JSON object."},
-                {"role": "user", "content": user_prompt},
-            ],
-        }
         headers = {
             "Content-Type": "application/json",
             "Authorization": f"Bearer {self.api_key}",
         }
-        resp = _http_post_json(url, payload, headers)
-        choices = resp.get("choices", [])
-        if not choices:
-            raise ProviderError(f"Gemini returned no choices: {resp}")
-        raw_text = choices[0].get("message", {}).get("content", "") or ""
-        usage = resp.get("usage", {})
-        return LLMResponse(
-            data=extract_json_object(raw_text),
-            raw_text=raw_text,
-            prompt_tokens=int(usage.get("prompt_tokens", 0)),
-            completion_tokens=int(usage.get("completion_tokens", 0)),
-            model=self.model,
-        )
+        last_err: Exception | None = None
+        for attempt in range(2):
+            payload: dict[str, Any] = {
+                "model": self.model,
+                "temperature": 0.0 if attempt > 0 else temperature,
+                "max_tokens": max_output_tokens,
+                "response_format": {"type": "json_object"},
+                "messages": [
+                    {
+                        "role": "system",
+                        "content": system_prompt
+                        + "\n\nRespond ONLY with a single valid, strictly RFC-8259 JSON object.",
+                    },
+                    {"role": "user", "content": user_prompt},
+                ],
+            }
+            resp = _http_post_json(url, payload, headers)
+            choices = resp.get("choices", [])
+            if not choices:
+                raise ProviderError(f"Gemini returned no choices: {resp}")
+            raw_text = choices[0].get("message", {}).get("content", "") or ""
+            usage = resp.get("usage", {})
+            try:
+                parsed = extract_json_object(raw_text)
+                return LLMResponse(
+                    data=parsed,
+                    raw_text=raw_text,
+                    prompt_tokens=int(usage.get("prompt_tokens", 0)),
+                    completion_tokens=int(usage.get("completion_tokens", 0)),
+                    model=self.model,
+                )
+            except ProviderError as exc:
+                last_err = exc
+                if attempt == 0:
+                    time.sleep(1.0)
+                    continue
+        raise ProviderError(str(last_err))
 
 
 class AnthropicProvider(LLMProvider):

@@ -236,3 +236,28 @@ def test_real_paper_calibration_invariants() -> None:
     assert len(f09s) == 1
     assert any("0.5440" in rs.span.quote for rs in f09s[0].related_spans)
     assert any("30%" in rs.span.quote for rs in f09s[0].related_spans)
+
+
+def test_fast_mode_and_json_repair() -> None:
+    from reasoning_checker.providers import extract_json_object
+
+    # Trailing commas inside model JSON should repair cleanly
+    repaired = extract_json_object('```json\n{"summary": "ok", "findings": [1, 2,],}\n```')
+    assert repaired["summary"] == "ok"
+    assert repaired["findings"] == [1, 2]
+
+    # fast_mode=True should combine Stage 1+2 into 1 call and skip Stage 3 when findings are empty
+    bundle = ingest_text("# Clean Study\n## Methods\nRandomized trial.\n## Results\nEffect was +0.4 (95% CI 0.2-0.6).")
+    mock = MockLLMProvider(
+        responses=[
+            {
+                "summary": "Clean randomized study.",
+                "evidence_map": {"document_kind": "manuscript", "claims": [], "statistical_methods": ["RCT"]},
+                "findings": [],
+            }
+        ]
+    )
+    checker = ReasoningChecker(provider_override=mock)
+    res = checker.audit(bundle, config=AuditConfig(provider="gemini", fast_mode=True, include_heuristic_seeds=False))
+    assert res.metrics.api_calls == 1
+    assert len(res.findings) == 0

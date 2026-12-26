@@ -384,18 +384,6 @@ class ReasoningChecker:
         if use_full_context:
             execution_mode = "full_context_llm"
             chunk_count = 1
-            # Stage 1: Whole-document EvidenceMap
-            s1 = provider.complete_json(
-                system_prompt=_STAGE1_SYSTEM,
-                user_prompt=f"Document title: {bundle.title}\nDocument kind: {bundle.document_kind}\n\n{bundle.text}",
-                temperature=cfg.temperature,
-            )
-            api_calls += 1
-            prompt_tokens += s1.prompt_tokens
-            completion_tokens += s1.completion_tokens
-            evidence_map = _parse_evidence_map(s1.data, bundle)
-
-            # Stage 2: Layered Dual-Lens Audit over the entire document
             seed_json = json.dumps(
                 [
                     {
@@ -408,22 +396,58 @@ class ReasoningChecker:
                 ],
                 indent=2,
             )
-            s2_prompt = (
-                f"### ACTIVE FAILURE MODES CATALOG (FAILURE_MODES.md)\n{catalog_prompt}\n\n"
-                f"### STAGE 1 EVIDENCE MAP\n{evidence_map.model_dump_json(indent=2)}\n\n"
-                f"### OPTIONAL HEURISTIC SEED LEADS (verify or reject independently — do not trust blindly)\n{seed_json}\n\n"
-                f"### FULL DOCUMENT ({bundle.title})\n{bundle.text}"
-            )
-            s2 = provider.complete_json(
-                system_prompt=_STAGE2_SYSTEM,
-                user_prompt=s2_prompt,
-                temperature=cfg.temperature,
-            )
-            api_calls += 1
-            prompt_tokens += s2.prompt_tokens
-            completion_tokens += s2.completion_tokens
-            raw_candidates = list(s2.data.get("findings", []) or [])
-            summary = str(s2.data.get("summary", "")).strip()
+            if cfg.fast_mode:
+                combined_system = (
+                    _STAGE2_SYSTEM
+                    + '\n\nALSO include a compact `"evidence_map"` object in the same JSON response with keys: '
+                    '"document_kind", "claims" (list of {claim, claim_type, section, quote}), '
+                    '"experimental_units", "selection_and_preprocessing", "statistical_methods", "null_controls".'
+                )
+                combined_prompt = (
+                    f"### ACTIVE FAILURE MODES CATALOG (FAILURE_MODES.md)\n{catalog_prompt}\n\n"
+                    f"### OPTIONAL HEURISTIC SEED LEADS (verify or reject independently — do not trust blindly)\n{seed_json}\n\n"
+                    f"### FULL DOCUMENT ({bundle.title}, kind={bundle.document_kind})\n{bundle.text}"
+                )
+                s12 = provider.complete_json(
+                    system_prompt=combined_system,
+                    user_prompt=combined_prompt,
+                    temperature=cfg.temperature,
+                )
+                api_calls += 1
+                prompt_tokens += s12.prompt_tokens
+                completion_tokens += s12.completion_tokens
+                evidence_map = _parse_evidence_map(s12.data.get("evidence_map") or {}, bundle)
+                raw_candidates = list(s12.data.get("findings", []) or [])
+                summary = str(s12.data.get("summary", "")).strip()
+            else:
+                # Stage 1: Whole-document EvidenceMap
+                s1 = provider.complete_json(
+                    system_prompt=_STAGE1_SYSTEM,
+                    user_prompt=f"Document title: {bundle.title}\nDocument kind: {bundle.document_kind}\n\n{bundle.text}",
+                    temperature=cfg.temperature,
+                )
+                api_calls += 1
+                prompt_tokens += s1.prompt_tokens
+                completion_tokens += s1.completion_tokens
+                evidence_map = _parse_evidence_map(s1.data, bundle)
+
+                # Stage 2: Layered Dual-Lens Audit over the entire document
+                s2_prompt = (
+                    f"### ACTIVE FAILURE MODES CATALOG (FAILURE_MODES.md)\n{catalog_prompt}\n\n"
+                    f"### STAGE 1 EVIDENCE MAP\n{evidence_map.model_dump_json(indent=2)}\n\n"
+                    f"### OPTIONAL HEURISTIC SEED LEADS (verify or reject independently — do not trust blindly)\n{seed_json}\n\n"
+                    f"### FULL DOCUMENT ({bundle.title})\n{bundle.text}"
+                )
+                s2 = provider.complete_json(
+                    system_prompt=_STAGE2_SYSTEM,
+                    user_prompt=s2_prompt,
+                    temperature=cfg.temperature,
+                )
+                api_calls += 1
+                prompt_tokens += s2.prompt_tokens
+                completion_tokens += s2.completion_tokens
+                raw_candidates = list(s2.data.get("findings", []) or [])
+                summary = str(s2.data.get("summary", "")).strip()
         else:
             execution_mode = "hierarchical_map_reduce_llm"
             chunks = chunk_document(
