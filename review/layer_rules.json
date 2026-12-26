@@ -1,0 +1,27 @@
+{
+  "WHAT": [
+    "AGENTS.md",
+    "REASONING_LAYERS.md",
+    "FAILURE_MODES.md",
+    "CHECKLIST.md",
+    "README.md"
+  ],
+  "HOW_THEORY": [
+    "THEORY_OF_EXPERIMENTAL_SCIENCE.md",
+    "PRINCIPLES_OF_HOW.md",
+    "TRADEOFFS.md",
+    "REFERENCES.md",
+    "optimal_active_learning/*.lean",
+    "tradeoffs/*.lean",
+    "tradeoffs/STRONG_CONCAVITY.md"
+  ],
+  "HOW_PRACTICE": [
+    "optimal_active_learning/*.py",
+    "tradeoffs/*.py"
+  ],
+  "RESULTS": [
+    "tradeoffs/RESULTS.md",
+    "tradeoffs/*.tsv",
+    "tradeoffs/*.log"
+  ]
+}

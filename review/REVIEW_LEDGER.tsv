@@ -1,0 +1,19 @@
+idx	date	commit	what_churn	how_theory_churn	how_practice_churn	results_churn	how_to_what_ratio	what_jaccard_drift	how_theory_jaccard_drift	how_practice_jaccard_drift	what_vocab	how_vocab	subject
+1	2026-12-21	0fc14e1	127	149	63	102	1.669	0.0	0.0	0.0	879	725	Add files via upload
+2	2026-12-21	eddc6c9	242	17	0	0	0.07	0.3497	0.1759	0.0	1174	836	Add files via upload
+3	2026-12-21	bfaf412	86	0	0	0	0.0	0.2201	0.0	0.0	1471	836	Add files via upload
+4	2026-12-23	f436177	13	0	0	0	0.0	0.0252	0.0	0.0	1509	836	Add scope and rationale immediately below objective
+5	2026-12-23	b667eb6	8	0	0	0	0.0	0.015	0.0	0.0	1532	836	Cite empirical evidence of shared human and LLM reasoning failures
+6	2026-12-25	5765817	6	338	0	0	56.333	0.0186	0.2689	0.0	1561	1108	Add Optimal Active Learning guide and compiler-verified Lean 4 proofs
+7	2026-12-25	c847857	0	200	133	0	inf	0.0	0.0634	0.5408	1561	1264	Prove wedge is never optimal for any R, add R=2 vs R=4 guide and pilot.py
+8	2026-12-25	41b09ef	0	70	0	0	inf	0.0	0.0207	0.0	1561	1285	Derive Cycle-Budget tradeoff, prove general concave wedge suboptimality, add orthogonal-feature insight
+9	2026-12-26	96714de	0	0	0	0	0.0	0.0	0.0	0.0	1561	1285	Add why Popper is king and why rejecting simultaneous random perturbation assumes incompressibility
+10	2026-12-26	9c83017	0	0	0	0	0.0	0.0	0.0	0.0	1561	1285	Note that Popperian falsification does not escape inductive logic; science is inherently probabilistic
+11	2026-12-26	1927009	6	4	0	0	0.667	0.0026	0.3048	0.0	1561	1735	Rename to THEORY_OF_EXPERIMENTAL_SCIENCE.md and frame Bitter Lesson for experimental science
+12	2026-12-26	d70c667	0	8	0	0	inf	0.0	0.0244	0.0	1561	1773	Cite Sutton's The Bitter Lesson (2019) and clarify low-bit concepts vs. prior-knowledge injection
+13	2026-12-26	8a2b47e	0	5	0	0	inf	0.0	0.0353	0.0	1561	1833	Add note on biology's information richness (Linnaeus) vs. physics-style over-abstraction in molecular biology
+14	2026-12-26	ca25dc3	0	17	0	0	inf	0.0	0.0376	0.0	1561	1882	Cite Avery et al. (1944), Three-Man Paper (1935), Jacob & Monod (1961), and Ptashne (1967) with full References
+15	2026-12-26	9929ee2	0	6	0	0	inf	0.0	0.0284	0.0	1561	1924	Cite Gilbert & Müller-Hill (1967) and add hierarchical-not-revolutionary science section
+16	2026-12-26	f1d44cf	33	46	0	0	1.394	0.0625	0.1226	0.0	1665	2166	Add future-proof principles of 'how', F42/F43, capability-shift boundaries, and fix branch links
+17	2026-12-26	7124de9	0	45	0	0	inf	0.0	0.0845	0.0	1665	2061	Keep only mathematical theory in PRINCIPLES_OF_HOW.md; move all practice to the fog
+18	2026-12-26	7471d66	2	3	0	0	1.5	0.0066	0.0046	0.0	1654	2070	Keep other repos in the fog: remove cross-repo coupling from reasoning_helper
