@@ -79,3 +79,181 @@ def test_post_findings_as_comments_is_idempotent() -> None:
     assert "--quote" in posted_calls[0]
     assert s2["posted_count"] == 0
     assert s2["skipped_duplicates"] == 1
+
+
+def test_apps_script_suggest_mode_and_complex_comments() -> None:
+    """Verify Code.gs Docs API v1 Track Changes + complex comment routing via Node.js."""
+    import re
+    import shutil
+    import subprocess
+
+    repo_root = Path(__file__).resolve().parents[1]
+    gdocs_dir = repo_root / "integrations" / "google_docs"
+    code_gs = (gdocs_dir / "Code.gs").read_text(encoding="utf-8")
+    sidebar_html = (gdocs_dir / "Sidebar.html").read_text(encoding="utf-8")
+    manifest = json.loads((gdocs_dir / "appsscript.json").read_text(encoding="utf-8"))
+
+    assert manifest["dependencies"]["enabledAdvancedServices"][0]["serviceId"] == "docs"
+    assert "https://www.googleapis.com/auth/documents" in manifest["oauthScopes"]
+
+    if not shutil.which("node"):
+        pytest.skip("node not installed")
+
+    # 1. Syntax-check Sidebar.html inline script
+    script_match = re.search(r"<script>([\s\S]*?)</script>", sidebar_html)
+    assert script_match is not None
+    sidebar_js = script_match.group(1)
+    proc_syntax = subprocess.run(
+        ["node", "-e", "new Function(process.argv[1]);", sidebar_js],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert proc_syntax.returncode == 0, f"Sidebar.html JS syntax error: {proc_syntax.stderr}"
+
+    # 2. Execute Code.gs against a mocked Google Docs API v1 server in Node
+    harness = r"""
+const fs = require("fs");
+const vm = require("vm");
+const code = fs.readFileSync(process.argv[1], "utf8");
+
+const apiCalls = [];
+const mockDocJson = {
+  tabs: [{
+    tabProperties: { tabId: "t.0" },
+    documentTab: {
+      body: {
+        content: [
+          {
+            startIndex: 1,
+            endIndex: 62,
+            paragraph: {
+              elements: [
+                { startIndex: 1, endIndex: 25, textRun: { content: "Irregular sleep directly " } },
+                { startIndex: 25, endIndex: 62, textRun: { content: "causes insulin resistance in adults.\n" } },
+              ]
+            }
+          },
+          {
+            startIndex: 62,
+            endIndex: 120,
+            paragraph: {
+              elements: [
+                { startIndex: 62, endIndex: 120, textRun: { content: "We ran 85 unadjusted Student\u2019s t-tests with no FDR check.\n" } },
+              ]
+            }
+          }
+        ]
+      }
+    }
+  }]
+};
+
+const sandbox = {
+  console,
+  ScriptApp: { getOAuthToken: () => "mock-token" },
+  DocumentApp: {
+    getActiveDocument: () => ({
+      getId: () => "DOC123",
+      getBody: () => ({ getNumChildren: () => 0 }),
+    }),
+  },
+  UrlFetchApp: {
+    fetch: (url, opts) => {
+      const parsed = opts.payload ? JSON.parse(opts.payload) : null;
+      apiCalls.push({ method: opts.method, url, payload: parsed });
+      if (opts.method === "get") {
+        return { getResponseCode: () => 200, getContentText: () => JSON.stringify(mockDocJson) };
+      }
+      if (parsed && parsed.writeControl && parsed.writeControl.writeMode === "SUGGEST") {
+        return {
+          getResponseCode: () => 200,
+          getContentText: () => JSON.stringify({
+            suggestionResponses: [
+              { createdSuggestionIds: ["sug_f15"] },
+              { createdSuggestionIds: ["sug_f15"] },
+            ],
+            commentUpdateState: "ALL_SAVED",
+          }),
+        };
+      }
+      return {
+        getResponseCode: () => 200,
+        getContentText: () => JSON.stringify({ commentUpdateState: "ALL_SAVED" }),
+      };
+    },
+  },
+};
+
+vm.runInNewContext(code, sandbox);
+
+const findings = [
+  {
+    failure_mode_id: "F15",
+    layer: "verification",
+    severity: "critical",
+    confidence: 0.98,
+    recommended_action: "suggest_edit",
+    title: "Causal claim from observational design",
+    explanation: "Methods describe a cross-sectional study with no intervention.",
+    flagged_quote: "Irregular sleep directly causes insulin resistance in adults.",
+    related_quote: "cross-sectional observational study",
+    related_note: "Study is observational",
+    suggested_rewrite: "Irregular sleep is associated with higher insulin resistance in adults.",
+    discriminating_test: "Test in a randomized intervention trial.",
+  },
+  {
+    failure_mode_id: "F16",
+    layer: "verification",
+    severity: "major",
+    confidence: 0.93,
+    recommended_action: "comment",
+    title: "Unadjusted multiple testing across 85 metabolites",
+    explanation: "85 unadjusted t-tests at p < 0.05 expect ~4.25 false positives by chance.",
+    flagged_quote: "We ran 85 unadjusted Student's t-tests with no FDR check.",
+    suggested_rewrite: null,
+    discriminating_test: "Apply Benjamini-Hochberg FDR correction across all 85 tests.",
+  },
+];
+
+const report = sandbox.applyFindingsToDoc(findings, "smart");
+console.log(JSON.stringify({ report, apiCalls }));
+"""
+    proc = subprocess.run(
+        ["node", "-e", harness, str(gdocs_dir / "Code.gs")],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert proc.returncode == 0, f"Code.gs execution failed: {proc.stderr}"
+    out = json.loads(proc.stdout)
+    report = out["report"]
+    calls = out["apiCalls"]
+
+    assert report["suggestedCount"] == 1
+    assert report["replyCount"] == 1
+    assert report["commentCount"] == 1
+    assert report["skippedCount"] == 0
+
+    # Verify exact batchUpdate sequence: GET -> SUGGEST -> addCommentReply -> fresh GET -> insertComment
+    assert [c["method"] for c in calls] == ["get", "post", "post", "get", "post"]
+
+    suggest_payload = calls[1]["payload"]
+    assert suggest_payload["writeControl"] == {"writeMode": "SUGGEST"}
+    assert suggest_payload["requests"][0]["deleteContentRange"]["range"] == {"startIndex": 1, "endIndex": 61}
+    assert suggest_payload["requests"][1]["insertText"] == {
+        "location": {"index": 1},
+        "text": "Irregular sleep is associated with higher insulin resistance in adults.",
+    }
+
+    reply_payload = calls[2]["payload"]
+    assert reply_payload["requests"][0]["addCommentReply"]["suggestionId"] == "sug_f15"
+    assert "[Reasoning Helper · F15" in reply_payload["requests"][0]["addCommentReply"]["post"]["content"]
+
+    comment_payload = calls[4]["payload"]
+    ic = comment_payload["requests"][0]["insertComment"]
+    # Curly apostrophe in doc matched straight apostrophe in quote with exact 1-to-1 UTF-16 range!
+    assert ic["range"] == {"startIndex": 62, "endIndex": 119}
+    assert "[Reasoning Helper · F16" in ic["content"]
+    assert "Benjamini-Hochberg FDR" in ic["content"]
+

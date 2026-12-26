@@ -32,7 +32,7 @@
     }
     .title { font-weight: 700; font-size: 14px; }
     .sub { font-size: 11px; color: var(--muted); }
-    .row { display: flex; gap: 6px; margin-bottom: 8px; flex-wrap: wrap; }
+    .row { display: flex; gap: 6px; margin-bottom: 8px; flex-wrap: wrap; align-items: center; }
     button {
       border: 1px solid var(--border);
       background: var(--surface);
@@ -44,18 +44,26 @@
       cursor: pointer;
     }
     button:hover { background: #eef2f8; }
+    button:disabled { opacity: 0.55; cursor: wait; }
     button.primary {
       background: var(--accent);
       border-color: var(--accent);
       color: #fff;
       flex: 1;
     }
-    button.primary:disabled { opacity: 0.6; cursor: wait; }
-    button.apply {
+    button.primary:hover { background: #1d4ed8; }
+    button.suggest {
       background: #ecfdf5;
       border-color: #86efac;
       color: #166534;
     }
+    button.suggest:hover { background: #dcfce7; }
+    button.comment {
+      background: #eff6ff;
+      border-color: #93c5fd;
+      color: #1e40af;
+    }
+    button.comment:hover { background: #dbeafe; }
     button.sm { padding: 4px 8px; font-size: 11px; }
     .settings {
       background: var(--surface);
@@ -66,7 +74,9 @@
       display: none;
     }
     .settings label { display: block; font-size: 11px; font-weight: 600; margin-top: 6px; color: var(--muted); }
-    .settings input, .settings select {
+    .settings input[type="text"],
+    .settings input[type="password"],
+    .settings select {
       width: 100%;
       margin-top: 3px;
       padding: 5px 7px;
@@ -74,24 +84,53 @@
       border-radius: 6px;
       font-size: 12px;
     }
+    .check-row {
+      display: flex;
+      gap: 6px;
+      align-items: flex-start;
+      margin-top: 8px;
+      font-size: 11.5px;
+      color: var(--text);
+      cursor: pointer;
+    }
+    .check-row input { margin-top: 2px; }
     .summary {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 9px;
       padding: 9px 10px;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
       line-height: 1.45;
     }
     .summary.clean { background: #f0fdf4; border-color: #86efac; color: #166534; }
+    .notice {
+      background: #ecfdf5;
+      border: 1px solid #86efac;
+      color: #166534;
+      border-radius: 8px;
+      padding: 7px 9px;
+      margin-bottom: 8px;
+      font-size: 11.5px;
+      line-height: 1.4;
+      display: none;
+    }
     .error {
       background: #fef2f2;
       border: 1px solid #fecaca;
       color: #991b1b;
       border-radius: 8px;
       padding: 8px 10px;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
+      font-size: 11.5px;
+      line-height: 1.45;
       display: none;
     }
+    .batch-bar {
+      display: none;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .batch-bar button { flex: 1; font-size: 11.3px; padding: 6px 8px; }
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -117,6 +156,8 @@
     .badge.discovery { background: #fef3c7; color: #92400e; }
     .badge.structural { background: #ede9fe; color: #5b21b6; }
     .badge.aggregation { background: #ccfbf1; color: #115e59; }
+    .badge.mode-suggest { background: #dcfce7; color: #166534; }
+    .badge.mode-comment { background: #dbeafe; color: #1e40af; }
     .card-title { font-weight: 700; font-size: 12.8px; margin-bottom: 5px; }
     .quote {
       font-family: ui-monospace, monospace;
@@ -165,7 +206,7 @@
   <div class="top">
     <div>
       <div class="title">Reasoning Helper</div>
-      <div class="sub">F01–F41 Science &amp; Reasoning Checker</div>
+      <div class="sub">Track Changes &amp; Comments · F01–F41</div>
     </div>
     <button type="button" class="sm" id="toggleSettingsBtn">Settings</button>
   </div>
@@ -181,6 +222,10 @@
     </select>
     <label>Optional Self-Hosted Checker URL (leave blank to call Gemini directly)</label>
     <input type="text" id="serverUrlInput" placeholder="https://your-checker-server (optional)" />
+    <label class="check-row">
+      <input type="checkbox" id="autoAnnotateChk" />
+      <span>Auto-apply Track Changes &amp; margin comments right after Check Document</span>
+    </label>
     <div class="row" style="margin-top:8px;margin-bottom:0;">
       <button type="button" class="primary sm" id="saveSettingsBtn">Save Settings</button>
     </div>
@@ -192,7 +237,17 @@
   </div>
 
   <div class="error" id="errBox"></div>
+  <div class="notice" id="noticeBox"></div>
   <div id="summaryBox"></div>
+
+  <div class="batch-bar" id="batchBar">
+    <button type="button" class="suggest" id="smartApplyAllBtn" title="Insert Track Changes (+ explanation reply) for wording fixes, and margin comments for complex methodological issues">
+      Suggest &amp; Comment All
+    </button>
+    <button type="button" class="comment" id="commentAllBtn" title="Post all findings as anchored margin comments without proposing text changes">
+      Comment All
+    </button>
+  </div>
 
   <div class="filters" id="filterBar" style="display:none;">
     <button type="button" class="chip active" data-layer="all">All</button>
@@ -215,52 +270,150 @@
       $("errBox").style.display = msg ? "block" : "none";
     }
 
+    function showNotice(msg) {
+      $("noticeBox").textContent = msg || "";
+      $("noticeBox").style.display = msg ? "block" : "none";
+    }
+
+    function formatApplyReport(report) {
+      if (!report) return "";
+      const parts = [];
+      if (report.suggestedCount) {
+        parts.push(report.suggestedCount + " Track Changes edit(s) with explanation");
+      }
+      if (report.commentCount) {
+        parts.push(report.commentCount + " margin comment(s)");
+      }
+      if (report.skippedCount) {
+        parts.push(report.skippedCount + " skipped");
+      }
+      let msg = parts.length ? "Added to doc: " + parts.join(" · ") + "." : "No changes were applied.";
+      if (report.warnings && report.warnings.length) {
+        msg += " (" + report.warnings[0] + ")";
+      }
+      return msg;
+    }
+
     function renderCards() {
       const visible = latestFindings.filter((f) => activeLayer === "all" || f.layer === activeLayer);
-      $("cards").innerHTML = visible.map((f, idx) => `
+      $("cards").innerHTML = visible.map((f, idx) => {
+        const isSuggest = f.recommended_action === "suggest_edit" && Boolean(f.suggested_rewrite);
+        const modeBadge = isSuggest
+          ? `<span class="badge mode-suggest">Track Changes</span>`
+          : `<span class="badge mode-comment">Comment (Complex)</span>`;
+        return `
         <div class="card ${esc(f.layer)}">
           <div class="badges">
             <span class="badge fm">${esc(f.failure_mode_id)}</span>
             <span class="badge ${esc(f.layer)}">${esc(f.layer)}</span>
+            ${modeBadge}
             <span class="sub" style="margin-left:auto">${esc(f.severity)} · ${Math.round((f.confidence || 0.7) * 100)}%</span>
           </div>
           <div class="card-title">${esc(f.title)}</div>
           ${f.flagged_quote ? `<div class="quote" data-jump="${idx}" title="Click to jump to passage in doc">“${esc(f.flagged_quote.slice(0, 180))}”</div>` : ""}
           <div style="line-height:1.45;margin-bottom:5px;">${esc(f.explanation)}</div>
           ${f.related_quote ? `<div class="rel"><b>Cross-section link:</b> ${esc(f.related_note || "Remote context")}<br/><a data-jumprel="${idx}">Jump to “${esc(f.related_quote.slice(0, 80))}…”</a></div>` : ""}
-          ${f.suggested_rewrite ? `<div class="rewrite"><b>Suggested rewrite:</b><br/>${esc(f.suggested_rewrite)}</div>` : ""}
-          ${f.discriminating_test ? `<div class="test"><b>Suggested fix / test:</b> ${esc(f.discriminating_test)}</div>` : ""}
+          ${f.suggested_rewrite ? `<div class="rewrite"><b>Suggested wording (Track Changes):</b><br/>${esc(f.suggested_rewrite)}</div>` : ""}
+          ${f.discriminating_test ? `<div class="test"><b>Suggested check / analysis:</b> ${esc(f.discriminating_test)}</div>` : ""}
           <div class="row" style="margin-top:6px;margin-bottom:0;">
             ${f.flagged_quote ? `<button type="button" class="sm" data-jump="${idx}">Jump</button>` : ""}
-            ${f.suggested_rewrite && f.flagged_quote ? `<button type="button" class="sm apply" data-apply="${idx}">Apply Rewrite</button>` : ""}
+            ${f.suggested_rewrite && f.flagged_quote ? `<button type="button" class="sm suggest" data-suggest="${idx}" title="Insert green Track Changes suggestion + attach reasoning explanation">Suggest Edit</button>` : ""}
+            ${f.flagged_quote ? `<button type="button" class="sm comment" data-comment="${idx}" title="Add anchored Google Docs margin comment explaining this point">Add Comment</button>` : ""}
           </div>
         </div>
-      `).join("");
+      `;
+      }).join("");
 
       document.querySelectorAll("[data-jump]").forEach((node) => {
         node.onclick = () => {
-          const f = visible[Number(node.getAttribute("data-jump"))];
-          google.script.run.jumpToQuote(f.flagged_quote);
+          const item = visible[Number(node.dataset.jump)];
+          if (item && item.flagged_quote) google.script.run.jumpToQuote(item.flagged_quote);
         };
       });
       document.querySelectorAll("[data-jumprel]").forEach((node) => {
         node.onclick = () => {
-          const f = visible[Number(node.getAttribute("data-jumprel"))];
-          google.script.run.jumpToQuote(f.related_quote);
+          const item = visible[Number(node.dataset.jumprel)];
+          if (item && item.related_quote) google.script.run.jumpToQuote(item.related_quote);
         };
       });
-      document.querySelectorAll("[data-apply]").forEach((node) => {
+      document.querySelectorAll("[data-suggest]").forEach((node) => {
         node.onclick = () => {
-          const f = visible[Number(node.getAttribute("data-apply"))];
+          const item = visible[Number(node.dataset.suggest)];
+          if (!item) return;
+          showErr("");
+          showNotice("");
           node.disabled = true;
-          node.textContent = "Applying…";
+          node.textContent = "Suggesting…";
           google.script.run
-            .withSuccessHandler((ok) => {
-              node.textContent = ok ? "Applied" : "Not found";
+            .withSuccessHandler((report) => {
+              if (report && report.suggestedCount > 0) {
+                node.textContent = "Suggested ✓";
+              } else if (report && report.commentCount > 0) {
+                node.textContent = "Commented ✓";
+              } else {
+                node.disabled = false;
+                node.textContent = "Suggest Edit";
+              }
+              showNotice(formatApplyReport(report));
             })
-            .applyRewrite(f.flagged_quote, f.suggested_rewrite);
+            .withFailureHandler((err) => {
+              node.disabled = false;
+              node.textContent = "Suggest Edit";
+              showErr(err.message || String(err));
+            })
+            .suggestEditWithExplanation(item);
         };
       });
+      document.querySelectorAll("[data-comment]").forEach((node) => {
+        node.onclick = () => {
+          const item = visible[Number(node.dataset.comment)];
+          if (!item) return;
+          showErr("");
+          showNotice("");
+          node.disabled = true;
+          node.textContent = "Posting…";
+          google.script.run
+            .withSuccessHandler((report) => {
+              if (report && report.commentCount > 0) {
+                node.textContent = "Commented ✓";
+              } else {
+                node.disabled = false;
+                node.textContent = "Add Comment";
+              }
+              showNotice(formatApplyReport(report));
+            })
+            .withFailureHandler((err) => {
+              node.disabled = false;
+              node.textContent = "Add Comment";
+              showErr(err.message || String(err));
+            })
+            .addFindingComment(item);
+        };
+      });
+    }
+
+    function runBatchApply(mode, btn) {
+      if (!latestFindings.length) return;
+      showErr("");
+      showNotice("");
+      const origText = btn.textContent;
+      $("smartApplyAllBtn").disabled = true;
+      $("commentAllBtn").disabled = true;
+      btn.textContent = mode === "comment_only" ? "Posting comments…" : "Applying Track Changes…";
+      google.script.run
+        .withSuccessHandler((report) => {
+          $("smartApplyAllBtn").disabled = false;
+          $("commentAllBtn").disabled = false;
+          btn.textContent = origText;
+          showNotice(formatApplyReport(report));
+        })
+        .withFailureHandler((err) => {
+          $("smartApplyAllBtn").disabled = false;
+          $("commentAllBtn").disabled = false;
+          btn.textContent = origText;
+          showErr(err.message || String(err));
+        })
+        .applyFindingsToDoc(latestFindings, mode);
     }
 
     $("toggleSettingsBtn").onclick = () => {
@@ -270,60 +423,86 @@
 
     $("saveSettingsBtn").onclick = () => {
       showErr("");
+      showNotice("");
       google.script.run
         .withSuccessHandler(() => {
           $("apiKeyInput").value = "";
           $("settingsBox").style.display = "none";
+          showNotice("Settings saved for your Google account.");
         })
-        .withFailureHandler((e) => showErr(e.message))
+        .withFailureHandler((err) => showErr(err.message || String(err)))
         .saveSettings({
           apiKey: $("apiKeyInput").value,
           model: $("modelSelect").value,
           serverUrl: $("serverUrlInput").value,
+          autoAnnotate: $("autoAnnotateChk").checked,
         });
     };
 
-    $("clearBtn").onclick = () => google.script.run.clearHighlights();
-
-    $("checkBtn").onclick = () => {
+    $("clearBtn").onclick = () => {
       showErr("");
-      const btn = $("checkBtn");
-      btn.disabled = true;
-      btn.textContent = "Auditing full doc…";
-      google.script.run
-        .withSuccessHandler((res) => {
-          btn.disabled = false;
-          btn.textContent = "Check Document";
-          latestFindings = res.findings || [];
-          $("filterBar").style.display = latestFindings.length ? "flex" : "none";
-          $("summaryBox").innerHTML = `<div class="summary ${latestFindings.length === 0 ? "clean" : ""}">
-            <b>${latestFindings.length === 0 ? "Clean Pass" : latestFindings.length + " Item(s) Flagged"}:</b> ${esc(res.summary)}
-            <div class="sub" style="margin-top:4px">~${res.estimatedTokens.toLocaleString()} tokens · Stage 3 filtered ${res.droppedCount} false alarm(s)</div>
-          </div>`;
-          renderCards();
-        })
-        .withFailureHandler((err) => {
-          btn.disabled = false;
-          btn.textContent = "Check Document";
-          showErr(err.message || String(err));
-        })
-        .runReasoningAudit({ model: $("modelSelect").value, highlight: true });
+      showNotice("");
+      google.script.run.clearHighlights();
     };
 
-    document.querySelectorAll(".chip").forEach((c) => {
-      c.onclick = () => {
-        document.querySelectorAll(".chip").forEach((x) => x.classList.remove("active"));
-        c.classList.add("active");
-        activeLayer = c.getAttribute("data-layer");
+    $("smartApplyAllBtn").onclick = () => runBatchApply("smart", $("smartApplyAllBtn"));
+    $("commentAllBtn").onclick = () => runBatchApply("comment_only", $("commentAllBtn"));
+
+    document.querySelectorAll(".chip").forEach((chip) => {
+      chip.onclick = () => {
+        document.querySelectorAll(".chip").forEach((c) => c.classList.remove("active"));
+        chip.classList.add("active");
+        activeLayer = chip.dataset.layer;
         renderCards();
       };
     });
 
-    // Load saved settings on open
+    $("checkBtn").onclick = () => {
+      showErr("");
+      showNotice("");
+      $("checkBtn").disabled = true;
+      $("checkBtn").textContent = "Auditing full doc…";
+      google.script.run
+        .withSuccessHandler((res) => {
+          $("checkBtn").disabled = false;
+          $("checkBtn").textContent = "Check Document";
+          latestFindings = res.findings || [];
+          const n = latestFindings.length;
+          const nSug = latestFindings.filter((f) => f.recommended_action === "suggest_edit" && f.suggested_rewrite).length;
+          const nCom = n - nSug;
+          $("summaryBox").innerHTML = `
+            <div class="summary ${n === 0 ? "clean" : ""}">
+              <b>${n === 0 ? "Clean Pass" : n + " Item(s) Flagged"}:</b> ${esc(res.summary)}
+              <div class="sub" style="margin-top:4px;">~${res.estimatedTokens.toLocaleString()} tokens · ${nSug} Track Changes · ${nCom} Comment(s) · Stage 3 filtered ${res.droppedCount} false alarm(s)</div>
+            </div>
+          `;
+          $("batchBar").style.display = n > 0 ? "flex" : "none";
+          $("filterBar").style.display = n > 0 ? "flex" : "none";
+          if (res.autoReport) {
+            showNotice(formatApplyReport(res.autoReport));
+          }
+          renderCards();
+        })
+        .withFailureHandler((err) => {
+          $("checkBtn").disabled = false;
+          $("checkBtn").textContent = "Check Document";
+          showErr(err.message || String(err));
+        })
+        .runReasoningAudit({
+          model: $("modelSelect").value,
+          serverUrl: $("serverUrlInput").value,
+          highlight: true,
+          autoAnnotate: $("autoAnnotateChk").checked,
+        });
+    };
+
     google.script.run.withSuccessHandler((s) => {
-      $("modelSelect").value = s.model || "gemini-3.5-flash-lite";
-      $("serverUrlInput").value = s.serverUrl || "";
-      if (!s.hasApiKey && !s.serverUrl) $("settingsBox").style.display = "block";
+      if (s.model) $("modelSelect").value = s.model;
+      if (s.serverUrl) $("serverUrlInput").value = s.serverUrl;
+      $("autoAnnotateChk").checked = Boolean(s.autoAnnotate);
+      if (!s.hasApiKey && !s.serverUrl) {
+        $("settingsBox").style.display = "block";
+      }
     }).getSettings();
   </script>
 </body>
