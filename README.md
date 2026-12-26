@@ -14,12 +14,13 @@ Systematic failures in human reasoning are experimentally documented ([Johnson-L
 
 Much scientific knowledge has already been discovered through conventional reasoning applied to available data. The remaining undiscovered mechanisms and solutions may therefore be disproportionately enriched in those obscured by systematic reasoning errors. Correcting these errors could yield substantial benefits even if they affect only a small fraction of reasoning tasks.
 
-Most of the failure modes catalogued here relate to two complementary processes:
+Most of the failure modes catalogued here relate to three complementary mechanisms:
 
-- **Premature information loss:** discarding distinctions, dimensions, quantitative differences or possible outcomes before establishing whether they matter.
-- **Unjustified information gain:** introducing apparent knowledge through unsupported assumptions, conditioning, selection, model structure or heuristic inference.
+- **Premature information loss:** discarding distinctions, dimensions, quantitative differences or possible outcomes before establishing whether they matter (e.g. F01, F42, F43).
+- **Unjustified information gain:** introducing apparent knowledge through unsupported assumptions, conditioning, selection, model structure, processing artifacts or heuristic inference (e.g. F03, F08, F35, F44).
+- **Unsound operators on preserved information:** applying invalid logical, probabilistic or algebraic operations even when no information was lost or fabricated—such as quantifier reversal (F26), conditional reversal $P(A\mid B)\neq P(B\mid A)$ (F27), noncommutativity (F28), incomplete logical closure (F06), or wrong causal estimands (F19).
 
-Both processes can generate false positives and false negatives. Establish the purpose before simplifying a problem, and distinguish information supplied by the evidence from information imposed by its representation or analysis.
+All three mechanisms can generate false positives and false negatives. Establish the purpose (*why, then what, then how*) before simplifying a problem, distinguish information supplied by the evidence from information imposed by its representation or analysis, and verify operator validity explicitly.
 
 ## Layers of reasoning for optimal discovery
 
@@ -41,20 +42,22 @@ Layers describe functions, not necessarily different agents or models. Iterate: 
 
 - **Lower-level agents: avoid false negatives.** Premature closure, omitted possible worlds, false dichotomies, assumed necessary trade-offs, non-detection treated as disproof, and over-restrictive screens are especially damaging because a true discovery may never reach a reviewer.
 - **Higher-level agents: avoid false positives.** Invalid causal and statistical inference, wrong denominators, independence assumptions, data leakage, unjustified extrapolation, and treating consensus as proof can turn candidates into false conclusions.
-- **Both:** errors in representation (types versus tokens, quantifiers, joint outcome spaces, aggregation and operation order) should be checked early and formally audited later. Some failures generate both error types.
+- **Both:** errors in representation (types versus tokens, quantifiers, joint outcome spaces, aggregation, premature discretisation, noise-model contrasts and operation order) should be checked early and formally audited later. Some failures generate both error types.
 - **Human oversight:** route consequential unresolved choices or conflicting independent validation to a human with a compact evidence packet. Keep an auditable inventory of hypotheses not accepted; inability to verify is not evidence against.
 
-See [REASONING_LAYERS.md](REASONING_LAYERS.md) for stage-specific gates, review authority, human escalation and metrics. [FAILURE_MODES.md](FAILURE_MODES.md) groups all 41 concerns by primary priority. The categories are operational, not mutually exclusive.
+See [REASONING_LAYERS.md](REASONING_LAYERS.md) for stage-specific gates, review authority, human escalation and metrics. [FAILURE_MODES.md](FAILURE_MODES.md) groups all 44 concerns by primary priority. The categories are operational, not mutually exclusive.
 
 ## Foundational principles: generative reasoning
 
 These principles concern how information enters a representation, how evidence depends on its origin, and how discoverable structure relates to the dimensionality of a problem.
 
-1. **Distinguish imposed structure from discovered structure.** Reconstruct the selection, conditioning and transformation steps before interpreting a result. In Jolma et al. (2013), Fig. 1B, selecting sequences around the BARHL2 seed TAATTG creates a seed-like conventional alignment logo even in the input library (cycle 0). Counting the varying positions in their respective matched sequence sets avoids counting the bases fixed by construction as evidence. An alignment compared against an appropriately matched null can still be informative. The general question is whether the same pattern would be produced if the biological mechanism were absent.
+1. **Distinguish imposed structure from discovered structure.** Reconstruct the selection, conditioning and transformation steps before interpreting a result. In Jolma et al. (2013), Fig. 1B, selecting sequences around the BARHL2 seed TAATTG creates a seed-like conventional alignment logo even in the input library (cycle 0). Counting the varying positions in their respective matched sequence sets (the diagonal cells `(j,j)` of the wildcard-query-by-position table) avoids counting bases fixed by construction as evidence. Comparing a pooled alignment against a matched cycle-0 null diagnoses bias under the *global* null (no binding anywhere), but does **not** de-bias position-specific estimates once other positions have non-uniform binding—for quantitative position-specific estimation, fix the conditioning slice itself (see [THEORETICAL_FOUNDATIONS.md](THEORETICAL_FOUNDATIONS.md)).
 2. **Independence is a hypothesis, not a default.** Real observations often share origins, common causes, constraints or selection. Even very weak dependence can dominate uncertainty in large datasets. Identify what must be independent (variables, errors, experimental units, training/test examples) and justify that assumption or bound its consequences. Independence can be designed or approximated; do not equate zero correlation with independence. Fisher's own randomisation and factorial design work is not the source of the one-factor-at-a-time restriction.
 3. **Seek lower-dimensional general solutions before accepting combinatorial barriers.** The number of possible input configurations is not the intrinsic dimension of the predictive mechanism. Randomised simultaneous perturbations can discover relevant variables, interactions and reusable rules without exhaustive enumeration. Do not insist on varying one variable at a time or that every possible interaction must be independently evaluated. Assess sparsity, modularity, low-order interactions or latent structure, and test against dense/rare-interaction counterexamples. Local controlled perturbations remain useful for confirmation.
+4. **Garbage in–garbage out (F44).** Distinguish genuine signal from structure induced by mathematical transformations, common-denominator ratios, normalisation, selection or modelling. Even independent random inputs can produce apparently meaningful patterns. Use dependence-preserving permutation tests or simulated nulls run through the entire discovery pipeline.
+5. **Purpose-dependent information preservation (F42).** Establish why before what and how. Preserve distinctions that can change subsequent inference; subtraction, multiplication and normalisation can amplify small quantities. Assess absolute and relative magnitudes and simplify only when the representation remains sufficient for the intended conclusion.
 
-These principles apply asymmetrically: the first two primarily protect verification from false positives, while the third protects exploration from false negatives. Each can also affect the other error type. See [THEORETICAL_FOUNDATIONS.md](THEORETICAL_FOUNDATIONS.md) for proofs, examples, assumptions and test plans.
+These principles apply asymmetrically: principles 1, 2 and 4 primarily protect verification from false positives, while principle 3 protects exploration from false negatives, and principle 5 protects both. See [THEORETICAL_FOUNDATIONS.md](THEORETICAL_FOUNDATIONS.md) and [theory/](theory/) for proofs, counterexamples, assumptions and test plans.
 
 ## Principal reasoning concerns
 
@@ -63,18 +66,19 @@ These principles apply asymmetrically: the first two primarily protect verificat
 - **Incomplete representations:** Missing joint outcomes, diagonal (variable-position) versus pooled alignment counts in the Jolma Fig. 1B example.
 - **Ecological fallacy:** Transferring inferences across levels of aggregation.
 - **Asymmetric errors:** Sensitivity is not specificity; absence of false positives says nothing by itself about false negatives. Recovery of known pathway components cannot establish that additional candidates belong to the pathway.
-- **Incomplete logical reasoning:** Failure to iterate, enumerate possibilities, consider countermodels or handle quantifiers. A hypothesised limit of natural-language reasoning with higher-order logic requires testing.
+- **Incomplete logical reasoning:** Failure to iterate, enumerate possibilities, consider countermodels or handle quantifiers. Natural language fails in chain-of-thought primarily through untyped ambiguity and collapsed quantifier/conditioning scope rather than a formal second-order expressivity ceiling.
 - **Implicit optimality/equilibrium:** Treating a trade-off as fundamental before testing common improvement opportunities.
+- **Perfect-measurement fallacy (F43):** Treat experimental values as uncertain measurements rather than exact scalars. Use noise-model-matched contrasts during discovery and explicitly model structured/correlated errors and measurement-specific uncorrelated noise during formalisation and verification.
 - **Unjustified independence:** Treating independence as a default rather than a property to justify; factorising probabilities without accounting for shared origins.
-- **Absence of evidence:** Interpreting non-significance as evidence of no meaningful effect.
+- **Significance versus effect magnitude and importance (F09):** Statistical significance is not effect size, precision is not absence of bias, and a detectable effect need not explain a scientifically important fraction of the phenomenon. Non-significance is not evidence of absence without adequate precision.
 - **Heuristic overgeneralisation:** Transferring a rule on the basis of irrelevant similarities; e.g. 8.888… is not 9.
 - **Shared reasoning defects:** Correlated AI errors cannot be ruled out by agent consensus alone.
 
 ## Statistical aggregation and informative partitions
 
-A recurring reasoning error is to demand reliable individual measurements before accepting a reliable aggregate, or to assume that adding molecular identifiers requires deeper sequencing. Neither follows mathematically. Random errors can average out; labels can reveal which observations belong to the same latent object and thereby change the information available to an estimator. Incomplete sampling of groups need not prevent inference. Systematic bias, dependence, label collisions and read-budget costs must nevertheless be evaluated explicitly.
+A recurring reasoning error is to demand reliable individual measurements before accepting a reliable aggregate, or to assume that adding molecular identifiers requires deeper sequencing. Neither follows mathematically. Random errors can average out; labels can reveal which observations belong to the same latent object, clip PCR duplicate jackpots even at low sequencing depth, and expose sampling rates. Incomplete sampling of groups need not prevent inference. Systematic bias, dependence, label collisions and read-budget costs must nevertheless be evaluated explicitly.
 
-Discovery agents should propose aggregate estimators and informative partitions without requiring exhaustive coverage; verification agents should compare bias, variance and cost against appropriate baselines. See [INFORMATIVE_PARTITIONS.md](INFORMATIVE_PARTITIONS.md) for exact examples and the proposed research programme.
+Discovery agents should propose aggregate estimators and informative partitions without requiring exhaustive coverage; verification agents should compare bias, variance and cost against appropriate baselines. See [INFORMATIVE_PARTITIONS.md](INFORMATIVE_PARTITIONS.md) for exact proofs (including molecular counting under PCR noise) and the proposed research programme.
 
 ## Generative complexity
 
@@ -82,11 +86,11 @@ Do not equate measured dimensionality or possible interactions with independentl
 
 ## Theory of experimental science (wide experiments vs. concepts)
 
-When an $X$-dimensional system has a compressible predictive solution of strictly lower dimension $k < X$ and both **cycles (time)** and **budget** matter, running wide, high-information experiments ("wide $\to$ think $\to$ wide") beats both 1-cycle exhaustive testing (impractical $m^X$ budget) and narrow concept-extracting / Popperian wedges (excessive cycles, interaction blindness, and lossy non-compositional concepts). See [THEORY_OF_EXPERIMENTAL_SCIENCE.md](THEORY_OF_EXPERIMENTAL_SCIENCE.md) and its compiler-verified Lean 4 proofs in [optimal_active_learning/OptimalActiveLearning.lean](optimal_active_learning/OptimalActiveLearning.lean).
+When an $X$-dimensional system has a compressible predictive solution of strictly lower dimension $k < X$ and both **cycles (time)** and **budget** matter, running wide, high-information experiments ("wide $\to$ think $\to$ wide") beats both 1-cycle exhaustive testing (impractical $m^X$ budget) and narrow concept-extracting / Popperian wedges (excessive cycles, interaction blindness, and lossy non-compositional concepts). See [THEORY_OF_EXPERIMENTAL_SCIENCE.md](THEORY_OF_EXPERIMENTAL_SCIENCE.md) (including the distinction between Newton-like high-sufficiency laws and linguistics-like low-sufficiency concepts under feature-injection overhead) and its compiler-verified Lean 4 proofs in [optimal_active_learning/OptimalActiveLearning.lean](optimal_active_learning/OptimalActiveLearning.lean).
 
 ## Operational use
 
-Start with [AGENTS.md](AGENTS.md). Retrieve [CHECKLIST.md](CHECKLIST.md) or [FAILURE_MODES.md](FAILURE_MODES.md) when relevant rather than loading all notes routinely. See [THEORY_OF_EXPERIMENTAL_SCIENCE.md](THEORY_OF_EXPERIMENTAL_SCIENCE.md) and [TRADEOFFS.md](TRADEOFFS.md) for formalised mathematical work, and [REFERENCES.md](REFERENCES.md) for annotated literature on human and AI reasoning and further reading.
+Start with [AGENTS.md](AGENTS.md) or the concise role prompts in [prompts/CORE.md](prompts/CORE.md). Retrieve [CHECKLIST.md](CHECKLIST.md) or [FAILURE_MODES.md](FAILURE_MODES.md) when relevant rather than loading all notes routinely. See [THEORY_OF_EXPERIMENTAL_SCIENCE.md](THEORY_OF_EXPERIMENTAL_SCIENCE.md), [THEORETICAL_FOUNDATIONS.md](THEORETICAL_FOUNDATIONS.md), [TRADEOFFS.md](TRADEOFFS.md), and [theory/](theory/) for mathematical work, and [REFERENCES.md](REFERENCES.md) for annotated literature on human and AI reasoning.
 
 ## Research programme
 

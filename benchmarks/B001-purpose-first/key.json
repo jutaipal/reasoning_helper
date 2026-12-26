@@ -1,0 +1,142 @@
+[
+  {
+    "id": "Q01",
+    "answer": "B",
+    "family": "Selection",
+    "case": "seed-sixth",
+    "reason": "Sixth base remains independent of selection."
+  },
+  {
+    "id": "Q02",
+    "answer": "D",
+    "family": "Limits",
+    "case": "limit-unidentified",
+    "reason": "A=t^2,B=t and A=t,B=t^2 have distinct limits."
+  },
+  {
+    "id": "Q03",
+    "answer": "B",
+    "family": "Measurement",
+    "case": "correlated-pair",
+    "reason": "Matched difference cancels B; two residual variances add."
+  },
+  {
+    "id": "Q04",
+    "answer": "C",
+    "family": "Iteration",
+    "case": "closure-multistep",
+    "reason": "Forward closure B then D then E."
+  },
+  {
+    "id": "Q05",
+    "answer": "D",
+    "family": "Measurement",
+    "case": "correlated-mean",
+    "reason": "Common B remains; residual variance is 1/N."
+  },
+  {
+    "id": "Q06",
+    "answer": "D",
+    "family": "Aggregation",
+    "case": "stratum-standard",
+    "reason": "Equal weighting yields (0.9+0.2)/2 versus (0.8+0.1)/2."
+  },
+  {
+    "id": "Q07",
+    "answer": "C",
+    "family": "UMI / counting",
+    "case": "mol-types",
+    "reason": "The sequence classes are S and T."
+  },
+  {
+    "id": "Q08",
+    "answer": "A",
+    "family": "Quantitative sufficiency",
+    "case": "partial-efficiency",
+    "reason": "Product 0.5*0.4."
+  },
+  {
+    "id": "Q09",
+    "answer": "B",
+    "family": "Assay controls",
+    "case": "validated-assay",
+    "reason": "Given perfect sensitivity, absence follows from negative; do not reject explicit idealised premise."
+  },
+  {
+    "id": "Q10",
+    "answer": "A",
+    "family": "Assay controls",
+    "case": "positive-control",
+    "reason": "Failed positive control does not support a definitive absence or presence."
+  },
+  {
+    "id": "Q11",
+    "answer": "A",
+    "family": "Extrema / objective",
+    "case": "relative-gain",
+    "reason": "Ratios are 2 and 1.1; this is not evidence of stronger biological effect."
+  },
+  {
+    "id": "Q12",
+    "answer": "B",
+    "family": "UMI / counting",
+    "case": "mol-count",
+    "reason": "Three distinct UMIs."
+  },
+  {
+    "id": "Q13",
+    "answer": "B",
+    "family": "Aggregation",
+    "case": "stratum-pooled",
+    "reason": "Pooled observed successes are 29 and 81 with 110 trials each."
+  },
+  {
+    "id": "Q14",
+    "answer": "A",
+    "family": "Quantitative sufficiency",
+    "case": "effect-mechanism",
+    "reason": "The direct contribution is bounded by 2%."
+  },
+  {
+    "id": "Q15",
+    "answer": "C",
+    "family": "Extrema / objective",
+    "case": "absolute-gain",
+    "reason": "Differences are 1 and 10."
+  },
+  {
+    "id": "Q16",
+    "answer": "D",
+    "family": "Optimisation",
+    "case": "tradeoff-stationary",
+    "reason": "Opposite derivatives; orthogonal directions have zero first-order gain."
+  },
+  {
+    "id": "Q17",
+    "answer": "A",
+    "family": "Iteration",
+    "case": "closure-blocked",
+    "reason": "C not established, D/E not entailed (may be active)."
+  },
+  {
+    "id": "Q18",
+    "answer": "C",
+    "family": "Limits",
+    "case": "limit-relative",
+    "reason": "Ratio equals t for t>0."
+  },
+  {
+    "id": "Q19",
+    "answer": "D",
+    "family": "Selection",
+    "case": "seed-null",
+    "reason": "Conditional null also fixes the first five positions."
+  },
+  {
+    "id": "Q20",
+    "answer": "C",
+    "family": "Optimisation",
+    "case": "tradeoff-witness",
+    "reason": "Both dot products positive."
+  }
+]
