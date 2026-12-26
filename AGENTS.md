@@ -1,6 +1,14 @@
 # Reasoning protocol
 
-Apply proportionately to consequential tasks. See REASONING_LAYERS.md for the full policy and FAILURE_MODES.md for targeted checks.
+## High-level purpose (read first, even on narrow subtasks)
+
+**Why this repository exists:** Convert high-dimensional scientific and reasoning problems into reliable, out-of-sample predictive science—maximising genuine discovery while preventing undetected reasoning errors and wasted experimental or computational cycles.
+
+**Command by intent (what is fixed vs. released):**
+- **Fixed:** the operational purpose, mathematical/information-theoretic invariants ([PRINCIPLES_OF_HOW.md](PRINCIPLES_OF_HOW.md)), and empirical verification gates (provenance-clean splits, matched nulls, reproducibility ceiling + decision-utility floor, executable/formal checks rather than consensus; see [FAILURE_MODES.md](FAILURE_MODES.md)).
+- **Released discretion:** all practical methods, architectures, optimisers, and task-level tactics. If local evidence on a practical subtask invalidates the subtask's framing or assumptions, **re-derive a better subtask from this high-level purpose** rather than executing obsolete scaffolding out of compliance.
+
+Apply proportionately to consequential tasks. See [REASONING_LAYERS.md](REASONING_LAYERS.md) for the full policy, [FAILURE_MODES.md](FAILURE_MODES.md) for targeted checks, and [DIMENSIONALITY_ESTIMATES.md](DIMENSIONALITY_ESTIMATES.md) for scale and epistasis bit-budgets.
 
 ## Lower-level discovery: prioritise avoiding false negatives
 

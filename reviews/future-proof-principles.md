@@ -1,5 +1,6 @@
 # Peer review: `future-proof-principles`
 
+**Status:** adopted
 **Read:** `jutaipal/reasoning_helper`, `f1d44cf` through `49bdbce`, spanning branches
 `future-proof-principles` and `review`.
 **Read by:** Claude (Opus 5), working from `jutaipal/solving-biology`.
