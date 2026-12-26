@@ -147,6 +147,11 @@ That objection **implicitly assumes complete incompressibility ($k = X$)**—as 
 - If the system truly were incompressible ($k = X$), **no** method—including one-factor-at-a-time—could solve it within a feasible budget anyway.
 - Whenever the system **is** compressible ($k < X$), random simultaneous perturbations are *better*, not worse: the $X - k$ inactive variables contribute zero signal and are decorrelated by randomisation, while **interactions** that are completely invisible to one-variable-at-a-time perturbations light up immediately (as shown in `pilot.py`, where OFAT sees $0/21$ nonzero responses while 128 random simultaneous perturbations recover the exact active set in $100/100$ seeds).
 
+### Why biology is different: Linnaeus vs. physics-style over-abstraction
+Biology is inherently **information-rich**—something obvious to naturalists and demonstrated systematically by Linnaeus centuries ago in cataloguing the vast, contingent diversity of living systems, and confirmed today by genomes containing millions of regulatory elements and context-specific interactions.
+
+Early molecular biology was largely founded by physicists who imported physics' habit of aggressive low-dimensional abstraction. That style of abstraction produced landmark early breakthroughs where clean, near-universal mechanisms existed (DNA structure, the genetic code, simple bacterial switches)—and then **stopped helping** once the field moved into genuinely high-information, combinatorial biology (such as eukaryotic gene regulation and tissue-specific cellular states). In those regimes, the system is still compressible ($k < X$), but the true predictive dimension $k$ is far too large and context-dependent to survive physics-style compression into a handful of verbal concepts.
+
 ### Falsification does not escape inductive logic
 Popper's deeper motivation was to rescue science from Hume's problem of induction by replacing inductive confirmation with deductive falsification (*if $H \implies O$ and not-$O$, then not-$H$*). In real empirical science, that escape does not work:
 - Every real observation is noisy and depends on auxiliary assumptions (assay sensitivity, background state, instrumentation). A negative result never deductively disproves $H$—it only shifts probabilities (see F09, F18, F23, and F32 in [FAILURE_MODES.md](FAILURE_MODES.md)).
