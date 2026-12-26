@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <base target="_top" />
+  <style>
+    :root {
+      --bg: #f7f8fc;
+      --surface: #ffffff;
+      --border: #dfe4ee;
+      --text: #162032;
+      --muted: #5b677c;
+      --accent: #2563eb;
+      --verification: #dc2626;
+      --discovery: #d97706;
+      --structural: #7c3aed;
+      --aggregation: #0d9488;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 12px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 12.5px;
+    }
+    .top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    .title { font-weight: 700; font-size: 14px; }
+    .sub { font-size: 11px; color: var(--muted); }
+    .row { display: flex; gap: 6px; margin-bottom: 8px; flex-wrap: wrap; }
+    button {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 7px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:hover { background: #eef2f8; }
+    button.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      flex: 1;
+    }
+    button.primary:disabled { opacity: 0.6; cursor: wait; }
+    button.apply {
+      background: #ecfdf5;
+      border-color: #86efac;
+      color: #166534;
+    }
+    button.sm { padding: 4px 8px; font-size: 11px; }
+    .settings {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 10px;
+      margin-bottom: 10px;
+      display: none;
+    }
+    .settings label { display: block; font-size: 11px; font-weight: 600; margin-top: 6px; color: var(--muted); }
+    .settings input, .settings select {
+      width: 100%;
+      margin-top: 3px;
+      padding: 5px 7px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 12px;
+    }
+    .summary {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 9px 10px;
+      margin-bottom: 10px;
+      line-height: 1.45;
+    }
+    .summary.clean { background: #f0fdf4; border-color: #86efac; color: #166534; }
+    .error {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #991b1b;
+      border-radius: 8px;
+      padding: 8px 10px;
+      margin-bottom: 10px;
+      display: none;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 9px;
+      padding: 10px;
+      margin-bottom: 10px;
+    }
+    .card.verification { border-left-color: var(--verification); }
+    .card.discovery { border-left-color: var(--discovery); }
+    .card.structural { border-left-color: var(--structural); }
+    .card.aggregation { border-left-color: var(--aggregation); }
+    .badges { display: flex; gap: 5px; flex-wrap: wrap; align-items: center; margin-bottom: 5px; }
+    .badge {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 5px;
+      text-transform: uppercase;
+    }
+    .badge.fm { background: #1e293b; color: #fff; }
+    .badge.verification { background: #fee2e2; color: #991b1b; }
+    .badge.discovery { background: #fef3c7; color: #92400e; }
+    .badge.structural { background: #ede9fe; color: #5b21b6; }
+    .badge.aggregation { background: #ccfbf1; color: #115e59; }
+    .card-title { font-weight: 700; font-size: 12.8px; margin-bottom: 5px; }
+    .quote {
+      font-family: ui-monospace, monospace;
+      font-size: 11px;
+      background: #f1f4f9;
+      padding: 5px 7px;
+      border-radius: 6px;
+      margin-bottom: 6px;
+      cursor: pointer;
+      color: #334155;
+    }
+    .quote:hover { background: #e2e8f0; }
+    .rel {
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      border-radius: 6px;
+      padding: 6px 7px;
+      margin: 6px 0;
+      font-size: 11.5px;
+    }
+    .rel a { color: #0369a1; font-weight: 700; cursor: pointer; text-decoration: underline; }
+    .rewrite {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: 6px;
+      padding: 6px 7px;
+      margin: 6px 0;
+      color: #14532d;
+      font-size: 11.8px;
+    }
+    .test {
+      background: #faf5ff;
+      border: 1px solid #e9d5ff;
+      border-radius: 6px;
+      padding: 6px 7px;
+      margin: 6px 0;
+      color: #581c87;
+      font-size: 11.5px;
+    }
+    .filters { display: flex; gap: 4px; flex-wrap: wrap; margin-bottom: 8px; }
+    .chip { border-radius: 999px; font-size: 11px; padding: 3px 8px; }
+    .chip.active { background: var(--text); color: #fff; border-color: var(--text); }
+  </style>
+</head>
+<body>
+  <div class="top">
+    <div>
+      <div class="title">Reasoning Helper</div>
+      <div class="sub">F01–F41 Science &amp; Reasoning Checker</div>
+    </div>
+    <button type="button" class="sm" id="toggleSettingsBtn">Settings</button>
+  </div>
+
+  <div class="settings" id="settingsBox">
+    <label>Gemini API Key (saved privately for your account)</label>
+    <input type="password" id="apiKeyInput" placeholder="AIza... (leave blank to keep saved)" />
+    <label>Gemini Model</label>
+    <select id="modelSelect">
+      <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite (Fast / Free Tier)</option>
+      <option value="gemini-3.5-flash">gemini-3.5-flash</option>
+      <option value="gemini-3.1-pro-preview">gemini-3.1-pro-preview (Deepest)</option>
+    </select>
+    <label>Optional Self-Hosted Checker URL (leave blank to call Gemini directly)</label>
+    <input type="text" id="serverUrlInput" placeholder="https://your-checker-server (optional)" />
+    <div class="row" style="margin-top:8px;margin-bottom:0;">
+      <button type="button" class="primary sm" id="saveSettingsBtn">Save Settings</button>
+    </div>
+  </div>
+
+  <div class="row">
+    <button type="button" class="primary" id="checkBtn">Check Document</button>
+    <button type="button" class="sm" id="clearBtn" title="Remove pastel reasoning highlights">Clear</button>
+  </div>
+
+  <div class="error" id="errBox"></div>
+  <div id="summaryBox"></div>
+
+  <div class="filters" id="filterBar" style="display:none;">
+    <button type="button" class="chip active" data-layer="all">All</button>
+    <button type="button" class="chip" data-layer="verification">Verification</button>
+    <button type="button" class="chip" data-layer="discovery">Discovery</button>
+    <button type="button" class="chip" data-layer="structural">Structural</button>
+  </div>
+
+  <div id="cards"></div>
+
+  <script>
+    let latestFindings = [];
+    let activeLayer = "all";
+
+    const $ = (id) => document.getElementById(id);
+    const esc = (s) => String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+    function showErr(msg) {
+      $("errBox").textContent = msg || "";
+      $("errBox").style.display = msg ? "block" : "none";
+    }
+
+    function renderCards() {
+      const visible = latestFindings.filter((f) => activeLayer === "all" || f.layer === activeLayer);
+      $("cards").innerHTML = visible.map((f, idx) => `
+        <div class="card ${esc(f.layer)}">
+          <div class="badges">
+            <span class="badge fm">${esc(f.failure_mode_id)}</span>
+            <span class="badge ${esc(f.layer)}">${esc(f.layer)}</span>
+            <span class="sub" style="margin-left:auto">${esc(f.severity)} · ${Math.round((f.confidence || 0.7) * 100)}%</span>
+          </div>
+          <div class="card-title">${esc(f.title)}</div>
+          ${f.flagged_quote ? `<div class="quote" data-jump="${idx}" title="Click to jump to passage in doc">“${esc(f.flagged_quote.slice(0, 180))}”</div>` : ""}
+          <div style="line-height:1.45;margin-bottom:5px;">${esc(f.explanation)}</div>
+          ${f.related_quote ? `<div class="rel"><b>Cross-section link:</b> ${esc(f.related_note || "Remote context")}<br/><a data-jumprel="${idx}">Jump to “${esc(f.related_quote.slice(0, 80))}…”</a></div>` : ""}
+          ${f.suggested_rewrite ? `<div class="rewrite"><b>Suggested rewrite:</b><br/>${esc(f.suggested_rewrite)}</div>` : ""}
+          ${f.discriminating_test ? `<div class="test"><b>Suggested fix / test:</b> ${esc(f.discriminating_test)}</div>` : ""}
+          <div class="row" style="margin-top:6px;margin-bottom:0;">
+            ${f.flagged_quote ? `<button type="button" class="sm" data-jump="${idx}">Jump</button>` : ""}
+            ${f.suggested_rewrite && f.flagged_quote ? `<button type="button" class="sm apply" data-apply="${idx}">Apply Rewrite</button>` : ""}
+          </div>
+        </div>
+      `).join("");
+
+      document.querySelectorAll("[data-jump]").forEach((node) => {
+        node.onclick = () => {
+          const f = visible[Number(node.getAttribute("data-jump"))];
+          google.script.run.jumpToQuote(f.flagged_quote);
+        };
+      });
+      document.querySelectorAll("[data-jumprel]").forEach((node) => {
+        node.onclick = () => {
+          const f = visible[Number(node.getAttribute("data-jumprel"))];
+          google.script.run.jumpToQuote(f.related_quote);
+        };
+      });
+      document.querySelectorAll("[data-apply]").forEach((node) => {
+        node.onclick = () => {
+          const f = visible[Number(node.getAttribute("data-apply"))];
+          node.disabled = true;
+          node.textContent = "Applying…";
+          google.script.run
+            .withSuccessHandler((ok) => {
+              node.textContent = ok ? "Applied" : "Not found";
+            })
+            .applyRewrite(f.flagged_quote, f.suggested_rewrite);
+        };
+      });
+    }
+
+    $("toggleSettingsBtn").onclick = () => {
+      const box = $("settingsBox");
+      box.style.display = box.style.display === "block" ? "none" : "block";
+    };
+
+    $("saveSettingsBtn").onclick = () => {
+      showErr("");
+      google.script.run
+        .withSuccessHandler(() => {
+          $("apiKeyInput").value = "";
+          $("settingsBox").style.display = "none";
+        })
+        .withFailureHandler((e) => showErr(e.message))
+        .saveSettings({
+          apiKey: $("apiKeyInput").value,
+          model: $("modelSelect").value,
+          serverUrl: $("serverUrlInput").value,
+        });
+    };
+
+    $("clearBtn").onclick = () => google.script.run.clearHighlights();
+
+    $("checkBtn").onclick = () => {
+      showErr("");
+      const btn = $("checkBtn");
+      btn.disabled = true;
+      btn.textContent = "Auditing full doc…";
+      google.script.run
+        .withSuccessHandler((res) => {
+          btn.disabled = false;
+          btn.textContent = "Check Document";
+          latestFindings = res.findings || [];
+          $("filterBar").style.display = latestFindings.length ? "flex" : "none";
+          $("summaryBox").innerHTML = `<div class="summary ${latestFindings.length === 0 ? "clean" : ""}">
+            <b>${latestFindings.length === 0 ? "Clean Pass" : latestFindings.length + " Item(s) Flagged"}:</b> ${esc(res.summary)}
+            <div class="sub" style="margin-top:4px">~${res.estimatedTokens.toLocaleString()} tokens · Stage 3 filtered ${res.droppedCount} false alarm(s)</div>
+          </div>`;
+          renderCards();
+        })
+        .withFailureHandler((err) => {
+          btn.disabled = false;
+          btn.textContent = "Check Document";
+          showErr(err.message || String(err));
+        })
+        .runReasoningAudit({ model: $("modelSelect").value, highlight: true });
+    };
+
+    document.querySelectorAll(".chip").forEach((c) => {
+      c.onclick = () => {
+        document.querySelectorAll(".chip").forEach((x) => x.classList.remove("active"));
+        c.classList.add("active");
+        activeLayer = c.getAttribute("data-layer");
+        renderCards();
+      };
+    });
+
+    // Load saved settings on open
+    google.script.run.withSuccessHandler((s) => {
+      $("modelSelect").value = s.model || "gemini-3.5-flash-lite";
+      $("serverUrlInput").value = s.serverUrl || "";
+      if (!s.hasApiKey && !s.serverUrl) $("settingsBox").style.display = "block";
+    }).getSettings();
+  </script>
+</body>
+</html>

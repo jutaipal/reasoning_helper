@@ -275,6 +275,67 @@ def benchmark(
 
 
 @main.command()
+@click.argument("doc_url_or_id")
+@click.argument("extra_files", nargs=-1, type=click.Path(exists=True, path_type=Path))
+@click.option("--provider", type=click.Choice(["heuristic", "gemini", "anthropic", "openai"]), default="gemini", show_default=True)
+@click.option("--model", type=str, default=None)
+@click.option("--fast", "fast_mode", is_flag=True, default=False, help="Use 2-call fast mode (fewer API calls).")
+@click.option("--tab", type=str, default=None, help="Optional Google Doc tab ID.")
+@click.option("--comment", "post_comments", is_flag=True, default=False, help="Post findings directly onto the Google Doc as anchored comments.")
+@click.option("--dry-run", is_flag=True, default=False, help="Preview comments without modifying the Google Doc.")
+@click.option("--format", "output_format", type=click.Choice(["text", "markdown", "json", "html"]), default="text", show_default=True)
+@click.option("--output", "-o", type=click.Path(path_type=Path), default=None)
+def gdoc(
+    doc_url_or_id: str,
+    extra_files: tuple[Path, ...],
+    provider: Literal["heuristic", "gemini", "anthropic", "openai"],
+    model: str | None,
+    fast_mode: bool,
+    tab: str | None,
+    post_comments: bool,
+    dry_run: bool,
+    output_format: Literal["text", "markdown", "json", "html"],
+    output: Path | None,
+) -> None:
+    """Audit a Google Doc by URL or ID (optionally paired with local code files) and optionally post comments."""
+    from .gdocs import GoogleDocsError, post_findings_as_comments, read_google_doc
+
+    try:
+        _, bundle = read_google_doc(doc_url_or_id, tab=tab, extra_files=list(extra_files) or None)
+    except (GoogleDocsError, ValueError) as exc:
+        raise click.ClickException(str(exc)) from exc
+
+    cfg = AuditConfig(provider=provider, model=model, fast_mode=fast_mode)
+    try:
+        result = ReasoningChecker().audit(bundle, config=cfg)
+    except ProviderError as exc:
+        raise click.ClickException(str(exc)) from exc
+
+    if output_format == "json":
+        rendered = result.model_dump_json(indent=2)
+    elif output_format == "markdown":
+        rendered = format_result_markdown(result)
+    elif output_format == "html":
+        rendered = format_result_html(result)
+    else:
+        rendered = format_result_text(result)
+
+    if output:
+        output.write_text(rendered, encoding="utf-8")
+        click.echo(f"Wrote {output_format} report to {output}")
+    else:
+        click.echo(rendered)
+
+    if post_comments or dry_run:
+        summary = post_findings_as_comments(doc_url_or_id, result, tab=tab, dry_run=dry_run)
+        mode_lbl = "DRY RUN" if dry_run else "POSTED"
+        click.echo(
+            f"\n[{mode_lbl}] Google Doc comments: {summary['posted_count']} added, "
+            f"{summary['skipped_duplicates']} duplicate(s) skipped, {summary['failed_count']} failed."
+        )
+
+
+@main.command()
 @click.option("--layer", type=click.Choice(["discovery", "verification", "structural", "aggregation"]), default=None)
 @click.option("--search", "-s", type=str, default="")
 def catalog(layer: str | None, search: str) -> None:

@@ -53,3 +53,10 @@ The curated synthetic benchmark spans all 4 target workflows (cross-section manu
 
 See [benchmarks/CALIBRATION_REPORT.md](benchmarks/CALIBRATION_REPORT.md) for anonymized aggregate summary statistics from the 100-paper local real-literature calibration (~1.35M tokens across three rigour strata: 10 higher-rigour articles, 80 unselected empirical articles across 5 domains, and 10 error-enriched articles, showing a 10x monotonic gradient of 0.10 -> 0.56 -> 1.00 findings/paper).
 
+## Google Docs Integration
+
+See [integrations/google_docs/README.md](integrations/google_docs/README.md) for both Google Docs workflows:
+- **Native Sidebar Add-on (`integrations/google_docs/Code.gs` + `Sidebar.html`):** Paste into *Extensions → Apps Script* for a Grammarly-style sidebar directly inside Google Docs (in-doc highlights, cross-section jumps, 1-click Apply Rewrite, zero Python needed).
+- **CLI / Agent Connector (`reasoning-check gdoc <DOC_URL> [code.ipynb] --comment`):** Reads a Google Doc via `gdocs`, optionally pairs it with local analysis code, and posts findings back as duplicate-safe native anchored comments.
+
+
