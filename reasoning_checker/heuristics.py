@@ -248,11 +248,20 @@ def run_heuristic_audit(
             lower,
         )
     )
+    # Detect meta-science/tutorial papers discussing statistical fallacies rather than committing them
+    is_meta_stats_paper = bool(
+        re.search(
+            r"\b(pseudoreplication\s+occurs\s+when|practical\s+primer\s+for|methodological\s+review|"
+            r"prevalence\s+of\s+pseudoreplication|survey\s+of\s+published\s+(?:animal|clinical|neuroscience)\s+experiments|"
+            r"guidelines\s+for\s+reporting\s+statistics)\b",
+            lower,
+        )
+    )
     nonsig_match = _find_first_match(
         bundle,
-        r"(?:p\s*[=>]\s*0\.[0-9]+|not\s+statistically\s+significant|non-?significant)",
+        r"(?:p\s*[=>]\s*0\.(?:0[6-9]|[1-9]\d*)|p\s*>\s*0\.05|not\s+statistically\s+significant|non-?significant)",
     )
-    if nonsig_match and not has_equivalence:
+    if nonsig_match and not has_equivalence and not is_meta_stats_paper:
         # Check if p-value is actually > 0.05
         p_vals = [float(x) for x in re.findall(r"p\s*[=>]\s*(0\.\d+)", lower)]
         has_nonsig_p = any(p > 0.05 for p in p_vals) or ("not statistically significant" in lower or "non-significant" in lower)
@@ -264,43 +273,53 @@ def run_heuristic_audit(
                     r"rules?\s+out\s+(?:any\s+)?(?:effect|role|impact|involvement|regulatory\s+role)|"
                     r"confirms?\s+(?:that\s+[^.,;]{1,60}\s+)?(?:has|have|had)\s+no\s+(?:effect|difference)|"
                     r"therefore\s+[^.,;]{1,50}\b(?:has|have|had)\s+no\s+(?:effect|impact|role)|"
-                    r"we\s+conclude\s+that\s+[^.,;]{1,60}\b(?:has\s+no|does\s+not\s+affect|had\s+no))\b",
+                    r"we\s+conclude\s+that\s+[^.,;]{1,60}\b(?:has\s+no|does\s+not\s+affect|had\s+no)|"
+                    r"(?:loss\s+of\s+\w+|deletion\s+of\s+\w+|knockout\s+of\s+\w+|treatment)\s+does\s+not\s+affect\s+[^.,;]{3,60})\b",
                     sent,
                     flags=re.IGNORECASE,
-                ):
+                ) and not re.search(r"\b(statistically\s+significant|within\s+equivalence|power\s+to\s+detect)\b", sent, flags=re.IGNORECASE):
                     span = _make_span(bundle, s_start, s_end)
                     related = []
                     if nonsig_match.start_char != span.start_char:
                         related.append(
                             RelatedSpan(
                                 role="contradicting_evidence",
-                                note="Non-significant test result reported without power or equivalence bounds.",
+                                note="Non-significant test result reported without equivalence bounds (e.g., TOST).",
                                 span=nonsig_match,
+                            )
+                        )
+                    power_span = _find_first_match(bundle, r"\bpowered\s+(?:the\s+study\s+)?to\s+detect\s+[^.\n]{5,120}")
+                    if power_span and power_span.start_char != span.start_char:
+                        related.append(
+                            RelatedSpan(
+                                role="missing_context",
+                                note="Study power calculation specifies a minimum detectable effect; smaller effects cannot be ruled out.",
+                                span=power_span,
                             )
                         )
                     _add(
                         mode_id="F09",
                         severity="major",
-                        status="verified_error",
-                        confidence=0.88,
+                        status="verified_error" if re.search(r"\b(proves?|demonstrates?|rules?\s+out)\b", sent, flags=re.I) else "likely_issue",
+                        confidence=0.88 if re.search(r"\b(proves?|demonstrates?|rules?\s+out)\b", sent, flags=re.I) else 0.78,
                         title="Non-significant result interpreted as evidence of no effect",
                         explanation=(
-                            "This sentence concludes that no effect exists based on a non-significant test, "
-                            "without reporting an equivalence bound (e.g., TOST), confidence interval width, "
-                            "or statistical power to detect the smallest scientifically meaningful effect."
+                            "This sentence states that no effect exists based on non-significant statistical tests, "
+                            "without reporting an equivalence bound (e.g., TOST) or specifying the smallest "
+                            "scientifically relevant effect ruled out by the confidence interval."
                         ),
                         span=span,
                         related=related,
                         rewrite=(
                             "We did not detect a statistically significant effect under our sample size and "
                             "assay precision (report effect estimate and 95% CI); however, these data do not "
-                            "rule out smaller or context-dependent effects within the confidence interval."
+                            "rule out smaller effects within the confidence interval."
                         ),
                         discriminating_test=(
                             "Report the effect-size 95% confidence interval and run a two one-sided equivalence "
                             "test (TOST) against a pre-specified smallest scientifically relevant effect size."
                         ),
-                        caveat_check="No equivalence bounds, TOST, or power caveat detected elsewhere in document.",
+                        caveat_check="No equivalence bounds or TOST test detected elsewhere in document.",
                     )
                     break
 
@@ -317,16 +336,40 @@ def run_heuristic_audit(
             lower,
         )
     )
-    if obs_span and not has_intervention:
+    has_causal_disclaimer = bool(
+        re.search(
+            r"\b(do\s+not\s+(?:prove|establish)\s+caus(?:ality|ation)|cannot\s+(?:prove|establish)\s+caus(?:ality|ation)|"
+            r"not\s+establish\s+caus(?:ality|ation))\b",
+            lower,
+        )
+    )
+    if obs_span and not has_intervention and not has_causal_disclaimer and not is_meta_stats_paper:
         for s_start, s_end, sent in _iter_sentences(text):
             sec = (bundle.section_for_offset(s_start) or "").lower()
-            if re.search(
-                r"\b(causes?|drives?|directly\s+causes?|proves?\s+that\s+[\w\s]{1,35}\b(?:leads?\s+to|increases?|reduces?|triggers?)|"
-                r"causally\s+(?:drives?|increases?|reduces?|regulates?)|prevents?\s+(?:disease|progression|onset))\b",
+            # Skip generic background/literature statements in Introduction unless explicitly claiming this study's result
+            is_intro = any(k in sec for k in ("introduction", "background"))
+            is_self_claim = bool(re.search(r"\b(we\s+(?:show|demonstrate|find|prove|establish)|our\s+(?:study|findings|results|data|cohort)|here\s+we)\b", sent, flags=re.IGNORECASE))
+            if is_intro and not is_self_claim:
+                continue
+            # Exclude noun uses of "cause/causes" and ML interpretability phrases ("drives the model/prediction")
+            sent_clean = re.sub(
+                r"\b(?:a|the|leading|major|primary|main|common|multiple|underlying|root|potential|known|various)\s+causes?\s+of\b",
+                "factor_noun",
                 sent,
                 flags=re.IGNORECASE,
-            ) and not re.search(r"\b(cannot\s+establish\s+caus|not\s+causal|correlat|associat|may\s+not\s+cause)\b", sent, flags=re.IGNORECASE):
-                # Avoid flagging the observational disclaimer itself
+            )
+            sent_clean = re.sub(
+                r"\bdrives\s+(?:the\s+)?(?:model|classifier|prediction|predictions|algorithm|score|output|SHAP)\b",
+                "influences_model_output",
+                sent_clean,
+                flags=re.IGNORECASE,
+            )
+            if re.search(
+                r"\b(directly\s+causes?|causes\s+(?!of\b)|drives\s+|proves?\s+that\s+[^.,;]{1,45}\b(?:leads?\s+to|increases?|reduces?|triggers?)|"
+                r"causally\s+(?:drives?|increases?|reduces?|regulates?)|establishes?\s+that\s+[^.,;]{1,45}\b(?:causes?|drives?|leads?\s+to))\b",
+                sent_clean,
+                flags=re.IGNORECASE,
+            ) and not re.search(r"\b(cannot\s+establish\s+caus|not\s+causal|correlat|associat|may\s+not\s+cause|can\s+cause|may\s+cause)\b", sent, flags=re.IGNORECASE):
                 if s_start <= obs_span.start_char <= s_end:
                     continue
                 span = _make_span(bundle, s_start, s_end)
@@ -338,19 +381,19 @@ def run_heuristic_audit(
                     title="Causal claim unsupported by observational study design",
                     explanation=(
                         f"The text in '{span.section or 'this section'}' uses causal language, but the study "
-                        "design is described as observational/cross-sectional without interventional validation "
+                        "design is described as observational/retrospective without interventional validation "
                         "or an explicit causal identification strategy (confounding and reverse causation remain open)."
                     ),
                     span=span,
                     related=[
                         RelatedSpan(
                             role="contradicting_evidence",
-                            note="Methods/design indicates an observational or cross-sectional design without intervention.",
+                            note="Methods/design indicates an observational or retrospective design without intervention.",
                             span=obs_span,
                         )
                     ],
                     rewrite=re.sub(
-                        r"\b(directly\s+causes?|causes?|drives?|causally\s+\w+)\b",
+                        r"\b(directly\s+causes?|causes|drives|causally\s+\w+)\b",
                         "is associated with",
                         sent,
                         flags=re.IGNORECASE,
@@ -359,97 +402,193 @@ def run_heuristic_audit(
                         "Specify a causal DAG, check negative-control outcomes/exposures, or test the putative "
                         "cause directly via randomized perturbation / longitudinal intervention."
                     ),
-                    caveat_check=f"Checked whole document ({sec or 'document'}): no interventional design found.",
+                    caveat_check=f"Checked whole document ({sec or 'document'}): no interventional design or causal disclaimer found.",
                 )
                 break
 
-    # 3. F17: Data leakage in paired code/notebooks or Methods (fit_transform before split / non-grouped split)
+    # 3. F17: Data leakage across code blocks/notebook cells OR prose-level test-set tuning
     code_blocks = list(re.finditer(r"```[\w-]*\n([\s\S]*?)```", text))
+    # Build a timeline of preprocessing and split events across ALL code cells (handles multi-cell .ipynb!)
+    first_split_pos: int | None = None
+    first_split_span: TextSpan | None = None
+    first_split_name: str = ""
+    has_group_split_anywhere = False
+    has_pipeline_anywhere = False
+    pre_split_leaks: list[tuple[int, str, TextSpan]] = []
+
     for cb in code_blocks:
         code = cb.group(1)
         code_offset = cb.start(1)
-        # 3a. Preprocessing fit_transform on full X before train_test_split / CV
-        fit_m = re.search(
-            r"^[^\n#]*\b(?:StandardScaler|MinMaxScaler|RobustScaler|SimpleImputer|PCA|SelectKBest|TfidfVectorizer)"
+        if re.search(r"\b(?:GroupKFold|StratifiedGroupKFold|GroupShuffleSplit|LeaveOneGroupOut)\b", code):
+            has_group_split_anywhere = True
+        if re.search(r"\b(?:Pipeline|make_pipeline)\s*\(", code):
+            has_pipeline_anywhere = True
+
+        for sm in re.finditer(r"\b(train_test_split|KFold|StratifiedKFold|cross_val_score)\s*\(", code):
+            abs_pos = code_offset + sm.start()
+            if first_split_pos is None or abs_pos < first_split_pos:
+                first_split_pos = abs_pos
+                first_split_name = sm.group(1)
+                le = text.find("\n", abs_pos)
+                first_split_span = _make_span(bundle, abs_pos, le if le != -1 else abs_pos + 50)
+
+        # 3a. Sklearn fit_transform on full matrix
+        for fm in re.finditer(
+            r"^[^\n#]*\b(?:StandardScaler|MinMaxScaler|RobustScaler|SimpleImputer|KNNImputer|PCA|SelectKBest|TfidfVectorizer)"
             r"\s*\([^)]*\)\.fit_transform\s*\(\s*([A-Za-z_]\w*)",
             code,
             flags=re.MULTILINE,
-        )
-        split_m = re.search(r"\b(?:train_test_split|KFold|StratifiedKFold|cross_val_score)\s*\(", code)
-        if fit_m and split_m and fit_m.start() < split_m.start():
-            # Ensure it's not inside a sklearn Pipeline
-            if not re.search(r"\b(?:Pipeline|make_pipeline)\s*\(", code[: fit_m.end()]):
-                f_start = code_offset + fit_m.start()
-                f_end = code_offset + fit_m.end()
-                s_start = code_offset + split_m.start()
-                s_end = code_offset + min(len(code), split_m.end() + 60)
-                line_end = text.find("\n", s_start)
-                if line_end != -1:
-                    s_end = line_end
-                span = _make_span(bundle, f_start, text.find("\n", f_start) if text.find("\n", f_start) != -1 else f_end)
-                split_span = _make_span(bundle, s_start, s_end)
-                related = [
-                    RelatedSpan(
-                        role="code_implementation",
-                        note="Data split occurs AFTER fit_transform on the full feature matrix.",
-                        span=split_span,
-                    )
-                ]
-                # Also link any performance claim in prose
-                perf_span = _find_first_match(bundle, r"\b(?:AUC|AUROC|accuracy|F1|R\^?2)\s*(?:of|=|:)?\s*0\.\d+|(?:\d{2,3}(?:\.\d+)?%)\s+accuracy")
-                if perf_span:
-                    related.append(
-                        RelatedSpan(
-                            role="contradicting_evidence",
-                            note="Reported out-of-sample performance metric is inflated by preprocessing leakage.",
-                            span=perf_span,
-                        )
-                    )
-                _add(
-                    mode_id="F17",
-                    severity="critical",
-                    status="verified_error",
-                    confidence=0.95,
-                    title="Preprocessing data leakage before train/test split",
-                    explanation=(
-                        "A transformer (`fit_transform`) is fitted on the full dataset before splitting into "
-                        "training and test folds, leaking test-set distribution statistics (or selected features) "
-                        "into training and inflating apparent generalization."
-                    ),
-                    span=span,
-                    related=related,
-                    rewrite=(
-                        "# Fit preprocessing inside each training fold using sklearn.pipeline.Pipeline:\n"
-                        "pipe = make_pipeline(StandardScaler(), model)\n"
-                        "scores = cross_val_score(pipe, X, y, cv=cv)"
-                    ),
-                    discriminating_test=(
-                        "Move all scaling, imputation, PCA, and feature selection inside an sklearn Pipeline "
-                        "fitted strictly on training folds, then re-evaluate held-out performance."
-                    ),
-                    caveat_check="Verified in code block: fit_transform precedes split without Pipeline.",
-                )
+        ):
+            abs_pos = code_offset + fm.start()
+            arg_var = fm.group(1).lower()
+            if "train" in arg_var:
+                continue
+            le = text.find("\n", abs_pos)
+            pre_split_leaks.append(("sklearn_fit_transform", abs_pos, _make_span(bundle, abs_pos, le if le != -1 else code_offset + fm.end())))
 
-        # 3b. Random train_test_split / KFold when grouped subjects/patients/homologs are present
-        if split_m and not re.search(r"\b(?:GroupKFold|StratifiedGroupKFold|GroupShuffleSplit|LeaveOneGroupOut)\b", code):
-            group_col = re.search(r"\b(patient_id|donor_id|subject_id|mouse_id|cluster_id|family_id|protein_family|homolog)\b", text, flags=re.IGNORECASE)
-            if group_col:
-                s_start = code_offset + split_m.start()
-                line_end = text.find("\n", s_start)
-                span = _make_span(bundle, s_start, line_end if line_end != -1 else s_start + 40)
+        # 3b. Pandas global imputation on full dataframe: df.fillna(df.mean() / median() / mode())
+        for pm in re.finditer(
+            r"^[^\n#]*\b([A-Za-z_]\w*)\.fillna\s*\(\s*[A-Za-z_]\w*\.(?:mean|median|mode)\s*\(",
+            code,
+            flags=re.MULTILINE,
+        ):
+            abs_pos = code_offset + pm.start()
+            df_var = pm.group(1).lower()
+            if "train" in df_var:
+                continue
+            le = text.find("\n", abs_pos)
+            pre_split_leaks.append(("global_fillna", abs_pos, _make_span(bundle, abs_pos, le if le != -1 else code_offset + pm.end())))
+
+        # 3c. SMOTE / ADASYN oversampling on full dataset before split
+        for om in re.finditer(
+            r"^[^\n#]*\b(?:SMOTE|ADASYN|RandomOverSampler|SMOTENC)\s*\([^)]*\)\.fit_resample\s*\(\s*([A-Za-z_]\w*)",
+            code,
+            flags=re.MULTILINE,
+        ):
+            abs_pos = code_offset + om.start()
+            arg_var = om.group(1).lower()
+            if "train" in arg_var:
+                continue
+            le = text.find("\n", abs_pos)
+            pre_split_leaks.append(("oversample_before_split", abs_pos, _make_span(bundle, abs_pos, le if le != -1 else code_offset + om.end())))
+
+    # Emit verified pre-split leakage findings across single-file or multi-cell notebooks
+    if first_split_pos is not None and first_split_span is not None:
+        reported_leak_kinds: set[str] = set()
+        for leak_kind, leak_pos, leak_span in sorted(pre_split_leaks, key=lambda x: x[1]):
+            if leak_pos >= first_split_pos or leak_kind in reported_leak_kinds:
+                continue
+            if leak_kind == "sklearn_fit_transform" and has_pipeline_anywhere:
+                continue
+            reported_leak_kinds.add(leak_kind)
+            related = [
+                RelatedSpan(
+                    role="code_implementation",
+                    note=f"Train/test split (`{first_split_name}`) occurs AFTER this whole-dataset preprocessing step.",
+                    span=first_split_span,
+                )
+            ]
+            perf_pat = r"\b(?:AUC|AUROC|accuracy|F1|R\^?2)\s*(?:of|at|=|:)?\s*(?:0\.\d+|\d{2,3}(?:\.\d+)?%)|(?:\d{2,3}(?:\.\d+)?%)\s+accuracy"
+            perf_span = None
+            for sec in bundle.sections:
+                if any(k in sec.title.lower() for k in ("abstract", "result")):
+                    m_perf = re.search(perf_pat, text[sec.start_char : sec.end_char], flags=re.IGNORECASE)
+                    if m_perf:
+                        abs_p = sec.start_char + m_perf.start()
+                        ls = text.rfind("\n", 0, abs_p) + 1
+                        le = text.find("\n", abs_p)
+                        perf_span = _make_span(bundle, ls, le if le != -1 else len(text))
+                        break
+            if perf_span is None:
+                perf_span = _find_first_match(bundle, perf_pat)
+            if perf_span and perf_span.start_char != leak_span.start_char:
+                related.append(
+                    RelatedSpan(
+                        role="contradicting_evidence",
+                        note="Reported out-of-sample performance may be inflated by pre-split preprocessing leakage.",
+                        span=perf_span,
+                    )
+                )
+            if leak_kind == "global_fillna":
+                title_msg = "Global mean/median imputation before train/test split (data leakage)"
+                expl_msg = (
+                    "Missing values are imputed using summary statistics (`mean`/`median`/`mode`) computed "
+                    "across the entire dataset BEFORE splitting into training and test sets, leaking test-set "
+                    "distribution information into training."
+                )
+                rew_msg = (
+                    "# Split first, then fit SimpleImputer strictly on X_train:\n"
+                    "X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, stratify=y)\n"
+                    "imp = SimpleImputer(strategy='mean')\n"
+                    "X_train = imp.fit_transform(X_train)\n"
+                    "X_test = imp.transform(X_test)"
+                )
+            elif leak_kind == "oversample_before_split":
+                title_msg = "Oversampling (SMOTE/ADASYN) applied before train/test split"
+                expl_msg = (
+                    "Synthetic oversampling is fitted on the full dataset before splitting, creating near-duplicate "
+                    "synthetic minority examples that span both training and test sets."
+                )
+                rew_msg = "# Apply SMOTE/ADASYN strictly inside training folds (e.g. imblearn.pipeline.make_pipeline)."
+            else:
+                title_msg = "Preprocessing data leakage before train/test split"
+                expl_msg = (
+                    "A transformer (`fit_transform`) is fitted on the full dataset before splitting into "
+                    "training and test folds, leaking test-set distribution statistics (or selected features) "
+                    "into training and inflating apparent generalization."
+                )
+                rew_msg = (
+                    "# Fit preprocessing inside each training fold using sklearn.pipeline.Pipeline:\n"
+                    "pipe = make_pipeline(StandardScaler(), model)\n"
+                    "scores = cross_val_score(pipe, X, y, cv=cv)"
+                )
+            _add(
+                mode_id="F17",
+                severity="critical",
+                status="verified_error",
+                confidence=0.94,
+                title=title_msg,
+                explanation=expl_msg,
+                span=leak_span,
+                related=related,
+                rewrite=rew_msg,
+                discriminating_test=(
+                    "Move all imputation, scaling, oversampling, PCA, and feature selection inside an sklearn/imblearn "
+                    "Pipeline fitted strictly on training folds, then re-evaluate held-out performance."
+                ),
+                caveat_check="Verified across code execution order: preprocessing precedes split without Pipeline.",
+            )
+
+        # 3d. Random split ignoring grouped units — require evidence of repeated/clustered observations per unit
+        if not has_group_split_anywhere:
+            group_col = re.search(
+                r"\b(patient_id|donor_id|subject_id|mouse_id|cluster_id|family_id|protein_family|homolog)\b",
+                text,
+                flags=re.IGNORECASE,
+            )
+            has_repeated_units = bool(
+                re.search(
+                    r"(?:\b(?:cells|nuclei|segments|images|patches|slices|samples|recordings|visits|rows)\s+"
+                    r"(?:from|across|per)\s+(?:\d+\s+)?(?:patients?|donors?|subjects?|mice|animals|individuals)\b|"
+                    r"\b(?:multiple|repeated)\s+(?:samples|cells|visits|measurements|images|observations)\s+(?:per|from)\s+(?:the\s+same\s+)?(?:patient|donor|subject|mouse)\b|"
+                    r"\b(?:homolog(?:s|ous)?|protein_family|family_id|cluster_id)\b)",
+                    lower,
+                )
+            )
+            if group_col and has_repeated_units:
                 g_span = _find_first_match(bundle, r"\b(patient_id|donor_id|subject_id|mouse_id|cluster_id|family_id|protein_family|homolog)\b")
                 _add(
                     mode_id="F17",
                     severity="critical",
                     status="likely_issue",
-                    confidence=0.84,
+                    confidence=0.86,
                     title="Random split ignores grouped/correlated biological units",
                     explanation=(
-                        f"The code uses a random split (`{split_m.group(0).rstrip('(')}`), while the document "
-                        f"references grouped biological units (`{group_col.group(0)}`). Observations from the "
-                        "same subject, donor, or homologous family can appear in both train and test sets."
+                        f"The code uses a random split (`{first_split_name}`), while the document indicates "
+                        f"repeated or clustered observations per biological unit (`{group_col.group(0)}`). "
+                        "Observations from the same subject, donor, or homologous family can leak across train and test sets."
                     ),
-                    span=span,
+                    span=first_split_span,
                     related=[
                         RelatedSpan(
                             role="missing_context",
@@ -464,8 +603,48 @@ def run_heuristic_audit(
                         "Re-run evaluation with StratifiedGroupKFold (or homology-clustered splits) and compare "
                         "against the random-split score to quantify leakage."
                     ),
-                    caveat_check="No GroupKFold / GroupShuffleSplit found in code.",
+                    caveat_check="Verified repeated/clustered biological units present and no GroupKFold/GroupShuffleSplit used.",
                 )
+
+    # 3e. Prose-level test-set tuning / hyperparameter or split-ratio selection on the test set (F17/F16)
+    has_nested_or_val = bool(
+        re.search(
+            r"\b(nested\s+cross-?validation|separate\s+validation\s+set|external\s+validation\s+(?:set|cohort)|"
+            r"validation\s+set\s+(?:was|were)\s+used\s+(?:for|to)\s+(?:tune|select)|within\s+the\s+training\s+set)\b",
+            lower,
+        )
+    )
+    if not has_nested_or_val and not is_meta_stats_paper:
+        test_tune_span = _find_first_match(
+            bundle,
+            r"(?:(?:parameter|value\s+of)\s+\w+\s+(?:was|were)\s+varied[^.\n]{0,80}(?:best|highest)\s+testing\s+accuracy|"
+            r"for\s+k\s*=\s*\d+,?\s+the\s+testing\s+accuracy\s+is\s+the\s+highest|"
+            r"different\s+proportion\s+of\s+test\s+samples[^.\n]{0,100}(?:best|highest)\s+(?:testing\s+)?accuracy|"
+            r"(?:best|highest)\s+testing\s+accuracy[^.\n]{0,80}when\s+\d+%\s+(?:of\s+)?(?:the\s+total\s+)?samples\s+are\s+used\s+for\s+testing)",
+        )
+        if test_tune_span:
+            _add(
+                mode_id="F17",
+                severity="critical",
+                status="verified_error",
+                confidence=0.89,
+                title="Model selection / hyperparameter or split tuning performed directly on the test set",
+                explanation=(
+                    "Hyperparameters, feature counts, CV fold count (k), or the train/test split ratio appear to be "
+                    "selected by maximizing performance on the test set itself without a separate nested validation "
+                    "split or untouched external test cohort. This leaks test-set information into model selection."
+                ),
+                span=test_tune_span,
+                rewrite=(
+                    "All hyperparameters, feature subsets, and preprocessing choices should be tuned strictly inside "
+                    "nested cross-validation (or a dedicated validation split), and the held-out test set evaluated once."
+                ),
+                discriminating_test=(
+                    "Lock model selection inside nested CV on the training split and evaluate the final locked pipeline "
+                    "once on an untouched external or held-out test set."
+                ),
+                caveat_check="No nested CV or untouched external validation set detected for these tuning comparisons.",
+            )
 
     # 4. F13: Pseudoreplication (nested sub-replicates analyzed with flat tests without mixed model)
     has_mixed_model = bool(

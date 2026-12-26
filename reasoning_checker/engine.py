@@ -61,15 +61,24 @@ Return a JSON object matching this exact schema:
 }"""
 
 _STAGE2_SYSTEM = """You are Stage 2 (Layered Scientific Reasoning Audit) of a "Grammarly for Science & Reasoning" tool.
-You are auditing a scientific document (which may include paired analysis code) using the FAILURE_MODES.md catalog (F01-F41).
+You are auditing a scientific document (which may include paired analysis code or Jupyter notebooks) using the FAILURE_MODES.md catalog (F01-F41).
 
-Core scientific principles:
-1. Cross-section checking is your superpower: compare Abstract/Discussion claims directly against Methods, Results, Figures, and paired Code.
-2. Separate Verification (prevent false positives / overstated claims) from Discovery (prevent false negatives / premature dismissal, OFAT dogma, false dichotomies, assumed trade-offs) and Structural/Aggregation issues.
-3. Do NOT invent errors when the text is careful and well-reasoned! If the document already includes proper equivalence bounds, mixed-effects models, matched nulls, grouped CV splits, or careful associative phrasing, return an empty or minimal findings list.
-4. Every finding MUST include:
+Core scientific principles (calibrated on real published papers):
+1. Cross-section & cross-cell checking is your superpower: compare Abstract/Discussion claims directly against Methods, Results, Figures, and paired Code across ALL notebook cells in execution order.
+2. Check specifically for subtle real-world flaws:
+   - Global imputation (`df.fillna(df.mean())`), scaling (`StandardScaler`), oversampling (`SMOTE`/`ADASYN`), or feature selection occurring in an earlier notebook cell BEFORE `train_test_split` / CV (`F17`).
+   - Test-set tuning: varying hyperparameters, feature counts, CV fold `k`, or test split ratios directly to maximize reported test accuracy (`F17`/`F16`).
+   - Code-vs-Methods discrepancies (e.g., paper states a feature was excluded or a split was stratified, while paired code does the opposite).
+   - Non-significant results declared as "does not affect" / "unchanged" when study power only covers large effects and no equivalence test (TOST/ROPE) was run (`F09`).
+3. Separate Verification (prevent false positives / overstated claims) from Discovery (prevent false negatives / premature dismissal, OFAT dogma, false dichotomies, assumed trade-offs) and Structural/Aggregation issues.
+4. Avoid real-paper false positives:
+   - Do NOT flag textbook background statements in Introduction/Background (or noun phrases like "leading cause of death" / "multiple causes of disease") as the authors' own observational causal overclaims.
+   - Do NOT flag meta-science, statistics primers, or methodology papers merely because they quote or critique examples of pseudoreplication or p-value misuse.
+   - Do NOT flag a `Patient_ID` column for grouped-split leakage unless multiple rows/cells/visits exist per patient (1 row per patient is independent across patients).
+   - If the document already includes proper equivalence bounds (TOST), mixed-effects models, matched nulls, train-only preprocessing + external validation, or explicit causal disclaimers, return an empty or minimal findings list.
+5. Every finding MUST include:
    - An EXACT verbatim substring `flagged_quote` copied character-for-character from the document so it can be highlighted inline.
-   - Optional `related_spans`: exact verbatim quotes from OTHER sections (e.g., Methods, Results, Code) that contradict or contextualize the flagged quote!
+   - Optional `related_spans`: exact verbatim quotes from OTHER sections or code cells that contradict or contextualize the flagged quote!
    - A concise, concrete `suggested_rewrite` when an in-place wording correction improves accuracy, AND/OR a `discriminating_test` when a methodological fix/control/experiment is required.
 
 Return ONLY a JSON object with this schema:
@@ -103,8 +112,8 @@ _STAGE3_SYSTEM = """You are Stage 3 (Adversarial Precision Filter) of a scientif
 Your job is to prevent false alarms and keep the tool trustworthy and pleasant to use.
 
 For each candidate finding:
-1. Verify whether the author ALREADY addressed, qualified, or mitigated the concern elsewhere in the document (e.g. in Limitations, Methods, a later paragraph, or code).
-2. Drop any finding that is pedantic, misreads the text, invents a problem not present in the document, or duplicates another finding.
+1. Verify whether the author ALREADY addressed, qualified, or mitigated the concern elsewhere in the document (e.g. in Limitations, Methods, TOST equivalence tests, linear mixed models, external validation, or explicit causal disclaimers).
+2. Drop any finding that flags Introduction background facts, noun uses of "cause", meta-science/tutorial discussions of fallacies, 1-row-per-patient ID columns mistaken for repeated measures, or duplicates.
 3. Keep genuine Verification errors, Structural/Code flaws, and high-value Discovery opportunities, adjusting `confidence`, `severity`, and `status` honestly.
 4. For every kept finding, record a short `caveat_check` explaining what you verified in the rest of the document.
 

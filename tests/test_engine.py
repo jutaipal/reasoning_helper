@@ -186,3 +186,53 @@ def test_heuristic_benchmark_zero_false_positives_on_clean_controls() -> None:
 def test_check_text_convenience_function() -> None:
     res = check_text("We tested 40 genes and 3 had p < 0.05.")
     assert any(f.failure_mode_id == "F16" for f in res.findings)
+
+
+def test_real_paper_calibration_invariants() -> None:
+    # 1. Cross-cell notebook global mean imputation leakage
+    nb_like = (
+        "# Clinical Classifier\n## Results\nOur model achieved accuracy at 96%.\n"
+        "## Cell 1 (Code - python)\n```python\ndf.fillna(df.mean(), inplace=True)\n```\n"
+        "## Cell 2 (Code - python)\n```python\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2)\n```\n"
+    )
+    res_nb = check_text(nb_like)
+    f17s = [f for f in res_nb.findings if f.failure_mode_id == "F17"]
+    assert len(f17s) == 1
+    assert "imputation" in f17s[0].title.lower()
+    assert any(rs.span.section and "Cell 2" in rs.span.section for rs in f17s[0].related_spans)
+
+    # 2. 1-row-per-subject ID column without repeated measures should NOT trigger grouped-split FP
+    one_row_per_patient = (
+        "# Tabular Cohort\n## Methods\nWe included 500 subjects (one record per subject with Patient_ID).\n"
+        "```python\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2)\n```\n"
+    )
+    res_tab = check_text(one_row_per_patient)
+    assert not any(f.failure_mode_id == "F17" for f in res_tab.findings)
+
+    # 3. Intro noun "cause/causes" and SHAP "drives the model" must NOT trigger F15 false positives
+    intro_and_shap = (
+        "# Diagnostic Model\n## Introduction\nCondition Z is a leading cause of mortality, and given the multiple causes of disease, biomarkers are needed.\n"
+        "## Methods\nThis retrospective study analyzed 500 patients.\n"
+        "## Model interpretability\nHigh biomarker values yielded positive SHAP values, suggesting this drives the model toward a positive classification.\n"
+    )
+    res_fp = check_text(intro_and_shap)
+    assert not any(f.failure_mode_id == "F15" for f in res_fp.findings)
+
+    # 4. Prose-level test-set hyperparameter tuning triggers F17
+    test_tune = (
+        "# ML Diagnosis\n## Results\nThe linear kernel parameter c was varied and the best testing accuracy was found at c = 1.0.\n"
+    )
+    res_tune = check_text(test_tune)
+    assert any(f.failure_mode_id == "F17" for f in res_tune.findings)
+
+    # 5. F09 anchors strictly to p > 0.05 (never p < 0.05) and links power calculation
+    f09_doc = (
+        "# Synthetic Morphology Study\n## Statistics\nWe powered the study to detect a difference of 30% in arbor complexity.\n"
+        "## Results\nInteraction was significant (p = 0.0002), while total length was p = 0.5440. "
+        "Loss of GeneX does not affect arbor complexity in Region B.\n"
+    )
+    res_f09 = check_text(f09_doc)
+    f09s = [f for f in res_f09.findings if f.failure_mode_id == "F09"]
+    assert len(f09s) == 1
+    assert any("0.5440" in rs.span.quote for rs in f09s[0].related_spans)
+    assert any("30%" in rs.span.quote for rs in f09s[0].related_spans)
