@@ -19,3 +19,11 @@
 - **Commit:** `d8ec9a928be2613871216aacf26eb4abc588015f`
 
 > also, can you try to solve the feature injection overhead from information theoretical perspective. We are modifying something we do not understand. this must come at a cost similar to the power stuff on theory of power branch
+
+### 4. 2026-12-26T09:34:39-08:00 & 2026-12-26T09:46:44-08:00
+- **Research branch:** `research/feature-injection-overhead`
+- **Commit:** `30072d548edc76cd3428fe8dbe56ebc9d37e0067`
+
+> but should this be on self-abstracting-networks, or is reasoning helper the right repo? also, can you comment on why the problem stated in SAR is hard? why has it not been solved?
+
+> yes, split the repos as you correctly identified. regarding the discussion, you say basically that features first works. and end to end does. but nothing else is for certain, or is only in particular cases? there must be else, probably general, where point 1 is converted to differentiable via some means.
