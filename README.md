@@ -88,8 +88,6 @@ When an $X$-dimensional system has a compressible predictive solution of strictl
 
 Start with [AGENTS.md](AGENTS.md). Retrieve [CHECKLIST.md](CHECKLIST.md), [FAILURE_MODES.md](FAILURE_MODES.md), or [PRINCIPLES_OF_HOW.md](PRINCIPLES_OF_HOW.md) when relevant rather than loading all notes routinely. See [THEORY_OF_EXPERIMENTAL_SCIENCE.md](THEORY_OF_EXPERIMENTAL_SCIENCE.md) and [TRADEOFFS.md](TRADEOFFS.md) for formalised mathematical work, and [REFERENCES.md](REFERENCES.md) for annotated literature on human and AI reasoning and further reading.
 
-**Campaign hierarchy:** This repository serves as the shared reasoning and experimental-science doctrine under the directing campaign plan [`jutaipal/solving-biology`](https://github.com/jutaipal/solving-biology), alongside empirical modelling and structural benchmarks in [`jutaipal/self-abstracting-networks`](https://github.com/jutaipal/self-abstracting-networks) and [`jutaipal/TFin3D`](https://github.com/jutaipal/TFin3D).
-
 ## Research programme
 
 Compare heuristic-only, conventional review and layered reasoning under matched computational budgets. Use unseen, semantically varied scientific problems, including rare valid mechanisms, tempting false hypotheses, and noise-only inputs. Measure discovery recall, false acceptance, false rejection, abstention, time, tokens, total compute and undetected errors. Record failures by layer and test ablations. Avoid treating agreement between agents as ground truth.

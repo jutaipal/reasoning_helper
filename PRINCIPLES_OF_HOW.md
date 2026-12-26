@@ -29,7 +29,8 @@ Everything about **practical execution** is left in the fog so a stronger future
 - **Model families and representations:** neural architectures (CNNs, transformers, state-space models, graph networks), Hasse lattices, wake–sleep schemes, symbolic/hybrid models, or paradigms not yet invented.
 - **Training and search tactics:** optimisers, loss schedules, regularisation, reversible graph edits, temporary expansion, evidence-vs-execution separation, and ranking heuristics.
 - **Assay physics and laboratory protocols:** instruments, chemistries, sequencing modalities, library designs, and cohort sizes.
-- **Problem decompositions and ontologies:** specific layer cuts (such as `L1`–`L7`) or intermediate state vocabularies whenever a future executor proves a better decomposition prospectively on provenance-clean held-out splits (F43).
+- **Problem decompositions and ontologies:** specific layer cuts or intermediate state vocabularies whenever a future executor proves a better decomposition prospectively on provenance-clean held-out splits (F43).
+- **Downstream campaigns and implementations:** from a theory repository's perspective, concrete domain repositories and their prototypes lie in the fog and remain decoupled.
 
 ---
 
