@@ -1,10 +1,12 @@
 # Theoretically Sound Principles of "How" (and Released Discretion)
 
-Command by intent (Moltke, 1871) withholds method so a better-informed future executor can adapt to incomplete information about execution-time conditions and future tools—the *fog* of present and future capability (Clausewitz, 1832).[^moltke] Deliberately withholding method is **released discretion**, not fog. Only **mathematical and information-theoretic theorems** belong in instructions about *how*; **all practical execution is released**.
+Delegation by intent—formulated in operational strategy by Moltke (1871)—withholds method so a better-informed future executor can adapt to incomplete information about execution-time conditions and future tools (an analogue of what Clausewitz, 1832, called *fog*).[^moltke] Deliberately withholding method is **released discretion**, not incomplete information. Only **mathematical and information-theoretic theorems** belong in instructions about *how*; **all practical execution is released**.
 
 This document separates:
-1. **Theoretical invariants of "how"** — theorems from information theory, convex/concave geometry, approximation theory, and experimental design, each stated with the exact assumptions under which it holds.
+1. **Theoretical invariants of "how"** — theorems from information theory, convex/concave geometry, approximation theory, probability, and experimental design, each stated with the exact assumptions under which it holds.
 2. **Released discretion (practice)** — every algorithmic, architectural, training, and laboratory instantiation, explicitly delegated to future executors.
+3. **Capability-shift triggers** — observable conditions under which a regime-dependent strategy lapses back to released discretion.
+4. **Non-adaptive unknown vs. adaptive responder** — where the strategic analogy holds and where it diverges in science.
 
 See [THEORY_OF_EXPERIMENTAL_SCIENCE.md](THEORY_OF_EXPERIMENTAL_SCIENCE.md) for the Lean 4–verified proofs (`OptimalActiveLearning.lean`) and [FAILURE_MODES.md](FAILURE_MODES.md) for evaluation and inference failure modes.
 
@@ -25,13 +27,13 @@ See [THEORY_OF_EXPERIMENTAL_SCIENCE.md](THEORY_OF_EXPERIMENTAL_SCIENCE.md) for t
 
 ## Part 2: Released discretion (practice)
 
-Every practical execution choice is **explicitly released** so a stronger future executor is never constrained by today's tactics:
+Every practical execution choice is **explicitly released** so a stronger future executor is never constrained by today's implementation choices:
 
 - **Model families and representations:** neural architectures (CNNs, transformers, state-space models, graph networks), Hasse lattices, wake–sleep schemes, symbolic/hybrid models, or paradigms not yet invented.
-- **Training and search tactics:** optimisers, loss schedules, regularisation, reversible graph edits, temporary expansion, evidence-vs-execution separation, and ranking heuristics.
+- **Training and search methods:** optimisers, loss schedules, regularisation, reversible graph edits, temporary expansion, evidence-vs-execution separation, and ranking heuristics.
 - **Assay physics and laboratory protocols:** instruments, chemistries, sequencing modalities, library designs, and cohort sizes.
 - **Problem decompositions and ontologies:** specific layer cuts or intermediate state vocabularies whenever a future executor proves a better decomposition prospectively on provenance-clean held-out splits (F43; cf. near-decomposability and timescale separation in Simon, 1962).
-- **Downstream campaigns and implementations:** from a theory repository's perspective, concrete domain repositories and their prototypes are outside scope and remain decoupled.
+- **Downstream projects and implementations:** from a theory repository's perspective, concrete domain repositories and their prototypes are outside scope and remain decoupled.
 
 ---
 
@@ -42,10 +44,23 @@ Strategy forms derived from Part 1 (such as wide synchronous batching from H5) a
 1. **Cost-ratio shift ($\alpha/\beta$):** Measured turnaround cost per cycle divided by marginal cost per parallel unit changes by $\ge 1$ order of magnitude from the fitted cost table, or the implied optimal cycle count $R^* = \ln N / \ln(w^* + 1)$ crosses from the few-wide-cycles regime into multi-cycle streaming.
 2. **Asynchronous / continuous readout:** Turnaround time overlaps with unit execution so decisions update continuously without waiting for a synchronous batch boundary (violating discrete-cycle $\alpha R$).
 3. **Compute-for-assay substitution:** A computational or physical model prospectively shrinks the residual hypothesis space on provenance-clean held-out splits to $N_{\text{eff}} \ll N$, in which case the cycle–budget law must be re-solved on $N_{\text{eff}}$ rather than $N$.
-4. **Non-destructive state readout:** Previously destructive state variables become measurable repeatedly on the same living unit, invalidating fog-limited caps established under destructive assays.
-5. **Context and reasoning cost collapse (recursive application to command itself):** Limiting a lower-level operator to "only one level up" is itself a bandwidth-limited heuristic (Moltke, 1871), not a permanent discrete rule. How much of the broader frame a practical operator should hold is a continuous tradeoff between **marginal context/reasoning cost** and **intent decay across delegation hops**. As intelligence and context costs fall, practical operators can and should hold the broader frame (up to top-level purpose) directly—compact briefings exist to *lower* the cost of loading that frame, not to restrict access to it.
+4. **Non-destructive state readout:** Previously destructive state variables become measurable repeatedly on the same living unit, invalidating observability caps established under destructive assays.
+5. **Context and reasoning cost collapse (recursive application to delegation itself):** Limiting a lower-level operator to "only one level up" is itself a bandwidth-limited heuristic (Moltke, 1871), not a permanent discrete rule. How much of the broader frame a practical operator should hold is a continuous tradeoff between **marginal context/reasoning cost** and **intent decay across delegation hops**. As intelligence and context costs fall, practical operators can and should hold the broader frame (up to top-level purpose) directly—compact briefings exist to *lower* the cost of loading that frame, not to restrict access to it.
 
 Whenever a trigger fires, verify the replacement strategy against standard statistical validity (provenance-clean splits, matched nulls, utility floor + reproducibility ceiling, and coverage reporting; see [FAILURE_MODES.md](FAILURE_MODES.md), including F42; Goodhart, 1975; Strathern, 1997).
+
+---
+
+## Part 4: Non-adaptive unknown vs. adaptive responder
+
+Delegation by intent originates in military strategy (Moltke, 1871; Clausewitz, 1832), where an opponent actively counter-manoeuvres. In scientific inquiry, the nature of the unknown splits into two mathematically distinct regimes:
+
+| Regime | Formal model | What stays valid | Optimal decision principle | Biological / AI examples |
+|---|---|---|---|---|
+| **Non-adaptive unknown** | Statistical decision problem / "game against Nature" (Wald, 1950) | Measurements accumulate monotonically; a resolved mechanism does not evade future observation (though the undiscovered residual still shifts by our own depletion, H6). | Expected-value / Bayesian information gain; randomisation removes confounding (Fisher, 1935) rather than concealing intent. | Protein folding, TF–DNA biophysics, cis-regulatory biochemistry, static genomes. |
+| **Adaptive responder** (Socratic daemon / adversary) | Strategic game (von Neumann & Morgenstern, 1944; Lucas, 1976) | Deployment changes the target distribution: validated predictors or interventions lose validity *because* they were applied. | Minimax / worst-case robustness, mixed or multi-axis interventions, and continuous re-estimation on the responder's adaptation timescale. | Evolving biology (antimicrobial resistance, tumour evolution, immune escape) and **evaluation against strong optimisers** that probe every loophole in a proxy objective (F20, F42). |
+
+Distinguishing the two prevents both errors: treating static biochemistry as adversarial over-complicates experimental design, whereas treating evolving biology or proxy-optimising agents as stationary leads to silent invalidation after deployment.
 
 ---
 
@@ -60,11 +75,14 @@ Whenever a trigger fires, verify the replacement strategy against standard stati
 - Goodhart, C. A. E. (1975). Problems of monetary management: The U.K. experience. *Papers in Monetary Economics*, Reserve Bank of Australia, Vol. 1.
 - Jensen, J. L. W. V. (1906). Sur les fonctions convexes et les inégalités entre les valeurs moyennes. *Acta Mathematica*, 30(1), 175–193.
 - Kaplan, A. (1964). *The Conduct of Inquiry: Methodology for Behavioral Science*. Chandler Publishing.
+- Lucas, R. E. (1976). Econometric policy evaluation: A critique. *Carnegie-Rochester Conference Series on Public Policy*, 1, 19–46.
 - Mangel, M., & Samaniego, F. J. (1984). Abraham Wald's work on aircraft survivability. *Journal of the American Statistical Association*, 79(386), 259–263. (Reviewing Wald, A., 1943, Statistical Research Group, Columbia University.)
 - Moltke, H. von (1871). *Über Strategie* (*On Strategy*), in *Militärische Werke*, Vol. II, Part 2, pp. 287–293. English translation in Hughes, D. J. (Ed.) (1993), *Moltke on the Art of War: Selected Writings*, Presidio Press.
 - Shannon, C. E. (1948). A mathematical theory of communication. *Bell System Technical Journal*, 27(3), 379–423; 27(4), 623–656.
 - Simon, H. A. (1962). The architecture of complexity. *Proceedings of the American Philosophical Society*, 106(6), 467–482.
 - Strathern, M. (1997). 'Improving ratings': Audit in the British University system. *European Review*, 5(3), 305–321.
 - Sutton, R. S. (2019). *The Bitter Lesson*. http://www.incompleteideas.net/IncIdeas/BitterLesson.html
+- von Neumann, J., & Morgenstern, O. (1944). *Theory of Games and Economic Behavior*. Princeton University Press.
+- Wald, A. (1950). *Statistical Decision Functions*. Wiley.
 
-[^moltke]: Moltke (1871): *"No plan of operations extends with any certainty beyond the first encounter with the enemy's main force"* (translation in Hughes, 1993).
+[^moltke]: Moltke (1871) observed that detailed plans do not survive first contact with unexpected conditions (*"No plan of operations extends with any certainty beyond the first encounter with the enemy's main force"*; translation in Hughes, 1993).
