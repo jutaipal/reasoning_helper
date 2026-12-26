@@ -251,4 +251,138 @@ theorem calibration_raises_effective_cycle_cost
   have hpos : 0 < beta * a := Nat.mul_pos hbeta ha
   exact ⟨Nat.lt_add_of_pos_right hpos, by simpa using hpos⟩
 
+/-!
+## 5. H2c: Model-Bias RCT Regime (Targeted Randomised Intervention)
+
+When a model carries unquantified systematic bias `bias_sq` on a high-stakes
+contrast, a model-free randomised intervention (RCT) with zero systematic bias
+and sampling variance `var_rct` strictly beats the model whenever
+`var_rct < bias_sq + var_model` — even when `var_rct > var_model` (i.e., even
+when the RCT is less sample-efficient per unit than the model).
+-/
+
+/-- H2c (model-bias RCT regime):
+    A high-stakes contrast has model MSE = `mse_model_hi` (which includes
+    unquantified systematic bias) and unbiased RCT MSE = `mse_rct_hi < mse_model_hi`,
+    while redirecting effort raises low-stakes MSE from `mse_base_lo` to `mse_rct_lo`.
+    When `u_hi * (mse_model_hi - mse_rct_hi) > u_lo * (mse_rct_lo - mse_base_lo)`,
+    the targeted RCT strictly reduces total weighted decision loss even when
+    it is globally inefficient (`mse_rct_lo > mse_base_lo`). -/
+theorem rct_reduces_weighted_decision_loss
+    (u_hi u_lo mse_model_hi mse_rct_hi mse_base_lo mse_rct_lo : Nat)
+    (h_hi_better : mse_rct_hi < mse_model_hi)
+    (h_lo_worse : mse_base_lo ≤ mse_rct_lo)
+    (h_stakes : u_lo * (mse_rct_lo - mse_base_lo) < u_hi * (mse_model_hi - mse_rct_hi)) :
+    u_hi * mse_rct_hi + u_lo * mse_rct_lo < u_hi * mse_model_hi + u_lo * mse_base_lo := by
+  have h1 : u_hi * (mse_model_hi - mse_rct_hi) + u_hi * mse_rct_hi = u_hi * mse_model_hi := by
+    rw [← Nat.mul_add, Nat.sub_add_cancel (Nat.le_of_lt h_hi_better)]
+  have h2 : u_lo * (mse_rct_lo - mse_base_lo) + u_lo * mse_base_lo = u_lo * mse_rct_lo := by
+    rw [← Nat.mul_add, Nat.sub_add_cancel h_lo_worse]
+  omega
+
+/-!
+## 6. H4c: Approximation-Theory Support Exclusion (Irreducible Error Floor)
+
+If a hypothesis class `H` excludes the true generating function `f_star` on
+at least one positively weighted point, then every hypothesis `h ∈ H` incurs
+strictly positive weighted squared loss, whereas `f_star` has zero loss.
+-/
+
+def weightedSqLoss : List (Nat × Int × Int) → Nat
+  | [] => 0
+  | (w, y, yhat) :: rest => w * (y - yhat).natAbs * (y - yhat).natAbs + weightedSqLoss rest
+
+theorem weightedSqLoss_zero_for_truth (xs : List (Nat × Int)) :
+    weightedSqLoss (xs.map fun (w, y) => (w, y, y)) = 0 := by
+  induction xs with
+  | nil => rfl
+  | cons p rest ih =>
+    rcases p with ⟨w, y⟩
+    simp [weightedSqLoss, ih]
+
+theorem weightedSqLoss_pos_of_mem_mismatch
+    (rows : List (Nat × Int × Int))
+    (w : Nat) (y yhat : Int)
+    (hmem : (w, y, yhat) ∈ rows)
+    (hw : 0 < w) (hne : y ≠ yhat) :
+    0 < weightedSqLoss rows := by
+  induction rows with
+  | nil => cases hmem
+  | cons r rest ih =>
+    rcases r with ⟨wr, yr, yhr⟩
+    simp only [weightedSqLoss]
+    rcases List.mem_cons.mp hmem with heq | hrest
+    · cases heq
+      have hdiff : 0 < (y - yhat).natAbs := by
+        have hsub : y - yhat ≠ 0 := by omega
+        exact Int.natAbs_pos.mpr hsub
+      have hterm : 0 < w * (y - yhat).natAbs * (y - yhat).natAbs :=
+        Nat.mul_pos (Nat.mul_pos hw hdiff) hdiff
+      omega
+    · have hrest_pos := ih hrest
+      omega
+
+theorem support_exclusion_irreducible_floor
+    (xs : List (Nat × Int))
+    (H : (Nat → Int) → Prop)
+    (f_star : Nat → Int)
+    (h_excluded : ∀ h, H h → ∃ p ∈ xs, 0 < p.1 ∧ f_star p.1 ≠ h p.1) :
+    ∀ h, H h →
+      0 < weightedSqLoss (xs.map fun (w, _) => (w, f_star w, h w)) := by
+  intro h hh
+  rcases h_excluded h hh with ⟨⟨w, y⟩, hmem, hw, hne⟩
+  apply weightedSqLoss_pos_of_mem_mismatch _ w (f_star w) (h w) _ hw hne
+  exact List.mem_map.mpr ⟨(w, y), hmem, rfl⟩
+
+/-!
+## 7. H7a & H7b: Answer-Question Imbalance and Scope Signal Energy
+
+(a) In a compressed system with `k < n` latent binary answers, the latent
+    state space has strictly smaller cardinality (`2^k < 2^n`) than the space
+    of `n` independent binary questions (`n - k > 0` questions are redundant).
+(b) At matched per-question signal variance `v > 0` without cancellation,
+    aggregate signal energy `g * v` is strictly increasing in scope `g`.
+-/
+
+theorem two_pow_lt_two_pow {k n : Nat} (h : k < n) : 2 ^ k < 2 ^ n := by
+  induction h with
+  | refl =>
+    have hpos : 0 < 2 ^ k := pos_pow (by decide) k
+    have : 2 ^ (k + 1) = 2 ^ k * 2 := Nat.pow_succ 2 k
+    omega
+  | @step m _ ih =>
+    have hpos : 0 < 2 ^ m := pos_pow (by decide) m
+    have hsucc : 2 ^ (m + 1) = 2 ^ m * 2 := Nat.pow_succ 2 m
+    omega
+
+/-- H7a (cardinality / answer-question imbalance):
+    When `k < n`, `2^k < 2^n`, so `k` binary answers cannot surjectively
+    span `n` independent binary questions. -/
+theorem compressed_answers_cannot_span_n_questions
+    (k n : Nat) (h : k < n) :
+    2 ^ k < 2 ^ n ∧ 0 < n - k := by
+  exact ⟨two_pow_lt_two_pow h, Nat.sub_pos_of_lt h⟩
+
+/-- H7b (positive scope visibility ceteris paribus):
+    At matched per-question signal variance `v > 0` without cancellation,
+    higher scope `g1 > g2` strictly increases aggregate signal energy. -/
+theorem higher_scope_higher_signal_energy
+    (g1 g2 v : Nat) (hg : g2 < g1) (hv : 0 < v) :
+    g2 * v < g1 * v :=
+  Nat.mul_lt_mul_of_pos_right hg hv
+
+/-!
+## 8. H8: Epistasis as Dimensionality
+
+Specific higher-order epistatic interactions (`s > 0` independent terms)
+strictly expand effective dimensionality from `k` to `k + s`, whereas a global
+nonlinearity adding `c < s` parameters has strictly lower effective dimension.
+-/
+
+theorem epistasis_expands_effective_dimension
+    (k s c : Nat) (hcs : c < s) :
+    k < k + s ∧ k + c < k + s := by
+  omega
+
 end PrinciplesOfHow
+
