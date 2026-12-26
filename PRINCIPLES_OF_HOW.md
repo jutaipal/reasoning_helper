@@ -36,12 +36,13 @@ Every practical execution choice is **explicitly released** so a stronger future
 
 ## Part 3: Capability-shift rule (with observable recognition conditions)
 
-A theoretical regime in Part 1 stops applying—and the executor should re-derive the strategy from the inherited *Why*—when any of the following **observable triggers** fires:
+Strategy forms derived from Part 1 (such as wide synchronous batching from H5) are **conditionally fixed** only while their assumptions hold, and automatically revert to released discretion when any of the following **observable triggers** fires:
 
 1. **Cost-ratio shift ($\alpha/\beta$):** Measured turnaround cost per cycle divided by marginal cost per parallel unit changes by $\ge 1$ order of magnitude from the fitted cost table, or the implied optimal cycle count $R^* = \ln N / \ln(w^* + 1)$ crosses from the few-wide-cycles regime into multi-cycle streaming.
 2. **Asynchronous / continuous readout:** Turnaround time overlaps with unit execution so decisions update continuously without waiting for a synchronous batch boundary (violating discrete-cycle $\alpha R$).
 3. **Compute-for-assay substitution:** A computational or physical model prospectively shrinks the residual hypothesis space on provenance-clean held-out splits to $N_{\text{eff}} \ll N$, in which case the cycle–budget law must be re-solved on $N_{\text{eff}}$ rather than $N$.
 4. **Non-destructive state readout:** Previously destructive state variables become measurable repeatedly on the same living unit, invalidating fog-limited caps established under destructive assays.
+5. **Context and reasoning cost collapse (recursive application to command itself):** Limiting a lower-level operator to "only one level up" is itself a bandwidth-limited heuristic (Moltke, 1871), not a permanent discrete rule. How much of the broader frame a practical operator should hold is a continuous tradeoff between **marginal context/reasoning cost** and **intent decay across delegation hops**. As intelligence and context costs fall, practical operators can and should hold the broader frame (up to top-level purpose) directly—compact briefings exist to *lower* the cost of loading that frame, not to restrict access to it.
 
 Whenever a trigger fires, verify the replacement strategy against standard statistical validity (provenance-clean splits, matched nulls, utility floor + reproducibility ceiling, and coverage reporting; see [FAILURE_MODES.md](FAILURE_MODES.md), including F42; Goodhart, 1975; Strathern, 1997).
 
