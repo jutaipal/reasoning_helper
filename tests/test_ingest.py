@@ -95,3 +95,16 @@ def test_long_document_chunking() -> None:
     assert len(chunks) >= 3
     assert chunks[0][0] == 0
     assert chunks[-1][1] == len(bundle.text)
+
+
+def test_span_anchoring_unicode_and_ellipsis_fallback() -> None:
+    text = "# Results\nWe evaluated 20–30 samples\u2009with “exact” precision and found no significant shift across cohorts."
+    bundle = ingest_text(text)
+
+    # ASCII hyphen + straight quotes + regular space should still match Unicode en-dash/thin-space/curly quotes
+    sp1 = anchor_span(bundle, '20-30 samples with "exact" precision')
+    assert sp1.start_char >= 0
+
+    # Ellipsis-shortened LLM quote should anchor onto the longest verbatim segment
+    sp2 = anchor_span(bundle, "We evaluated 20-30 samples ... found no significant shift across cohorts.")
+    assert sp2.start_char >= 0

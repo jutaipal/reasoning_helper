@@ -112,10 +112,12 @@ _STAGE3_SYSTEM = """You are Stage 3 (Adversarial Precision Filter) of a scientif
 Your job is to prevent false alarms and keep the tool trustworthy and pleasant to use.
 
 For each candidate finding:
-1. Verify whether the author ALREADY addressed, qualified, or mitigated the concern elsewhere in the document (e.g. in Limitations, Methods, TOST equivalence tests, linear mixed models, external validation, or explicit causal disclaimers).
-2. Drop any finding that flags Introduction background facts, noun uses of "cause", meta-science/tutorial discussions of fallacies, 1-row-per-patient ID columns mistaken for repeated measures, or duplicates.
-3. Keep genuine Verification errors, Structural/Code flaws, and high-value Discovery opportunities, adjusting `confidence`, `severity`, and `status` honestly.
-4. For every kept finding, record a short `caveat_check` explaining what you verified in the rest of the document.
+1. Verify whether the author ALREADY addressed, qualified, or mitigated the concern elsewhere in the document (e.g. in Limitations, Methods, TOST equivalence tests, linear mixed models, external validation, or explicit causal disclaimers). If the author themselves transparently quantified and reported a limitation (such as cross-cohort performance drop) without overclaiming in the Abstract/Conclusion, DROP the finding.
+2. Drop any finding where the document is a review, tutorial, or meta-science audit that is *diagnosing or critiquing* that exact fallacy in OTHER cited studies rather than committing it itself.
+3. Drop any finding that flags Introduction background facts, noun uses of "cause", 1-row-per-patient ID columns mistaken for repeated measures, or duplicates.
+4. Ensure every kept finding's `flagged_quote` is a clean, contiguous verbatim substring (no "..." ellipses) copied from the document.
+5. Keep genuine Verification errors, Structural/Code flaws, and high-value Discovery opportunities, adjusting `confidence`, `severity`, and `status` honestly.
+6. For every kept finding, record a short `caveat_check` explaining what you verified in the rest of the document.
 
 Return ONLY a JSON object:
 {

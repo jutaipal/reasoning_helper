@@ -16,7 +16,7 @@ Unlike a sentence-level grammar checker, scientific reasoning errors usually liv
    - **Long-Context Scaling:** Runs in **Full-Context Mode** when the bundle fits within 72% of the model's context window (e.g. Gemini's 1M+ token window) and automatically switches to **Hierarchical Map-Reduce Mode** (per-chunk evidence ledgers merged into a global ledger) for ultra-long multi-file bundles.
 4. **Provider-Agnostic Backends (`reasoning_checker/providers.py`)**:
    - `heuristic` — Instant offline cross-section & code+text structural checker (zero API key required).
-   - `gemini` — Google Gemini REST API (`GEMINI_API_KEY`, default `gemini-2.5-pro`, 1M+ context).
+   - `gemini` — Google Gemini REST API (`GOOGLE_API_KEY` / `GEMINI_API_KEY`, default `gemini-3.5-flash-lite`, 1M+ context, Bearer auth + automatic 429/5xx backoff).
    - `anthropic` — Anthropic Messages API (`ANTHROPIC_API_KEY`, default `claude-sonnet-4-6`).
    - `openai` — OpenAI or any OpenAI-compatible endpoint (`OPENAI_API_KEY`, optional `OPENAI_BASE_URL` for local Ollama/vLLM).
 
@@ -32,23 +32,24 @@ python3 -m reasoning_checker serve --port 8000
 # Audit a manuscript + paired analysis script from the CLI
 python3 -m reasoning_checker check manuscript.tex analysis.py --format html -o audit.html
 
-# Use a long-context LLM backend (set GEMINI_API_KEY, ANTHROPIC_API_KEY, or OPENAI_API_KEY)
+# Use a long-context LLM backend (set GOOGLE_API_KEY/GEMINI_API_KEY, ANTHROPIC_API_KEY, or OPENAI_API_KEY)
 python3 -m reasoning_checker check preprint.pdf --provider gemini --format markdown
 
 # Search the F01-F41 catalog
 python3 -m reasoning_checker catalog --search leakage
 
 # Run the F01-F41 benchmark suite (19 error cases + 5 clean negative controls)
-python3 -m reasoning_checker benchmark --provider heuristic
+python3 -m reasoning_checker benchmark --provider gemini
 ```
 
 ## Benchmark Baseline (`benchmarks/cases.jsonl`)
 
-The curated benchmark spans all 4 target workflows (cross-section manuscripts, grant proposals, paired code + text, and short arguments), including 5 hard semantic cases (`F04`, `F11`, `F12`, `F19`, `F26`) designed specifically to distinguish shallow pattern matching from deep long-context reasoning, plus 5 clean negative controls to measure false-positive rate.
+The curated synthetic benchmark spans all 4 target workflows (cross-section manuscripts, grant proposals, paired code + text, and short arguments), including 5 hard semantic cases (`F04`, `F11`, `F12`, `F19`, `F26`) designed specifically to distinguish shallow pattern matching from deep long-context reasoning, plus 5 clean negative controls to measure false-positive rate.
 
-| Backend | Cases | Exact Recall | Clean-Control Specificity (FPR) | Case Precision / F1 | Cross-Section Links | Elapsed |
-|---|---|---|---|---|---|---|
-| `heuristic` (`offline-heuristic-v1`, measured) | 24 (19 error, 5 clean) | 73.7% (14/19) | 100.0% (0.0% FPR) | 100.0% / 84.9% | 50.0% | 0.055s |
-| `gemini` / `anthropic` / `openai` (live LLM) | 24 | *Pending live API run* | *Pending live API run* | *Pending* | *Pending* | — |
+| Backend | Cases | Exact Recall | Acceptable Recall | Clean-Control Specificity (FPR) | Case Precision / F1 | Cross-Section Links | Elapsed |
+|---|---|---|---|---|---|---|---|
+| `heuristic` (`offline-heuristic-v1`) | 24 (19 error, 5 clean) | 73.7% (14/19) | 73.7% (14/19) | 100.0% (0.0% FPR) | 100.0% / 84.9% | 50.0% | 0.06s |
+| `gemini` (`gemini-3.5-flash-lite`, 4-stage) | 24 (19 error, 5 clean) | 94.7% (18/19) | 100.0% (19/19) | 100.0% (0.0% FPR) | 100.0% / 100.0% | 100.0% | 320.0s *(Free Tier)* |
 
-**Status & limitations:** The offline heuristic baseline, multi-format ingestion, 4-stage full-context & map-reduce orchestration (tested with deterministic mocks), FastAPI Web UI, and CLI are verified by automated tests (`tests/`). Live LLM recall/FPR across all 24 benchmark cases and full real-world preprints remain to be measured once an API key is supplied.
+See [benchmarks/CALIBRATION_REPORT.md](benchmarks/CALIBRATION_REPORT.md) for anonymized aggregate summary statistics from local real-literature calibration (~131k tokens across 10 full-length articles + 1 paired notebook).
+

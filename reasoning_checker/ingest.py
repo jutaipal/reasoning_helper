@@ -419,6 +419,22 @@ def ingest_files(
     )
 
 
+def _normalize_for_anchor(s: str) -> str:
+    """Normalize curly quotes, Unicode dashes, and exotic whitespace while preserving 1:1 char length."""
+    return (
+        s.replace("\u2018", "'")
+        .replace("\u2019", "'")
+        .replace("\u201c", '"')
+        .replace("\u201d", '"')
+        .replace("\u2013", "-")
+        .replace("\u2014", "-")
+        .replace("\u2212", "-")
+        .replace("\u00a0", " ")
+        .replace("\u2009", " ")
+        .replace("\u202f", " ")
+    )
+
+
 def anchor_span(
     bundle: DocumentBundle,
     quote: str,
@@ -430,60 +446,60 @@ def anchor_span(
         return TextSpan(quote="", start_char=-1, end_char=-1, section=hint_section)
 
     text = bundle.text
-    # 1. Exact match (prefer inside hint_section if given)
-    start = -1
-    if hint_section:
-        for sec in bundle.sections:
-            if hint_section.lower() in sec.title.lower():
-                idx = text.find(clean_quote, sec.start_char, sec.end_char)
-                if idx != -1:
-                    start = idx
-                    break
-    if start == -1:
-        start = text.find(clean_quote)
+    norm_text = _normalize_for_anchor(text)
+    norm_quote = _normalize_for_anchor(clean_quote)
 
-    if start != -1:
-        end = start + len(clean_quote)
-        ls, le = bundle.line_numbers_for_span(start, end)
+    def _finish(s: int, e: int) -> TextSpan:
+        ls, le = bundle.line_numbers_for_span(s, e)
         return TextSpan(
-            quote=text[start:end],
-            start_char=start,
-            end_char=end,
+            quote=text[s:e],
+            start_char=s,
+            end_char=e,
             line_start=ls,
             line_end=le,
-            section=bundle.section_for_offset(start) or hint_section,
+            section=bundle.section_for_offset(s) or hint_section,
         )
 
-    # 2. Case-insensitive exact match
-    idx_ci = text.lower().find(clean_quote.lower())
-    if idx_ci != -1:
-        end = idx_ci + len(clean_quote)
-        ls, le = bundle.line_numbers_for_span(idx_ci, end)
-        return TextSpan(
-            quote=text[idx_ci:end],
-            start_char=idx_ci,
-            end_char=end,
-            line_start=ls,
-            line_end=le,
-            section=bundle.section_for_offset(idx_ci) or hint_section,
-        )
+    def _try_locate(q_norm: str) -> tuple[int, int] | None:
+        if not q_norm:
+            return None
+        # 1. Exact match (prefer inside hint_section if given)
+        if hint_section:
+            for sec in bundle.sections:
+                if hint_section.lower() in sec.title.lower():
+                    idx = norm_text.find(q_norm, sec.start_char, sec.end_char)
+                    if idx != -1:
+                        return (idx, idx + len(q_norm))
+        idx = norm_text.find(q_norm)
+        if idx != -1:
+            return (idx, idx + len(q_norm))
 
-    # 3. Whitespace-flexible regex match (handles line wraps / double spaces)
-    tokens = clean_quote.split()
-    if len(tokens) >= 3:
-        pattern = r"\s+".join(re.escape(tok) for tok in tokens[:25])
-        m = re.search(pattern, text, flags=re.IGNORECASE)
-        if m:
-            start, end = m.start(), m.end()
-            ls, le = bundle.line_numbers_for_span(start, end)
-            return TextSpan(
-                quote=text[start:end],
-                start_char=start,
-                end_char=end,
-                line_start=ls,
-                line_end=le,
-                section=bundle.section_for_offset(start) or hint_section,
-            )
+        # 2. Case-insensitive exact match
+        idx_ci = norm_text.lower().find(q_norm.lower())
+        if idx_ci != -1:
+            return (idx_ci, idx_ci + len(q_norm))
+
+        # 3. Whitespace-flexible regex match (handles line wraps / double spaces)
+        tokens = q_norm.split()
+        if len(tokens) >= 3:
+            pattern = r"\s+".join(re.escape(tok) for tok in tokens[:25])
+            m = re.search(pattern, norm_text, flags=re.IGNORECASE)
+            if m:
+                return (m.start(), m.end())
+        return None
+
+    loc = _try_locate(norm_quote)
+    if loc is not None:
+        return _finish(*loc)
+
+    # 4. Ellipsis-segment fallback (LLMs sometimes shorten long quotes with "..." or "…")
+    if "..." in norm_quote or "\u2026" in norm_quote:
+        segments = [seg.strip() for seg in re.split(r"\.{3,}|\u2026", norm_quote) if len(seg.strip()) >= 12]
+        segments.sort(key=len, reverse=True)
+        for seg in segments:
+            loc = _try_locate(seg)
+            if loc is not None:
+                return _finish(*loc)
 
     return TextSpan(quote=clean_quote, start_char=-1, end_char=-1, section=hint_section)
 

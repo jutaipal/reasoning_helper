@@ -15,8 +15,10 @@ from dataclasses import dataclass
 from typing import Any
 
 
+import time
+
 DEFAULT_MODELS: dict[str, str] = {
-    "gemini": "gemini-2.5-pro",
+    "gemini": "gemini-3.5-flash-lite",
     "anthropic": "claude-sonnet-4-6",
     "openai": "gpt-5.4",
     "heuristic": "offline-heuristic-v1",
@@ -93,21 +95,38 @@ def _http_post_json(
     payload: dict[str, Any],
     headers: dict[str, str],
     timeout_s: int = 180,
+    max_retries: int = 4,
 ) -> dict[str, Any]:
     body = json.dumps(payload).encode("utf-8")
-    req = urllib.request.Request(url, data=body, headers=headers, method="POST")
-    try:
-        with urllib.request.urlopen(req, timeout=timeout_s) as resp:
-            return json.loads(resp.read().decode("utf-8"))
-    except urllib.error.HTTPError as exc:
-        detail = exc.read().decode("utf-8", errors="replace")[:800]
-        raise ProviderError(f"HTTP {exc.code} from {url}: {detail}") from exc
-    except urllib.error.URLError as exc:
-        raise ProviderError(f"Network error calling {url}: {exc.reason}") from exc
+    for attempt in range(max_retries + 1):
+        req = urllib.request.Request(url, data=body, headers=headers, method="POST")
+        try:
+            with urllib.request.urlopen(req, timeout=timeout_s) as resp:
+                return json.loads(resp.read().decode("utf-8"))
+        except urllib.error.HTTPError as exc:
+            detail = exc.read().decode("utf-8", errors="replace")[:800]
+            if exc.code in (429, 500, 502, 503, 504) and attempt < max_retries:
+                wait_s = min(20.0, 2.0 * (2**attempt))
+                m_retry = re.search(r"retry in\s+(\d+(?:\.\d+)?)s", detail, flags=re.IGNORECASE)
+                if m_retry:
+                    wait_s = min(65.0, float(m_retry.group(1)) + 1.5)
+                time.sleep(wait_s)
+                continue
+            raise ProviderError(f"HTTP {exc.code} from {url}: {detail}") from exc
+        except urllib.error.URLError as exc:
+            if attempt < max_retries:
+                time.sleep(min(15.0, 2.0 * (2**attempt)))
+                continue
+            raise ProviderError(f"Network error calling {url}: {exc.reason}") from exc
+    raise ProviderError(f"Exhausted retries calling {url}")
 
 
 class GeminiProvider(LLMProvider):
-    """Google Gemini REST adapter (optimized for 1M+ token scientific documents)."""
+    """Google Gemini REST adapter (optimized for 1M+ token scientific documents).
+
+    Uses Gemini's official Bearer-auth endpoint (`/v1beta/openai/chat/completions`) so both
+    standard AI Studio keys and proxy-swapped Bearer credentials work seamlessly.
+    """
 
     provider_name = "gemini"
 
@@ -118,12 +137,17 @@ class GeminiProvider(LLMProvider):
         base_url: str | None = None,
     ) -> None:
         self.model = model or DEFAULT_MODELS["gemini"]
-        self.api_key = api_key or os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY")
+        self.api_key = (
+            api_key
+            or os.environ.get("GOOGLE_API_KEY")
+            or os.environ.get("GEMINI_API_KEY")
+            or ""
+        ).strip()
         if not self.api_key:
             raise ProviderError(
                 "Missing Gemini API key. Set GEMINI_API_KEY (or GOOGLE_API_KEY), or use provider='heuristic'."
             )
-        self.base_url = (base_url or "https://generativelanguage.googleapis.com/v1beta").rstrip("/")
+        self.base_url = (base_url or "https://generativelanguage.googleapis.com/v1beta/openai").rstrip("/")
 
     def complete_json(
         self,
@@ -132,32 +156,32 @@ class GeminiProvider(LLMProvider):
         temperature: float = 0.1,
         max_output_tokens: int = 8192,
     ) -> LLMResponse:
-        url = f"{self.base_url}/models/{self.model}:generateContent"
+        url = f"{self.base_url}/chat/completions"
         payload: dict[str, Any] = {
-            "system_instruction": {"parts": [{"text": system_prompt}]},
-            "contents": [{"role": "user", "parts": [{"text": user_prompt}]}],
-            "generationConfig": {
-                "temperature": temperature,
-                "maxOutputTokens": max_output_tokens,
-                "responseMimeType": "application/json",
-            },
+            "model": self.model,
+            "temperature": temperature,
+            "max_tokens": max_output_tokens,
+            "response_format": {"type": "json_object"},
+            "messages": [
+                {"role": "system", "content": system_prompt + "\n\nRespond ONLY with a single valid JSON object."},
+                {"role": "user", "content": user_prompt},
+            ],
         }
         headers = {
             "Content-Type": "application/json",
-            "x-goog-api-key": self.api_key,
+            "Authorization": f"Bearer {self.api_key}",
         }
         resp = _http_post_json(url, payload, headers)
-        candidates = resp.get("candidates", [])
-        if not candidates:
-            raise ProviderError(f"Gemini returned no candidates: {resp}")
-        parts = candidates[0].get("content", {}).get("parts", [])
-        raw_text = "".join(p.get("text", "") for p in parts)
-        usage = resp.get("usageMetadata", {})
+        choices = resp.get("choices", [])
+        if not choices:
+            raise ProviderError(f"Gemini returned no choices: {resp}")
+        raw_text = choices[0].get("message", {}).get("content", "") or ""
+        usage = resp.get("usage", {})
         return LLMResponse(
             data=extract_json_object(raw_text),
             raw_text=raw_text,
-            prompt_tokens=int(usage.get("promptTokenCount", 0)),
-            completion_tokens=int(usage.get("candidatesTokenCount", 0)),
+            prompt_tokens=int(usage.get("prompt_tokens", 0)),
+            completion_tokens=int(usage.get("completion_tokens", 0)),
             model=self.model,
         )
 
