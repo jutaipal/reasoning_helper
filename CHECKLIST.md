@@ -41,6 +41,9 @@ Use only the relevant section; scale review to the downstream consequence.
 ## Capability fog and anti-Goodhart audit
 
 - Have new tools or changed cost ratios ($\alpha/\beta$, streaming closed-loop labs, simulation substitution) invalidated an assumption behind the current strategy? If so, re-derive from the inherited *Why* rather than obeying obsolete scaffolding (see [PRINCIPLES_OF_HOW.md](PRINCIPLES_OF_HOW.md)).
+- **Non-stationary frontier & dynamic systems (H6, F44):** Are we retrying a method simply because it worked on earlier high-scope discoveries, when the remaining undiscovered residual or an evolving/adaptive system has shifted away from what that method can see?
+- **Single-question particulars vs. noise (H7c):** Could a candidate discarded as "noise" be a genuine $g = 1$ particular that is unidentifiable from cross-sectional covariance alone, and would replication above the noise floor or targeted intervention separate it?
+- **Calibration vs. repeatability (H9):** When pooling data across labs or batches, is inter-source calibration variance ($\tau_{\text{lab}}^2$) dominating contrasts? Would a unified high-repeatability assay (with $O(1)$ absolute anchors where needed) avoid an $\Omega(L)$ calibration tax?
 - Is every reproducibility ceiling paired with a decision-utility / signal-to-noise floor, and is coverage reported when domain or dataset selection is released (F42)?
 - Could a different problem decomposition or state-variable ontology beat the current one prospectively on provenance-clean held-out splits (F43)?
 
