@@ -51,5 +51,5 @@ The curated synthetic benchmark spans all 4 target workflows (cross-section manu
 | `heuristic` (`offline-heuristic-v1`) | 24 (19 error, 5 clean) | 73.7% (14/19) | 73.7% (14/19) | 100.0% (0.0% FPR) | 100.0% / 84.9% | 50.0% | 0.06s |
 | `gemini` (`gemini-3.5-flash-lite`, 4-stage) | 24 (19 error, 5 clean) | 94.7% (18/19) | 100.0% (19/19) | 100.0% (0.0% FPR) | 100.0% / 100.0% | 100.0% | 320.0s *(Free Tier)* |
 
-See [benchmarks/CALIBRATION_REPORT.md](benchmarks/CALIBRATION_REPORT.md) for anonymized aggregate summary statistics from the 100-paper local real-literature calibration (~1.35M tokens: 10 known-positive candidates, 10 known-negative controls, and 80 stratified empirical articles across 5 domains).
+See [benchmarks/CALIBRATION_REPORT.md](benchmarks/CALIBRATION_REPORT.md) for anonymized aggregate summary statistics from the 100-paper local real-literature calibration (~1.35M tokens across three rigour strata: 10 higher-rigour articles, 80 unselected empirical articles across 5 domains, and 10 error-enriched articles, showing a 10x monotonic gradient of 0.10 -> 0.56 -> 1.00 findings/paper).
 

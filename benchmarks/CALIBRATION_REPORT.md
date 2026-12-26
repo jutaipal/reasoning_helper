@@ -13,41 +13,43 @@
 
 ## 2. Anonymized 100-Paper Real-Literature Calibration (~1.35M Document Tokens)
 
-To calibrate real-world false-positive rate, flag density, span anchoring, and domain behavior at scale, we evaluated both the offline heuristic baseline and `gemini-3.5-flash-lite` (`fast_mode=True`: combined Stage 1+2 pass, followed by Stage 3 precision filter whenever candidate findings exist) across **100 full-length open-access biomedical & ML articles (`1,347,494` estimated document tokens)**:
+Published literature rarely provides guaranteed ground-truth negatives or positives — papers fall along a continuum of methodological rigour rather than binary clean/flawed labels (see [REASONING_LAYERS.md](../REASONING_LAYERS.md)). Accordingly, binary recall and specificity are reported strictly on the synthetic ground-truth benchmark above, while the 100-paper real-literature run tests **monotonic calibration across three rigour strata (`1,347,494` estimated document tokens)**:
 
-- **10 known-negative controls (`108,900` tokens):** 4 pre-registered ITT RCT / TOST equivalence studies, 3 clean external-validation ML studies, and 3 statistical methodology / meta-science primers (FP stress tests).
-- **10 positive-enriched candidates (`156,552` tokens):** 4 ML studies matching leakage/test-set-tuning criteria and 6 experimental/clinical studies matching null-overstatement, nested-unit, or multiplicity criteria. *(Note: 8 of 10 were retrieved automatically by full-text search rather than full manual adjudication, so cohort flag rate is an empirical enrichment signal rather than a gold-standard recall ceiling.)*
-- **80 unselected empirical articles across 5 domains (`1,082,042` tokens):** Genomics/bioinformatics (`20`), clinical trials (`20`), preclinical neuroscience (`18`), biomedical ML (`13`), and observational epidemiology (`9`).
+- **Higher-rigour stratum (`10` papers, `108,900` tokens):** 4 pre-registered ITT RCT / TOST equivalence studies, 3 external-validation ML studies explicitly documenting train-only preprocessing, and 3 statistical methodology / meta-science primers (false-alarm stress tests). *Lower expected defect prevalence, not guaranteed error-free.*
+- **Unselected empirical stratum (`80` papers, `1,082,042` tokens):** Stratified open-access sample across 5 domains — genomics/bioinformatics (`20`), clinical trials (`20`), preclinical neuroscience (`18`), biomedical ML (`13`), and observational epidemiology (`9`).
+- **Error-enriched / lower-rigour stratum (`10` papers, `156,552` tokens):** 4 ML studies matching leakage/test-set-tuning search indicators and 6 experimental/clinical studies matching null-overstatement, nested-unit, or multiplicity search indicators. *Higher expected defect prevalence, not independently hand-adjudicated ground truth.*
 
-### Cohort Comparison: Offline Heuristic vs. Gemini (`gemini-3.5-flash-lite`, `fast_mode=True`)
+### Monotonic Stratification: Offline Heuristic vs. Gemini (`gemini-3.5-flash-lite`, `fast_mode=True`)
 
-| Cohort | Docs | Doc Tokens | Offline Heuristic Flagged (Findings) | Gemini Flagged (Findings, Rate/Doc) | Gemini Layer Breakdown | Gemini Top Failure Modes |
+| Rigour Stratum | Docs | Doc Tokens | Offline Heuristic Flagged (Findings) | Gemini Flagged (Findings, Rate/Doc) | Gemini Layer Breakdown | Gemini Top Failure Modes |
 |---|---:|---:|---|---|---|---|
-| **Known Negatives** *(clean controls)* | 10 | 108,900 | **0/10 (0.0%)** · 0 | **1/10 (10.0%)** · 1 *(0.10/doc; minor severity only, 0 critical/major)* | `1` verification | `F17` (1) |
-| **Known-Positive Candidates** | 10 | 156,552 | **5/10 (50.0%)** · 5 | **6/10 (60.0%)** · 10 *(1.00/doc)* | `9` verification, `1` discovery | `F17` (4), `F16` (2), `F02` (2), `F09` (1), `F13` (1) |
-| **General Unselected Empirical** | 80 | 1,082,042 | **2/80 (2.5%)** · 2 | **29/80 (36.2%)** · 45 *(0.56/doc)* | `35` verification, `8` discovery, `2` structural | `F16` (13), `F09` (7), `F17` (6), `F15` (6), `F02` (5), `F05` (2) |
+| **Higher-Rigour Stratum** *(lower expected defect rate)* | 10 | 108,900 | **0/10 (0.0%)** · 0 | **1/10 (10.0%)** · 1 *(0.10/doc; minor severity only, 0 critical/major)* | `1` verification | `F17` (1) |
+| **Unselected Empirical (5 domains)** *(baseline)* | 80 | 1,082,042 | **2/80 (2.5%)** · 2 | **29/80 (36.2%)** · 45 *(0.56/doc)* | `35` verification, `8` discovery, `2` structural | `F16` (13), `F09` (7), `F17` (6), `F15` (6), `F02` (5), `F05` (2) |
+| **Error-Enriched Stratum** *(higher expected defect rate)* | 10 | 156,552 | **5/10 (50.0%)** · 5 | **6/10 (60.0%)** · 10 *(1.00/doc)* | `9` verification, `1` discovery | `F17` (4), `F16` (2), `F02` (2), `F09` (1), `F13` (1) |
 | **All 100 Papers Total** | **100** | **1,347,494** | **7/100 (7.0%)** · 7 | **36/100 (36.0%)** · 56 *(0.56/doc)* | `45` verification, `9` discovery, `2` structural | `F16` (15), `F17` (11), `F09` (8), `F02` (7), `F15` (6) |
 
-### Stratified Domain & Control Breakdown (`gemini-3.5-flash-lite`)
+Both backends exhibit a clean monotonic gradient across rigour strata: **`0.10 → 0.56 → 1.00` findings/paper** (10× range) for Gemini, and **`0.00 → 0.025 → 0.50` findings/paper** for the conservative offline heuristic baseline.
+
+### Sub-Stratum & Domain Breakdown (`gemini-3.5-flash-lite`)
 
 | Stratum | Docs | Flagged (%) | Total Findings | Top Failure Modes |
 |---|---:|---:|---:|---|
-| `known_negatives / clean_rct_or_tost` | 4 | **0/4 (0.0%)** | 0 | — |
-| `known_negatives / meta_science_primer` | 3 | **0/3 (0.0%)** | 0 | — *(Stage 3 filtered candidate FPs)* |
-| `known_negatives / clean_ml_extval` | 3 | **1/3 (33.3%)** | 1 | `F17` (1, minor) |
-| `known_positives / ml_leakage_or_tuning` | 4 | **3/4 (75.0%)** | 5 | `F17` (4), `F09` (1) |
-| `known_positives / null_or_pseudorep_or_mtc` | 6 | **3/6 (50.0%)** | 5 | `F16` (2), `F02` (2), `F13` (1) |
-| `general / biomedical_ml` | 13 | **7/13 (53.8%)** | 10 | `F17` (4), `F05` (2), `F02` (1), `F09` (1), `F16` (1) |
-| `general / epidemiology_observational` | 9 | **4/9 (44.4%)** | 9 | `F16` (3), `F15` (2), `F09` (1), `F13` (1), `F22` (1) |
-| `general / clinical_trials` | 20 | **8/20 (40.0%)** | 14 | `F16` (6), `F09` (2), `F11` (1), `F21` (1), `F17` (1) |
-| `general / neuroscience_preclinical` | 18 | **7/18 (38.9%)** | 9 | `F16` (3), `F02` (2), `F09` (2), `F17` (1), `F15` (1) |
-| `general / genomics_bioinformatics` | 20 | **3/20 (15.0%)** | 3 | `F02` (1), `F09` (1), `F15` (1) |
+| `higher_rigour / rct_or_tost` | 4 | **0/4 (0.0%)** | 0 | — |
+| `higher_rigour / meta_science_primer` | 3 | **0/3 (0.0%)** | 0 | — *(Stage 3 filtered candidate FPs)* |
+| `higher_rigour / extval_ml` | 3 | **1/3 (33.3%)** | 1 | `F17` (1, minor) |
+| `unselected / genomics_bioinformatics` | 20 | **3/20 (15.0%)** | 3 | `F02` (1), `F09` (1), `F15` (1) |
+| `unselected / neuroscience_preclinical` | 18 | **7/18 (38.9%)** | 9 | `F16` (3), `F02` (2), `F09` (2), `F17` (1), `F15` (1) |
+| `unselected / clinical_trials` | 20 | **8/20 (40.0%)** | 14 | `F16` (6), `F09` (2), `F11` (1), `F21` (1), `F17` (1) |
+| `unselected / epidemiology_observational` | 9 | **4/9 (44.4%)** | 9 | `F16` (3), `F15` (2), `F09` (1), `F13` (1), `F22` (1) |
+| `unselected / biomedical_ml` | 13 | **7/13 (53.8%)** | 10 | `F17` (4), `F05` (2), `F02` (1), `F09` (1), `F16` (1) |
+| `error_enriched / null_or_pseudorep_or_mtc` | 6 | **3/6 (50.0%)** | 5 | `F16` (2), `F02` (2), `F13` (1) |
+| `error_enriched / ml_leakage_or_tuning` | 4 | **3/4 (75.0%)** | 5 | `F17` (4), `F09` (1) |
 
 ### System-Level Calibration Metrics (100 Papers, Gemini `fast_mode=True`)
 
 - **Total API calls:** `171` (`1.71` calls/paper, vs. `3.0` in non-fast mode — 43% call reduction)
 - **Token footprint:** `2,436,263` prompt tokens + `118,944` completion tokens (~24.4k prompt / ~1.2k completion per paper)
-- **Stage 3 Adversarial Precision Filter impact:** Dropped **`55` false-positive candidates** out of `111` total raw candidates (**49.5% FP suppression rate**), holding known-negative specificity to **90.0% overall (100% on RCT/TOST and meta-science primers; 0 critical/major FPs across all 10 controls)**.
+- **Stage 3 Adversarial Precision Filter impact:** Dropped **`55` candidate findings** out of `111` raw candidates (**49.5% suppression rate**), holding the higher-rigour stratum to `0.10` findings/paper (`0/4` on RCT/TOST, `0/3` on meta-science primers, and `0` critical/major flags across all 10 higher-rigour articles).
 - **Exact span anchoring rate:** Improved from **`66.7%` (6/9)** in initial pilot testing to **`91.1%` (51/56)** across 100 full-length papers after adding Unicode dash/quote/thin-space normalization and ellipsis-segment fallback in [ingest.py](../reasoning_checker/ingest.py).
 - **Cross-section link rate:** **`76.8%` (43/56)** of emitted findings linked to remote evidence spans in another section.
 - **JSON reliability:** `169/170` calls succeeded before adding trailing-comma repair + 1 automatic JSON-parse retry in [providers.py](../reasoning_checker/providers.py), after which `100/100` papers completed cleanly.
