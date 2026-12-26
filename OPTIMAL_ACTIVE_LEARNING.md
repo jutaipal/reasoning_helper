@@ -141,7 +141,14 @@ That objection **implicitly assumes complete incompressibility ($k = X$)**—as 
 - If the system truly were incompressible ($k = X$), **no** method—including one-factor-at-a-time—could solve it within a feasible budget anyway.
 - Whenever the system **is** compressible ($k < X$), random simultaneous perturbations are *better*, not worse: the $X - k$ inactive variables contribute zero signal and are decorrelated by randomisation, while **interactions** that are completely invisible to one-variable-at-a-time perturbations light up immediately (as shown in `pilot.py`, where OFAT sees $0/21$ nonzero responses while 128 random simultaneous perturbations recover the exact active set in $100/100$ seeds).
 
-*(Note on originality: the underlying mathematical components—factorial design, compressed sensing, and batched active learning—are established in separate technical fields. What remains widely overlooked in scientific practice is their unified implication: under modern high-throughput bandwidth and compressibility $k < X$, wide predictive modelling strictly dominates narrow concept-extracting wedges.)*
+### Falsification does not escape inductive logic
+Popper's deeper motivation was to rescue science from Hume's problem of induction by replacing inductive confirmation with deductive falsification (*if $H \implies O$ and not-$O$, then not-$H$*). In real empirical science, that escape does not work:
+- Every real observation is noisy and depends on auxiliary assumptions (assay sensitivity, background state, instrumentation). A negative result never deductively disproves $H$—it only shifts probabilities (see F09, F18, F23, and F32 in [FAILURE_MODES.md](FAILURE_MODES.md)).
+- Predicting an unseen future observation from past surviving models still relies on inductive, probabilistic generalisation.
+
+Empirical science is inherently probabilistic, and in deductive certainty it is strictly inferior to mathematics. Pretending otherwise—treating noisy experiments as binary deductive verdicts—causes premature rejection of real mechanisms and false confidence in surviving verbal concepts. Accepting that science is probabilistic points directly to the right goal: **maximise information gain and calibrated out-of-sample predictive accuracy per cycle**, reserving deductive proof (such as Lean 4) for the mathematical reasoning and experimental designs themselves.
+
+*(Note on originality: the underlying mathematical components—factorial design, compressed sensing, and batched active learning—are established in separate technical fields, and the Duhem–Quine and Bayesian critiques of Popperian falsification are well known in philosophy of science. What remains widely overlooked in scientific practice is their unified implication: under modern high-throughput bandwidth and compressibility $k < X$, wide probabilistic predictive modelling strictly dominates narrow concept-extracting wedges.)*
 
 ---
 
