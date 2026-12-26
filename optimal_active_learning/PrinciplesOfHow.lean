@@ -185,4 +185,70 @@ theorem object_dependent_bias_does_not_cancel
     ((theta_i + b_i) - (theta_j + b_j)) - (theta_i - theta_j) ≠ 0 := by
   omega
 
+/-- Exact Cauchy–Schwarz identity for optimal calibration-anchor allocation:
+    for a batch measuring `w = s^2` targets with `r` replicates each and `a`
+    shared calibration anchors (total budget `W = s^2 * r + a`), the product of
+    budget `W` and cross-batch contrast variance factor `(1/r + 1/a) = (a + r)/(r*a)`
+    satisfies `W * (a + r) - (s + 1)^2 * r * a = (a - s * r)^2 ≥ 0`,
+    attaining its unique minimum when `a = s * r = √w * r`. -/
+theorem cauchy_schwarz_anchor_identity (s r a : Int) :
+    (s * s * r + a) * (a + r) - (s + 1) * (s + 1) * r * a =
+    (a - s * r) * (a - s * r) := by
+  have h1 : (s * s * r + a) * (a + r) =
+      s * s * r * a + s * s * r * r + a * a + a * r := by
+    rw [Int.add_mul, Int.mul_add, Int.mul_add]
+    omega
+  have h2 : (s + 1) * (s + 1) * r * a =
+      s * s * r * a + 2 * (s * r * a) + a * r := by
+    have hs : (s + 1) * (s + 1) = s * s + 2 * s + 1 := by
+      rw [Int.add_mul, Int.mul_add, Int.mul_add]
+      omega
+    rw [hs, Int.add_mul, Int.add_mul, Int.add_mul, Int.add_mul]
+    have hm1 : 2 * s * r * a = 2 * (s * r * a) := by
+      rw [Int.mul_assoc, Int.mul_assoc, ← Int.mul_assoc s r a]
+    have hm2 : 1 * r * a = a * r := by
+      rw [Int.one_mul, Int.mul_comm]
+    rw [hm1, hm2]
+  have h3 : (a - s * r) * (a - s * r) =
+      a * a - 2 * (s * r * a) + s * s * r * r := by
+    rw [Int.sub_mul, Int.mul_sub, Int.mul_sub]
+    have ha1 : a * (s * r) = s * r * a := by rw [Int.mul_comm]
+    have ha2 : s * r * (s * r) = s * s * r * r := by
+      rw [Int.mul_assoc, ← Int.mul_assoc r s r, Int.mul_comm r s,
+          Int.mul_assoc, ← Int.mul_assoc, ← Int.mul_assoc]
+    rw [ha1, ha2]
+    omega
+  rw [h1, h2, h3]
+  omega
+
+/-- Consequence: `(s^2 * r + a) * (a + r) ≥ (s + 1)^2 * r * a` for all `s, r, a`. -/
+theorem cauchy_schwarz_anchor_bound (s r a : Int) :
+    (s + 1) * (s + 1) * r * a ≤ (s * s * r + a) * (a + r) := by
+  have hid := cauchy_schwarz_anchor_identity s r a
+  have hsq : 0 ≤ (a - s * r) * (a - s * r) := by
+    by_cases h : 0 ≤ a - s * r
+    · exact Int.mul_nonneg h h
+    · have hneg : 0 ≤ -(a - s * r) := by omega
+      have hmul := Int.mul_nonneg hneg hneg
+      simpa [Int.neg_mul_neg] using hmul
+  omega
+
+/-- At `w = 1` (`s = 1`, one target per batch), the budget-variance product is
+    at least `4 * r * a` (achieving equality at `a = r`, i.e., 50% of the entire
+    budget spent on calibration anchors). -/
+theorem one_at_a_time_anchor_penalty (r a : Int) :
+    4 * r * a ≤ (r + a) * (a + r) := by
+  have h := cauchy_schwarz_anchor_bound 1 r a
+  simpa using h
+
+/-- Coupled calibration–cycle–budget law: adding `a > 0` bridging anchors per
+    cycle at marginal cost `beta > 0` strictly raises effective fixed cycle cost
+    `alpha_eff = alpha + beta * a > alpha`, and remains strictly positive even
+    when wall-clock cycle cost `alpha = 0`. -/
+theorem calibration_raises_effective_cycle_cost
+    (alpha beta a : Nat) (hbeta : 0 < beta) (ha : 0 < a) :
+    alpha < alpha + beta * a ∧ 0 < 0 + beta * a := by
+  have hpos : 0 < beta * a := Nat.mul_pos hbeta ha
+  exact ⟨Nat.lt_add_of_pos_right hpos, by simpa using hpos⟩
+
 end PrinciplesOfHow
