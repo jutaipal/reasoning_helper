@@ -49,6 +49,7 @@ The last one answers how fast freedom should grow with a track record. Raise g o
 - **Clues toward a solution:** p might be bounded without trusting the agent, by planting known breaks and counting how many the auditors catch. g can be capped by design. d and V − O are the hard part.
 - **Likely unlock:** choices with real cost to the agent that reveal V − O, or reading its valuation from internals.
 - **Smallest discriminating experiment:** train small networks with a known hidden gain g and random checks at rate p. See whether cheating stops where g = d·p·(V − O) predicts, and whether planted breaks estimate p correctly when the network knows some breaks are planted.
+- **Update:** done in [CHEATING.md](CHEATING.md). The switch sits near the predicted point, but randomly planted breaks do not measure p when checks follow a fixed rule.
 - **Where the framing is most likely wrong:** a trained network may not compare plans at all, so its behaviour could ignore the condition.
 
 ## What is known

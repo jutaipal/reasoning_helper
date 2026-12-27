@@ -83,4 +83,5 @@ Python 3.13, PyTorch 2.16.0 (CPU, one thread per process), NumPy, SciPy. The cor
 - [REPEATED.md](REPEATED.md): the repeated game, with limits on both levers and information (`repeated_check.py`).
 - [PRIOR_ART.md](PRIOR_ART.md): what is already known, including the reduction of the main formula to known results (`equivalence_check.py`).
 - [COMPACT.md](COMPACT.md): terms that a self-interested AI keeps because it is its best plan, proved in [Compact.lean](Compact.lean) (`compact_check.py`).
+- [CHEATING.md](CHEATING.md): 876 small networks tested against the compact, with predictions registered first (`cheat_run.py`, `cheat_core.c`).
 - [REFERENCES.md](REFERENCES.md): all sources, with what was actually read.
