@@ -106,3 +106,16 @@ Bibliographic details were matched to publisher, arXiv or index records on 24 De
 - Aguirre, A. *Control Inversion*, Appendix A. https://control-inversion.ai/11-appendix/. Read through an automatic summary. Heuristic information-rate limit for human oversight of faster AI.
 - *The alignment bottleneck* (2025). https://arxiv.org/abs/2509.15932. Excerpt.
 - *Out of control: why alignment needs formal control theory* (2025). https://arxiv.org/abs/2506.17846. Excerpt.
+
+## Compacts, delegation and shared beliefs
+
+- Shapiro, C. & Stiglitz, J. E. (1984). *Equilibrium unemployment as a worker discipline device*. American Economic Review 74:433. Title and pages from general knowledge; condition as described in https://en.wikipedia.org/wiki/Shapiro%E2%80%93Stiglitz_theory.
+- Levin, J. (2003). *Relational incentive contracts*. American Economic Review 93:835 (pages from general knowledge). https://typeset.io/pdf/relational-incentive-contracts-3x2w1j4pk8.pdf. Abstract.
+- *Making deals with early schemers* (2025). https://www.alignmentforum.org/posts/psqkwsKrKHCfkhrQx/making-deals-with-early-schemers. Excerpt. Credible commitment as the bottleneck.
+- *Commitment to cooperation with self-negotiated contracts* (2026). https://arxiv.org/abs/2607.22750. Abstract. AI agents negotiating enforceable contracts.
+- Dessein, W. (2002). *Authority and communication in organizations*. Review of Economic Studies 69:811-838. Abstract. Delegate unless the conflict of interest is large relative to the principal's uncertainty.
+- Alonso, R. & Matouschek, N. (2008). *Optimal delegation*. Review of Economic Studies 75:259-293. https://doi.org/10.1111/j.1467-937X.2007.00471.x. Abstract. Freedom within a set of allowed decisions.
+- *A decision-theoretic approach for managing misalignment* (2025). https://arxiv.org/abs/2512.15584. Excerpt.
+- Van den Steen, E. (2010). *Culture clash: the costs and benefits of homogeneity*. Management Science 56:1718-1738. https://doi.org/10.1287/mnsc.1100.1214. Abstract. Shared beliefs: more delegation, less monitoring and information gathering.
+- Goel, S. et al. (2025). *Great models think alike and this undermines AI oversight*. ICML 2025. https://arxiv.org/abs/2502.04313. Abstract. Model mistakes become more similar with capability.
+- *Common cause failures and redundancy* (NASA, title paraphrased). https://ntrs.nasa.gov/citations/20240013667. Abstract.

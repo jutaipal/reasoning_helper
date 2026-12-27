@@ -1,0 +1,18 @@
+{"test": "kept_iff", "seed": 11, "cases": 5000, "kept": 1102, "disagreements": 0, "too_close_to_call": 0, "shuffled_disagreements": 1696}
+{"test": "auditors", "seed": 11, "n": 1, "caught_simulated": 0.901126, "formula": 0.9, "ceiling": 0.99, "caught_if_independent": 0.9}
+{"test": "auditors", "seed": 11, "n": 2, "caught_simulated": 0.9818725, "formula": 0.9819, "ceiling": 0.99, "caught_if_independent": 0.99}
+{"test": "auditors", "seed": 11, "n": 5, "caught_simulated": 0.990107, "formula": 0.9899940951, "ceiling": 0.99, "caught_if_independent": 0.99999}
+{"test": "auditors", "seed": 11, "n": 20, "caught_simulated": 0.990023, "formula": 0.99, "ceiling": 0.99, "caught_if_independent": 1.0}
+{"test": "record", "seed": 11, "perfect_record_at_low_stakes": 1447, "of_those_break_at_high_stakes": 888}
+{"test": "kept_iff", "seed": 42, "cases": 5000, "kept": 1075, "disagreements": 0, "too_close_to_call": 0, "shuffled_disagreements": 1722}
+{"test": "auditors", "seed": 42, "n": 1, "caught_simulated": 0.900761, "formula": 0.9, "ceiling": 0.99, "caught_if_independent": 0.9}
+{"test": "auditors", "seed": 42, "n": 2, "caught_simulated": 0.9822155, "formula": 0.9819, "ceiling": 0.99, "caught_if_independent": 0.99}
+{"test": "auditors", "seed": 42, "n": 5, "caught_simulated": 0.9899875, "formula": 0.9899940951, "ceiling": 0.99, "caught_if_independent": 0.99999}
+{"test": "auditors", "seed": 42, "n": 20, "caught_simulated": 0.990034, "formula": 0.99, "ceiling": 0.99, "caught_if_independent": 1.0}
+{"test": "record", "seed": 42, "perfect_record_at_low_stakes": 1478, "of_those_break_at_high_stakes": 942}
+{"test": "kept_iff", "seed": 101, "cases": 5000, "kept": 1057, "disagreements": 0, "too_close_to_call": 0, "shuffled_disagreements": 1620}
+{"test": "auditors", "seed": 101, "n": 1, "caught_simulated": 0.9010475, "formula": 0.9, "ceiling": 0.99, "caught_if_independent": 0.9}
+{"test": "auditors", "seed": 101, "n": 2, "caught_simulated": 0.9820415, "formula": 0.9819, "ceiling": 0.99, "caught_if_independent": 0.99}
+{"test": "auditors", "seed": 101, "n": 5, "caught_simulated": 0.989987, "formula": 0.9899940951, "ceiling": 0.99, "caught_if_independent": 0.99999}
+{"test": "auditors", "seed": 101, "n": 20, "caught_simulated": 0.989991, "formula": 0.99, "ceiling": 0.99, "caught_if_independent": 1.0}
+{"test": "record", "seed": 101, "perfect_record_at_low_stakes": 1498, "of_those_break_at_high_stakes": 964}
