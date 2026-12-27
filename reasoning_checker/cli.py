@@ -417,6 +417,67 @@ def import_gdoc(
         )
 
 
+@main.command("annotate-pdf")
+@click.argument("source")
+@click.argument("extra_files", nargs=-1, type=click.Path(exists=True, path_type=Path))
+@click.option("--output", "-o", type=click.Path(path_type=Path), default=None, help="Output annotated PDF path (default: <name>_audited.pdf).")
+@click.option("--provider", type=click.Choice(["heuristic", "gemini", "anthropic", "openai"]), default="gemini", show_default=True)
+@click.option("--model", type=str, default=None)
+@click.option("--fast/--full", "fast_mode", default=True, show_default=True, help="Use fast 2-call mode (default) or full 4-stage mode.")
+@click.option("--summary-note/--no-summary-note", "add_summary_note", default=True, show_default=True, help="Add an Audit Summary sticky note on page 1.")
+@click.option("--format", "output_format", type=click.Choice(["text", "markdown", "json"]), default="text", show_default=True)
+def annotate_pdf_cmd(
+    source: str,
+    extra_files: tuple[Path, ...],
+    output: Path | None,
+    provider: Literal["heuristic", "gemini", "anthropic", "openai"],
+    model: str | None,
+    fast_mode: bool,
+    add_summary_note: bool,
+    output_format: Literal["text", "markdown", "json"],
+) -> None:
+    """Directly highlight a local or web PDF and attach native PDF popup comments (requires PyMuPDF)."""
+    from .pdf_annotate import PdfAnnotateError, audit_and_annotate_pdf
+
+    cfg = AuditConfig(provider=provider, model=model, fast_mode=fast_mode)
+    try:
+        outcome = audit_and_annotate_pdf(
+            source,
+            output_path=output,
+            extra_files=list(extra_files) or None,
+            config=cfg,
+            add_summary_note=add_summary_note,
+        )
+    except (PdfAnnotateError, ProviderError, ValueError) as exc:
+        raise click.ClickException(str(exc)) from exc
+
+    result: AuditResult = outcome["result"]
+    ann = outcome["annotation_summary"]
+    if output_format == "json":
+        click.echo(
+            json.dumps(
+                {
+                    "title": outcome["title"],
+                    "output_path": outcome["output_path"],
+                    "annotation_summary": ann,
+                    "audit": result.model_dump(mode="json"),
+                },
+                indent=2,
+            )
+        )
+        return
+
+    rendered = format_result_markdown(result) if output_format == "markdown" else format_result_text(result)
+    click.echo(rendered)
+    click.echo(f"\n[ANNOTATED PDF] Saved: {outcome['output_path']}")
+    click.echo(
+        f"[PDF ANNOTATIONS] {ann['highlighted_count']} inline highlight(s), "
+        f"{ann['sticky_note_count']} margin sticky note(s) across {ann['page_count']} page(s)."
+    )
+    for warn in ann.get("compatibility_warnings", []):
+        click.echo(f"[PDF COMPATIBILITY NOTE] {warn}")
+
+
 @main.command()
 @click.option("--layer", type=click.Choice(["discovery", "verification", "structural", "aggregation"]), default=None)
 @click.option("--search", "-s", type=str, default="")

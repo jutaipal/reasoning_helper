@@ -187,20 +187,26 @@ def extract_pdf_bytes(data: bytes, filename: str = "document.pdf") -> tuple[str,
         from pypdf import PdfReader  # type: ignore[import-not-found]
 
         reader = PdfReader(io.BytesIO(data))
-        pages = []
-        for idx, page in enumerate(reader.pages, start=1):
-            pages.append(f"## Page {idx}\n{(page.extract_text() or '').strip()}")
-        return "\n\n".join(pages).strip(), warnings
-    except ImportError:
+        pages = [f"## Page {idx}\n{(page.extract_text() or '').strip()}" for idx, page in enumerate(reader.pages, start=1) if (page.extract_text() or "").strip()]
+        if pages:
+            return "\n\n".join(pages).strip(), warnings
+    except Exception:
         pass
 
     try:
-        import fitz  # type: ignore[import-not-found]
+        try:
+            import pymupdf as fitz  # type: ignore[import-not-found]
+        except ImportError:
+            import fitz  # type: ignore[import-not-found]
 
         doc = fitz.open(stream=data, filetype="pdf")
-        pages = [f"## Page {idx}\n{page.get_text('text').strip()}" for idx, page in enumerate(doc, start=1)]
-        return "\n\n".join(pages).strip(), warnings
-    except ImportError:
+        try:
+            pages = [f"## Page {idx}\n{page.get_text('text').strip()}" for idx, page in enumerate(doc, start=1) if page.get_text("text").strip()]
+        finally:
+            doc.close()
+        if pages:
+            return "\n\n".join(pages).strip(), warnings
+    except Exception:
         pass
 
     if shutil.which("pdftotext"):

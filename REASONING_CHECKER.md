@@ -59,7 +59,33 @@ See [integrations/google_docs/README.md](integrations/google_docs/README.md) for
 - **1-Click Template Doc ("Make a Copy"):** Share a `/copy` link to a pre-configured doc so colleagues get the sidebar and Google Docs API service automatically with zero code pasting.
 - **1-File Install (`integrations/google_docs/Code.gs`):** Paste a single self-contained file into *Extensions → Apps Script* + enable **Services (+) → Google Docs API** for native **Track Changes (*Suggesting mode*)** edits with attached reasoning explanations, plus anchored margin comments for complex methodological issues.
 - **Google Workspace Marketplace Add-on ([MARKETPLACE_SETUP.md](integrations/google_docs/MARKETPLACE_SETUP.md)):** Publish once (Private for a university/lab domain with no Google review wait, or Public) so **Reasoning Helper** appears under *Extensions → Reasoning Helper* in every Google Doc automatically.
-- **CLI / Agent Connector (`reasoning-check gdoc <DOC_URL> [code.ipynb] --comment`):** Reads a Google Doc via `gdocs`, optionally pairs it with local analysis code, and posts findings back as duplicate-safe native anchored comments.
+- **PDF / Web Full-Text → Audited Google Doc Filter (`import-gdoc`):** Convert a local PDF/DOCX/LaTeX or open-access web article URL straight into a private Google Doc with native anchored comments.
+- **CLI / Agent Connector (`reasoning-check gdoc <DOC_URL> [code.ipynb] --comment`):** Reads an existing Google Doc via `gdocs`, optionally pairs it with local analysis code, and posts findings back as duplicate-safe native anchored comments.
+
+## Direct PDF Highlighting & Comments (`annotate-pdf`)
+
+Highlight and comment directly on a PDF without altering its layout, figures, tables, or equations (requires `pip install pymupdf` or `pip install -e ".[pdf]"`):
+
+```bash
+# Directly highlight & add popup comments to a local PDF (writes paper_audited.pdf)
+python3 -m reasoning_checker annotate-pdf paper.pdf
+
+# Annotate a web PDF URL (or arXiv /abs/ link) to a custom path
+python3 -m reasoning_checker annotate-pdf "https://arxiv.org/pdf/2401.00001.pdf" -o reviewed.pdf
+
+# Pair a PDF manuscript with local analysis code to catch code-vs-text leakage too
+python3 -m reasoning_checker annotate-pdf paper.pdf analysis.ipynb
+```
+
+Each finding becomes a standard color-coded ISO PDF **Highlight** (coral = Verification, amber = Discovery, lavender = Structural, teal = Aggregation) with a clickable **popup comment** readable in **Apple Preview, Adobe Acrobat, Zotero, Paperpile, Chrome, and Firefox**, plus an Audit Summary sticky note on page 1.
+
+### PDF Compatibility Notes
+- **Works best on:** Modern text-layer scientific PDFs (bioRxiv, arXiv, journal articles, Word/LaTeX-exported manuscripts and grants). Word-sequence matching handles **two-column layouts**, **ligatures** (`fi`/`fl`), **smart quotes**, and **hyphenated line wraps** across lines.
+- **Scanned image-only PDFs:** PDFs without an embedded text layer cannot be highlighted directly; `annotate-pdf` detects this and tells you to run OCR first (e.g. `ocrmypdf input.pdf searchable.pdf`).
+- **Password-protected / locked PDFs:** Password-protected PDFs cannot be opened without decryption; PDFs with an annotation-restriction flag emit a compatibility warning and save an unlocked annotated copy.
+- **Custom/older math fonts & cross-page spans:** If a rare PDF has garbled `ToUnicode` font mappings (or a finding targets a paired code file), `annotate-pdf` automatically falls back to a native **margin sticky-note comment** on the relevant page rather than silently dropping the finding.
+- **No Track Changes in PDF:** Unlike Google Docs (`Suggesting mode`), the PDF standard does not support clickable Accept/Reject inline rewrites — suggested rewording appears inside each highlight's popup comment note.
+
 
 
 

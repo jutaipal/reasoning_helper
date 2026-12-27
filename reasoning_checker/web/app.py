@@ -294,6 +294,48 @@ def create_app() -> FastAPI:
             "audit": outcome["result"].model_dump(mode="json"),
         }
 
+    @app.post("/api/annotate-pdf")
+    async def annotate_uploaded_pdf(
+        file: UploadFile = File(...),
+        provider: str = Form(default="gemini"),
+        model: str | None = Form(default=None),
+        fast_mode: bool = Form(default=True),
+        x_api_key: str | None = Header(default=None),
+    ) -> Any:
+        """Audit an uploaded PDF and return a natively highlighted + commented PDF file."""
+        import tempfile
+        from fastapi.responses import Response
+
+        from ..pdf_annotate import PdfAnnotateError, audit_and_annotate_pdf
+
+        raw = await file.read()
+        fname = file.filename or "manuscript.pdf"
+        if raw[:5] != b"%PDF-":
+            raise HTTPException(status_code=400, detail="Uploaded file is not a valid PDF.")
+
+        with tempfile.TemporaryDirectory() as tmpdir:
+            in_path = Path(tmpdir) / fname
+            out_path = Path(tmpdir) / f"{Path(fname).stem}_audited.pdf"
+            in_path.write_bytes(raw)
+            cfg = AuditConfig(provider=provider, model=model or None, fast_mode=fast_mode)  # type: ignore[arg-type]
+            try:
+                outcome = audit_and_annotate_pdf(in_path, output_path=out_path, config=cfg, api_key=x_api_key)
+            except (PdfAnnotateError, ProviderError) as exc:
+                raise HTTPException(status_code=422, detail=str(exc)) from exc
+            pdf_out = out_path.read_bytes()
+
+        ann = outcome["annotation_summary"]
+        return Response(
+            content=pdf_out,
+            media_type="application/pdf",
+            headers={
+                "Content-Disposition": f'attachment; filename="{Path(fname).stem}_audited.pdf"',
+                "X-Reasoning-Findings": str(ann["total_findings"]),
+                "X-Reasoning-Highlights": str(ann["highlighted_count"]),
+                "X-Reasoning-Sticky-Notes": str(ann["sticky_note_count"]),
+            },
+        )
+
     return app
 
 
