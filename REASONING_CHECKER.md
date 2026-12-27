@@ -55,8 +55,11 @@ See [benchmarks/CALIBRATION_REPORT.md](benchmarks/CALIBRATION_REPORT.md) for ano
 
 ## Google Docs Integration
 
-See [integrations/google_docs/README.md](integrations/google_docs/README.md) for both Google Docs workflows:
-- **Native Sidebar Add-on (`integrations/google_docs/Code.gs` + `Sidebar.html`):** Paste into *Extensions → Apps Script* for a Grammarly-style sidebar directly inside Google Docs (in-doc highlights, cross-section jumps, 1-click Apply Rewrite, zero Python needed).
+See [integrations/google_docs/README.md](integrations/google_docs/README.md) for clear step-by-step installation instructions across all workflows:
+- **1-Click Template Doc ("Make a Copy"):** Share a `/copy` link to a pre-configured doc so colleagues get the sidebar and Google Docs API service automatically with zero code pasting.
+- **1-File Install (`integrations/google_docs/Code.gs`):** Paste a single self-contained file into *Extensions → Apps Script* + enable **Services (+) → Google Docs API** for native **Track Changes (*Suggesting mode*)** edits with attached reasoning explanations, plus anchored margin comments for complex methodological issues.
+- **Google Workspace Marketplace Add-on ([MARKETPLACE_SETUP.md](integrations/google_docs/MARKETPLACE_SETUP.md)):** Publish once (Private for a university/lab domain with no Google review wait, or Public) so **Reasoning Helper** appears under *Extensions → Reasoning Helper* in every Google Doc automatically.
 - **CLI / Agent Connector (`reasoning-check gdoc <DOC_URL> [code.ipynb] --comment`):** Reads a Google Doc via `gdocs`, optionally pairs it with local analysis code, and posts findings back as duplicate-safe native anchored comments.
+
 
 

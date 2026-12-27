@@ -88,6 +88,8 @@ When an $X$-dimensional system has a compressible predictive solution of strictl
 
 Start with [AGENTS.md](AGENTS.md). Retrieve [CHECKLIST.md](CHECKLIST.md) or [FAILURE_MODES.md](FAILURE_MODES.md) when relevant rather than loading all notes routinely. See [THEORY_OF_EXPERIMENTAL_SCIENCE.md](THEORY_OF_EXPERIMENTAL_SCIENCE.md) and [TRADEOFFS.md](TRADEOFFS.md) for formalised mathematical work, and [REFERENCES.md](REFERENCES.md) for annotated literature on human and AI reasoning and further reading.
 
+To run the automated scientific reasoning checker (`F01`–`F41`) on manuscripts, see [REASONING_CHECKER.md](REASONING_CHECKER.md) (Web UI, CLI, and Python API) or [integrations/google_docs/README.md](integrations/google_docs/README.md) for Google Docs installation (1-click template copy, 1-file `Code.gs` paste, or Google Workspace Marketplace Add-on with native Track Changes and explanatory comments).
+
 ## Research programme
 
 Compare heuristic-only, conventional review and layered reasoning under matched computational budgets. Use unseen, semantically varied scientific problems, including rare valid mechanisms, tempting false hypotheses, and noise-only inputs. Measure discovery recall, false acceptance, false rejection, abstention, time, tokens, total compute and undetected errors. Record failures by layer and test ablations. Avoid treating agreement between agents as ground truth.

@@ -1,20 +1,28 @@
 /**
- * Reasoning Helper — Native Google Docs Sidebar Add-on (Apps Script)
+ * Reasoning Helper — Single-File Google Docs Add-on (Apps Script)
  * Grounded in FAILURE_MODES.md (F01-F41) and REASONING_LAYERS.md.
  *
+ * Works BOTH as:
+ *   1. A 1-file personal/template script (paste ONLY this file into Code.gs — no Sidebar.html needed!), AND
+ *   2. A Google Workspace Marketplace Editor Add-on (Private lab/university domain or Public Marketplace).
+ *
  * Features:
- * - Full-document Gemini reasoning audit with Stage 3 false-positive filtering.
+ * - Full-document Gemini reasoning audit with Stage 3 false-positive filtering and 503/429 retry + fallback.
  * - Native Google Docs Track Changes (Suggesting mode via Docs API v1 `writeMode: "SUGGEST"`)
  *   with automatic reasoning explanations attached as replies (`addCommentReply`).
  * - Native text-anchored margin comments (`insertComment`) for complex methodological,
  *   statistical, or experimental issues where a simple prose rewrite is not appropriate.
  *
- * Setup:
+ * 1-File Setup in Any Google Doc:
  * 1. Open Google Doc -> Extensions -> Apps Script.
- * 2. Paste Code.gs and Sidebar.html.
- * 3. Click Services (+) on the left -> select "Google Docs API" -> Add (required for Track Changes & native comments).
- * 4. Save, reload Google Doc, open Reasoning Helper -> Open Checker Sidebar.
+ * 2. Replace everything in Code.gs with this file.
+ * 3. Click Services (+) on the left -> select "Google Docs API" -> Add.
+ * 4. Click Save (Ctrl+S / Cmd+S), reload your Google Doc, open Reasoning Helper -> Open Checker Sidebar.
  */
+
+// Set to false when publishing to the public Google Workspace Marketplace
+// (public Editor Add-ons should only appear under Extensions -> Reasoning Helper).
+const SHOW_TOP_LEVEL_MENU = true;
 
 const DEFAULT_GEMINI_MODEL = "gemini-3.5-flash-lite";
 const FALLBACK_GEMINI_MODELS = [
@@ -118,31 +126,63 @@ For each candidate finding:
 Return ONLY valid JSON: {"summary": "...", "dropped_count": 0, "kept_findings": [ ... ]}`;
 
 // ============================================================================
-// Menu, Sidebar & User Settings
+// Menu, Marketplace Add-on Lifecycle, Sidebar & User Settings
 // ============================================================================
 
-function onOpen() {
-  DocumentApp.getUi()
-    .createMenu("Reasoning Helper")
+function onInstall(e) {
+  onOpen(e);
+}
+
+function onOpen(e) {
+  const ui = DocumentApp.getUi();
+  // Register under Extensions -> Reasoning Helper (required for Workspace Marketplace Add-ons;
+  // strictly uses only UI methods so it succeeds in AuthMode.NONE).
+  ui.createAddonMenu()
     .addItem("Open Checker Sidebar", "showSidebar")
     .addItem("Set Gemini API Key", "promptApiKey")
     .addSeparator()
     .addItem("Clear Reasoning Highlights", "clearHighlights")
     .addToUi();
+
+  // Also add a convenient top-level menu in personal/template docs when not running in AuthMode.NONE.
+  const isAuthModeNone = Boolean(e && e.authMode && String(e.authMode) === "NONE");
+  if (SHOW_TOP_LEVEL_MENU && !isAuthModeNone) {
+    ui.createMenu("Reasoning Helper")
+      .addItem("Open Checker Sidebar", "showSidebar")
+      .addItem("Set Gemini API Key", "promptApiKey")
+      .addSeparator()
+      .addItem("Clear Reasoning Highlights", "clearHighlights")
+      .addToUi();
+  }
 }
 
 function showSidebar() {
-  const html = HtmlService.createHtmlOutputFromFile("Sidebar")
+  const html = HtmlService.createHtmlOutput(SIDEBAR_HTML)
     .setTitle("Reasoning Helper")
     .setWidth(360);
   DocumentApp.getUi().showSidebar(html);
+}
+
+function _getOrgApiKey() {
+  try {
+    const sp = PropertiesService.getScriptProperties();
+    return (sp.getProperty("RH_GEMINI_API_KEY") || sp.getProperty("GEMINI_API_KEY") || "").trim();
+  } catch (e) {
+    return "";
+  }
+}
+
+function _resolveGeminiApiKey() {
+  const userKey = (PropertiesService.getUserProperties().getProperty("RH_GEMINI_API_KEY") || "").trim();
+  if (userKey) return userKey;
+  return _getOrgApiKey();
 }
 
 function promptApiKey() {
   const ui = DocumentApp.getUi();
   const res = ui.prompt(
     "Set Gemini API Key",
-    "Paste your Google AI Studio key (AIza...). Stored privately in your user properties (never inside the doc).",
+    "Paste your Google AI Studio key (AIza...). Stored privately in your Google account (never inside the doc).",
     ui.ButtonSet.OK_CANCEL
   );
   if (res.getSelectedButton() === ui.Button.OK) {
@@ -156,8 +196,12 @@ function promptApiKey() {
 
 function getSettings() {
   const props = PropertiesService.getUserProperties();
+  const hasUserKey = Boolean((props.getProperty("RH_GEMINI_API_KEY") || "").trim());
+  const hasOrgKey = Boolean(_getOrgApiKey());
   return {
-    hasApiKey: Boolean(props.getProperty("RH_GEMINI_API_KEY")),
+    hasApiKey: hasUserKey || hasOrgKey,
+    hasUserKey: hasUserKey,
+    hasOrgKey: hasOrgKey,
     model: props.getProperty("RH_MODEL") || DEFAULT_GEMINI_MODEL,
     serverUrl: props.getProperty("RH_SERVER_URL") || "",
     autoAnnotate: props.getProperty("RH_AUTO_ANNOTATE") === "true",
@@ -342,7 +386,7 @@ function runReasoningAudit(options) {
   let modelUsed = model;
 
   if (serverUrl) {
-    const apiKey = props.getProperty("RH_GEMINI_API_KEY") || "";
+    const apiKey = _resolveGeminiApiKey();
     const headers = {};
     if (apiKey) headers["X-API-Key"] = apiKey;
     const resp = UrlFetchApp.fetch(serverUrl.replace(/\/$/, "") + "/api/check", {
@@ -378,9 +422,9 @@ function runReasoningAudit(options) {
       discriminating_test: f.discriminating_test || null,
     }));
   } else {
-    const apiKey = props.getProperty("RH_GEMINI_API_KEY");
+    const apiKey = _resolveGeminiApiKey();
     if (!apiKey) {
-      throw new Error("No Gemini API key set. Click 'Settings' in the sidebar or 'Reasoning Helper -> Set Gemini API Key'.");
+      throw new Error("No Gemini API key set. Click 'Settings' in the sidebar and paste a free Google AI Studio key (AIza...).");
     }
     const userPrompt =
       "### FAILURE MODES CATALOG (F01-F41)\n" + COMPACT_CATALOG +
@@ -994,3 +1038,528 @@ function applyRewrite(oldQuote, newText) {
   txt.setBackgroundColor(s, s + newText.length - 1, null);
   return true;
 }
+
+// ============================================================================
+// Bundled Sidebar UI HTML (Single-File Install — no separate Sidebar.html needed)
+// ============================================================================
+
+const SIDEBAR_HTML = [
+  "<!DOCTYPE html>",
+  "<html>",
+  "<head>",
+  "  <base target=\"_top\" />",
+  "  <style>",
+  "    :root {",
+  "      --bg: #f7f8fc;",
+  "      --surface: #ffffff;",
+  "      --border: #dfe4ee;",
+  "      --text: #162032;",
+  "      --muted: #5b677c;",
+  "      --accent: #2563eb;",
+  "      --verification: #dc2626;",
+  "      --discovery: #d97706;",
+  "      --structural: #7c3aed;",
+  "      --aggregation: #0d9488;",
+  "    }",
+  "    * { box-sizing: border-box; }",
+  "    body {",
+  "      margin: 0;",
+  "      padding: 12px;",
+  "      font-family: -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif;",
+  "      background: var(--bg);",
+  "      color: var(--text);",
+  "      font-size: 12.5px;",
+  "    }",
+  "    .top {",
+  "      display: flex;",
+  "      align-items: center;",
+  "      justify-content: space-between;",
+  "      margin-bottom: 10px;",
+  "    }",
+  "    .title { font-weight: 700; font-size: 14px; }",
+  "    .sub { font-size: 11px; color: var(--muted); }",
+  "    .row { display: flex; gap: 6px; margin-bottom: 8px; flex-wrap: wrap; align-items: center; }",
+  "    button {",
+  "      border: 1px solid var(--border);",
+  "      background: var(--surface);",
+  "      color: var(--text);",
+  "      border-radius: 7px;",
+  "      padding: 6px 10px;",
+  "      font-size: 12px;",
+  "      font-weight: 600;",
+  "      cursor: pointer;",
+  "    }",
+  "    button:hover { background: #eef2f8; }",
+  "    button:disabled { opacity: 0.55; cursor: wait; }",
+  "    button.primary {",
+  "      background: var(--accent);",
+  "      border-color: var(--accent);",
+  "      color: #fff;",
+  "      flex: 1;",
+  "    }",
+  "    button.primary:hover { background: #1d4ed8; }",
+  "    button.suggest {",
+  "      background: #ecfdf5;",
+  "      border-color: #86efac;",
+  "      color: #166534;",
+  "    }",
+  "    button.suggest:hover { background: #dcfce7; }",
+  "    button.comment {",
+  "      background: #eff6ff;",
+  "      border-color: #93c5fd;",
+  "      color: #1e40af;",
+  "    }",
+  "    button.comment:hover { background: #dbeafe; }",
+  "    button.sm { padding: 4px 8px; font-size: 11px; }",
+  "    .settings {",
+  "      background: var(--surface);",
+  "      border: 1px solid var(--border);",
+  "      border-radius: 9px;",
+  "      padding: 10px;",
+  "      margin-bottom: 10px;",
+  "      display: none;",
+  "    }",
+  "    .settings label { display: block; font-size: 11px; font-weight: 600; margin-top: 6px; color: var(--muted); }",
+  "    .settings input[type=\"text\"],",
+  "    .settings input[type=\"password\"],",
+  "    .settings select {",
+  "      width: 100%;",
+  "      margin-top: 3px;",
+  "      padding: 5px 7px;",
+  "      border: 1px solid var(--border);",
+  "      border-radius: 6px;",
+  "      font-size: 12px;",
+  "    }",
+  "    .check-row {",
+  "      display: flex;",
+  "      gap: 6px;",
+  "      align-items: flex-start;",
+  "      margin-top: 8px;",
+  "      font-size: 11.5px;",
+  "      color: var(--text);",
+  "      cursor: pointer;",
+  "    }",
+  "    .check-row input { margin-top: 2px; }",
+  "    .summary {",
+  "      background: var(--surface);",
+  "      border: 1px solid var(--border);",
+  "      border-radius: 9px;",
+  "      padding: 9px 10px;",
+  "      margin-bottom: 8px;",
+  "      line-height: 1.45;",
+  "    }",
+  "    .summary.clean { background: #f0fdf4; border-color: #86efac; color: #166534; }",
+  "    .notice {",
+  "      background: #ecfdf5;",
+  "      border: 1px solid #86efac;",
+  "      color: #166534;",
+  "      border-radius: 8px;",
+  "      padding: 7px 9px;",
+  "      margin-bottom: 8px;",
+  "      font-size: 11.5px;",
+  "      line-height: 1.4;",
+  "      display: none;",
+  "    }",
+  "    .error {",
+  "      background: #fef2f2;",
+  "      border: 1px solid #fecaca;",
+  "      color: #991b1b;",
+  "      border-radius: 8px;",
+  "      padding: 8px 10px;",
+  "      margin-bottom: 8px;",
+  "      font-size: 11.5px;",
+  "      line-height: 1.45;",
+  "      display: none;",
+  "    }",
+  "    .batch-bar {",
+  "      display: none;",
+  "      gap: 6px;",
+  "      margin-bottom: 8px;",
+  "    }",
+  "    .batch-bar button { flex: 1; font-size: 11.3px; padding: 6px 8px; }",
+  "    .card {",
+  "      background: var(--surface);",
+  "      border: 1px solid var(--border);",
+  "      border-left: 4px solid var(--accent);",
+  "      border-radius: 9px;",
+  "      padding: 10px;",
+  "      margin-bottom: 10px;",
+  "    }",
+  "    .card.verification { border-left-color: var(--verification); }",
+  "    .card.discovery { border-left-color: var(--discovery); }",
+  "    .card.structural { border-left-color: var(--structural); }",
+  "    .card.aggregation { border-left-color: var(--aggregation); }",
+  "    .badges { display: flex; gap: 5px; flex-wrap: wrap; align-items: center; margin-bottom: 5px; }",
+  "    .badge {",
+  "      font-size: 10px;",
+  "      font-weight: 700;",
+  "      padding: 2px 6px;",
+  "      border-radius: 5px;",
+  "      text-transform: uppercase;",
+  "    }",
+  "    .badge.fm { background: #1e293b; color: #fff; }",
+  "    .badge.verification { background: #fee2e2; color: #991b1b; }",
+  "    .badge.discovery { background: #fef3c7; color: #92400e; }",
+  "    .badge.structural { background: #ede9fe; color: #5b21b6; }",
+  "    .badge.aggregation { background: #ccfbf1; color: #115e59; }",
+  "    .badge.mode-suggest { background: #dcfce7; color: #166534; }",
+  "    .badge.mode-comment { background: #dbeafe; color: #1e40af; }",
+  "    .card-title { font-weight: 700; font-size: 12.8px; margin-bottom: 5px; }",
+  "    .quote {",
+  "      font-family: ui-monospace, monospace;",
+  "      font-size: 11px;",
+  "      background: #f1f4f9;",
+  "      padding: 5px 7px;",
+  "      border-radius: 6px;",
+  "      margin-bottom: 6px;",
+  "      cursor: pointer;",
+  "      color: #334155;",
+  "    }",
+  "    .quote:hover { background: #e2e8f0; }",
+  "    .rel {",
+  "      background: #f0f9ff;",
+  "      border: 1px solid #bae6fd;",
+  "      border-radius: 6px;",
+  "      padding: 6px 7px;",
+  "      margin: 6px 0;",
+  "      font-size: 11.5px;",
+  "    }",
+  "    .rel a { color: #0369a1; font-weight: 700; cursor: pointer; text-decoration: underline; }",
+  "    .rewrite {",
+  "      background: #f0fdf4;",
+  "      border: 1px solid #bbf7d0;",
+  "      border-radius: 6px;",
+  "      padding: 6px 7px;",
+  "      margin: 6px 0;",
+  "      color: #14532d;",
+  "      font-size: 11.8px;",
+  "    }",
+  "    .test {",
+  "      background: #faf5ff;",
+  "      border: 1px solid #e9d5ff;",
+  "      border-radius: 6px;",
+  "      padding: 6px 7px;",
+  "      margin: 6px 0;",
+  "      color: #581c87;",
+  "      font-size: 11.5px;",
+  "    }",
+  "    .filters { display: flex; gap: 4px; flex-wrap: wrap; margin-bottom: 8px; }",
+  "    .chip { border-radius: 999px; font-size: 11px; padding: 3px 8px; }",
+  "    .chip.active { background: var(--text); color: #fff; border-color: var(--text); }",
+  "  </style>",
+  "</head>",
+  "<body>",
+  "  <div class=\"top\">",
+  "    <div>",
+  "      <div class=\"title\">Reasoning Helper</div>",
+  "      <div class=\"sub\">Track Changes &amp; Comments \u00b7 F01\u2013F41</div>",
+  "    </div>",
+  "    <button type=\"button\" class=\"sm\" id=\"toggleSettingsBtn\">Settings</button>",
+  "  </div>",
+  "",
+  "  <div class=\"settings\" id=\"settingsBox\">",
+  "    <label>Gemini API Key (saved privately for your account)</label>",
+  "    <input type=\"password\" id=\"apiKeyInput\" placeholder=\"AIza... (leave blank to keep saved)\" />",
+  "    <div class=\"sub\" id=\"keyStatusNote\" style=\"margin-top:3px;\"></div>",
+  "    <label>Gemini Model</label>",
+  "    <select id=\"modelSelect\">",
+  "      <option value=\"gemini-3.5-flash-lite\">gemini-3.5-flash-lite (Fast / Free Tier)</option>",
+  "      <option value=\"gemini-flash-lite-latest\">gemini-flash-lite-latest (Auto-routed Fast)</option>",
+  "      <option value=\"gemini-3.1-flash-lite\">gemini-3.1-flash-lite (Reliable Backup)</option>",
+  "      <option value=\"gemini-3.5-flash\">gemini-3.5-flash (May be busy on Free Tier)</option>",
+  "      <option value=\"gemini-3.1-pro-preview\">gemini-3.1-pro-preview (Deepest)</option>",
+  "    </select>",
+  "    <label>Optional Self-Hosted Checker URL (leave blank to call Gemini directly)</label>",
+  "    <input type=\"text\" id=\"serverUrlInput\" placeholder=\"https://your-checker-server (optional)\" />",
+  "    <label class=\"check-row\">",
+  "      <input type=\"checkbox\" id=\"autoAnnotateChk\" />",
+  "      <span>Auto-apply Track Changes &amp; margin comments right after Check Document</span>",
+  "    </label>",
+  "    <div class=\"row\" style=\"margin-top:8px;margin-bottom:0;\">",
+  "      <button type=\"button\" class=\"primary sm\" id=\"saveSettingsBtn\">Save Settings</button>",
+  "    </div>",
+  "  </div>",
+  "",
+  "  <div class=\"row\">",
+  "    <button type=\"button\" class=\"primary\" id=\"checkBtn\">Check Document</button>",
+  "    <button type=\"button\" class=\"sm\" id=\"clearBtn\" title=\"Remove pastel reasoning highlights\">Clear</button>",
+  "  </div>",
+  "",
+  "  <div class=\"error\" id=\"errBox\"></div>",
+  "  <div class=\"notice\" id=\"noticeBox\"></div>",
+  "  <div id=\"summaryBox\"></div>",
+  "",
+  "  <div class=\"batch-bar\" id=\"batchBar\">",
+  "    <button type=\"button\" class=\"suggest\" id=\"smartApplyAllBtn\" title=\"Insert Track Changes (+ explanation reply) for wording fixes, and margin comments for complex methodological issues\">",
+  "      Suggest &amp; Comment All",
+  "    </button>",
+  "    <button type=\"button\" class=\"comment\" id=\"commentAllBtn\" title=\"Post all findings as anchored margin comments without proposing text changes\">",
+  "      Comment All",
+  "    </button>",
+  "  </div>",
+  "",
+  "  <div class=\"filters\" id=\"filterBar\" style=\"display:none;\">",
+  "    <button type=\"button\" class=\"chip active\" data-layer=\"all\">All</button>",
+  "    <button type=\"button\" class=\"chip\" data-layer=\"verification\">Verification</button>",
+  "    <button type=\"button\" class=\"chip\" data-layer=\"discovery\">Discovery</button>",
+  "    <button type=\"button\" class=\"chip\" data-layer=\"structural\">Structural</button>",
+  "  </div>",
+  "",
+  "  <div id=\"cards\"></div>",
+  "",
+  "  <script>",
+  "    let latestFindings = [];",
+  "    let activeLayer = \"all\";",
+  "",
+  "    const $ = (id) => document.getElementById(id);",
+  "    const esc = (s) => String(s || \"\").replace(/&/g, \"&amp;\").replace(/</g, \"&lt;\").replace(/>/g, \"&gt;\").replace(/\"/g, \"&quot;\");",
+  "",
+  "    function showErr(msg) {",
+  "      $(\"errBox\").textContent = msg || \"\";",
+  "      $(\"errBox\").style.display = msg ? \"block\" : \"none\";",
+  "    }",
+  "",
+  "    function showNotice(msg) {",
+  "      $(\"noticeBox\").textContent = msg || \"\";",
+  "      $(\"noticeBox\").style.display = msg ? \"block\" : \"none\";",
+  "    }",
+  "",
+  "    function formatApplyReport(report) {",
+  "      if (!report) return \"\";",
+  "      const parts = [];",
+  "      if (report.suggestedCount) {",
+  "        parts.push(report.suggestedCount + \" Track Changes edit(s) with explanation\");",
+  "      }",
+  "      if (report.commentCount) {",
+  "        parts.push(report.commentCount + \" margin comment(s)\");",
+  "      }",
+  "      if (report.skippedCount) {",
+  "        parts.push(report.skippedCount + \" skipped\");",
+  "      }",
+  "      let msg = parts.length ? \"Added to doc: \" + parts.join(\" \u00b7 \") + \".\" : \"No changes were applied.\";",
+  "      if (report.warnings && report.warnings.length) {",
+  "        msg += \" (\" + report.warnings[0] + \")\";",
+  "      }",
+  "      return msg;",
+  "    }",
+  "",
+  "    function renderCards() {",
+  "      const visible = latestFindings.filter((f) => activeLayer === \"all\" || f.layer === activeLayer);",
+  "      $(\"cards\").innerHTML = visible.map((f, idx) => {",
+  "        const isSuggest = f.recommended_action === \"suggest_edit\" && Boolean(f.suggested_rewrite);",
+  "        const modeBadge = isSuggest",
+  "          ? `<span class=\"badge mode-suggest\">Track Changes</span>`",
+  "          : `<span class=\"badge mode-comment\">Comment (Complex)</span>`;",
+  "        return `",
+  "        <div class=\"card ${esc(f.layer)}\">",
+  "          <div class=\"badges\">",
+  "            <span class=\"badge fm\">${esc(f.failure_mode_id)}</span>",
+  "            <span class=\"badge ${esc(f.layer)}\">${esc(f.layer)}</span>",
+  "            ${modeBadge}",
+  "            <span class=\"sub\" style=\"margin-left:auto\">${esc(f.severity)} \u00b7 ${Math.round((f.confidence || 0.7) * 100)}%</span>",
+  "          </div>",
+  "          <div class=\"card-title\">${esc(f.title)}</div>",
+  "          ${f.flagged_quote ? `<div class=\"quote\" data-jump=\"${idx}\" title=\"Click to jump to passage in doc\">\u201c${esc(f.flagged_quote.slice(0, 180))}\u201d</div>` : \"\"}",
+  "          <div style=\"line-height:1.45;margin-bottom:5px;\">${esc(f.explanation)}</div>",
+  "          ${f.related_quote ? `<div class=\"rel\"><b>Cross-section link:</b> ${esc(f.related_note || \"Remote context\")}<br/><a data-jumprel=\"${idx}\">Jump to \u201c${esc(f.related_quote.slice(0, 80))}\u2026\u201d</a></div>` : \"\"}",
+  "          ${f.suggested_rewrite ? `<div class=\"rewrite\"><b>Suggested wording (Track Changes):</b><br/>${esc(f.suggested_rewrite)}</div>` : \"\"}",
+  "          ${f.discriminating_test ? `<div class=\"test\"><b>Suggested check / analysis:</b> ${esc(f.discriminating_test)}</div>` : \"\"}",
+  "          <div class=\"row\" style=\"margin-top:6px;margin-bottom:0;\">",
+  "            ${f.flagged_quote ? `<button type=\"button\" class=\"sm\" data-jump=\"${idx}\">Jump</button>` : \"\"}",
+  "            ${f.suggested_rewrite && f.flagged_quote ? `<button type=\"button\" class=\"sm suggest\" data-suggest=\"${idx}\" title=\"Insert green Track Changes suggestion + attach reasoning explanation\">Suggest Edit</button>` : \"\"}",
+  "            ${f.flagged_quote ? `<button type=\"button\" class=\"sm comment\" data-comment=\"${idx}\" title=\"Add anchored Google Docs margin comment explaining this point\">Add Comment</button>` : \"\"}",
+  "          </div>",
+  "        </div>",
+  "      `;",
+  "      }).join(\"\");",
+  "",
+  "      document.querySelectorAll(\"[data-jump]\").forEach((node) => {",
+  "        node.onclick = () => {",
+  "          const item = visible[Number(node.dataset.jump)];",
+  "          if (item && item.flagged_quote) google.script.run.jumpToQuote(item.flagged_quote);",
+  "        };",
+  "      });",
+  "      document.querySelectorAll(\"[data-jumprel]\").forEach((node) => {",
+  "        node.onclick = () => {",
+  "          const item = visible[Number(node.dataset.jumprel)];",
+  "          if (item && item.related_quote) google.script.run.jumpToQuote(item.related_quote);",
+  "        };",
+  "      });",
+  "      document.querySelectorAll(\"[data-suggest]\").forEach((node) => {",
+  "        node.onclick = () => {",
+  "          const item = visible[Number(node.dataset.suggest)];",
+  "          if (!item) return;",
+  "          showErr(\"\");",
+  "          showNotice(\"\");",
+  "          node.disabled = true;",
+  "          node.textContent = \"Suggesting\u2026\";",
+  "          google.script.run",
+  "            .withSuccessHandler((report) => {",
+  "              if (report && report.suggestedCount > 0) {",
+  "                node.textContent = \"Suggested \u2713\";",
+  "              } else if (report && report.commentCount > 0) {",
+  "                node.textContent = \"Commented \u2713\";",
+  "              } else {",
+  "                node.disabled = false;",
+  "                node.textContent = \"Suggest Edit\";",
+  "              }",
+  "              showNotice(formatApplyReport(report));",
+  "            })",
+  "            .withFailureHandler((err) => {",
+  "              node.disabled = false;",
+  "              node.textContent = \"Suggest Edit\";",
+  "              showErr(err.message || String(err));",
+  "            })",
+  "            .suggestEditWithExplanation(item);",
+  "        };",
+  "      });",
+  "      document.querySelectorAll(\"[data-comment]\").forEach((node) => {",
+  "        node.onclick = () => {",
+  "          const item = visible[Number(node.dataset.comment)];",
+  "          if (!item) return;",
+  "          showErr(\"\");",
+  "          showNotice(\"\");",
+  "          node.disabled = true;",
+  "          node.textContent = \"Posting\u2026\";",
+  "          google.script.run",
+  "            .withSuccessHandler((report) => {",
+  "              if (report && report.commentCount > 0) {",
+  "                node.textContent = \"Commented \u2713\";",
+  "              } else {",
+  "                node.disabled = false;",
+  "                node.textContent = \"Add Comment\";",
+  "              }",
+  "              showNotice(formatApplyReport(report));",
+  "            })",
+  "            .withFailureHandler((err) => {",
+  "              node.disabled = false;",
+  "              node.textContent = \"Add Comment\";",
+  "              showErr(err.message || String(err));",
+  "            })",
+  "            .addFindingComment(item);",
+  "        };",
+  "      });",
+  "    }",
+  "",
+  "    function runBatchApply(mode, btn) {",
+  "      if (!latestFindings.length) return;",
+  "      showErr(\"\");",
+  "      showNotice(\"\");",
+  "      const origText = btn.textContent;",
+  "      $(\"smartApplyAllBtn\").disabled = true;",
+  "      $(\"commentAllBtn\").disabled = true;",
+  "      btn.textContent = mode === \"comment_only\" ? \"Posting comments\u2026\" : \"Applying Track Changes\u2026\";",
+  "      google.script.run",
+  "        .withSuccessHandler((report) => {",
+  "          $(\"smartApplyAllBtn\").disabled = false;",
+  "          $(\"commentAllBtn\").disabled = false;",
+  "          btn.textContent = origText;",
+  "          showNotice(formatApplyReport(report));",
+  "        })",
+  "        .withFailureHandler((err) => {",
+  "          $(\"smartApplyAllBtn\").disabled = false;",
+  "          $(\"commentAllBtn\").disabled = false;",
+  "          btn.textContent = origText;",
+  "          showErr(err.message || String(err));",
+  "        })",
+  "        .applyFindingsToDoc(latestFindings, mode);",
+  "    }",
+  "",
+  "    $(\"toggleSettingsBtn\").onclick = () => {",
+  "      const box = $(\"settingsBox\");",
+  "      box.style.display = box.style.display === \"block\" ? \"none\" : \"block\";",
+  "    };",
+  "",
+  "    $(\"saveSettingsBtn\").onclick = () => {",
+  "      showErr(\"\");",
+  "      showNotice(\"\");",
+  "      google.script.run",
+  "        .withSuccessHandler(() => {",
+  "          $(\"apiKeyInput\").value = \"\";",
+  "          $(\"settingsBox\").style.display = \"none\";",
+  "          showNotice(\"Settings saved for your Google account.\");",
+  "        })",
+  "        .withFailureHandler((err) => showErr(err.message || String(err)))",
+  "        .saveSettings({",
+  "          apiKey: $(\"apiKeyInput\").value,",
+  "          model: $(\"modelSelect\").value,",
+  "          serverUrl: $(\"serverUrlInput\").value,",
+  "          autoAnnotate: $(\"autoAnnotateChk\").checked,",
+  "        });",
+  "    };",
+  "",
+  "    $(\"clearBtn\").onclick = () => {",
+  "      showErr(\"\");",
+  "      showNotice(\"\");",
+  "      google.script.run.clearHighlights();",
+  "    };",
+  "",
+  "    $(\"smartApplyAllBtn\").onclick = () => runBatchApply(\"smart\", $(\"smartApplyAllBtn\"));",
+  "    $(\"commentAllBtn\").onclick = () => runBatchApply(\"comment_only\", $(\"commentAllBtn\"));",
+  "",
+  "    document.querySelectorAll(\".chip\").forEach((chip) => {",
+  "      chip.onclick = () => {",
+  "        document.querySelectorAll(\".chip\").forEach((c) => c.classList.remove(\"active\"));",
+  "        chip.classList.add(\"active\");",
+  "        activeLayer = chip.dataset.layer;",
+  "        renderCards();",
+  "      };",
+  "    });",
+  "",
+  "    $(\"checkBtn\").onclick = () => {",
+  "      showErr(\"\");",
+  "      showNotice(\"\");",
+  "      $(\"checkBtn\").disabled = true;",
+  "      $(\"checkBtn\").textContent = \"Auditing full doc\u2026\";",
+  "      google.script.run",
+  "        .withSuccessHandler((res) => {",
+  "          $(\"checkBtn\").disabled = false;",
+  "          $(\"checkBtn\").textContent = \"Check Document\";",
+  "          latestFindings = res.findings || [];",
+  "          const n = latestFindings.length;",
+  "          const nSug = latestFindings.filter((f) => f.recommended_action === \"suggest_edit\" && f.suggested_rewrite).length;",
+  "          const nCom = n - nSug;",
+  "          const modelTag = res.modelUsed ? \" \u00b7 \" + esc(res.modelUsed) : \"\";",
+  "          $(\"summaryBox\").innerHTML = `",
+  "            <div class=\"summary ${n === 0 ? \"clean\" : \"\"}\">",
+  "              <b>${n === 0 ? \"Clean Pass\" : n + \" Item(s) Flagged\"}:</b> ${esc(res.summary)}",
+  "              <div class=\"sub\" style=\"margin-top:4px;\">~${res.estimatedTokens.toLocaleString()} tokens${modelTag} \u00b7 ${nSug} Track Changes \u00b7 ${nCom} Comment(s) \u00b7 Stage 3 filtered ${res.droppedCount} false alarm(s)</div>",
+  "            </div>",
+  "          `;",
+  "          $(\"batchBar\").style.display = n > 0 ? \"flex\" : \"none\";",
+  "          $(\"filterBar\").style.display = n > 0 ? \"flex\" : \"none\";",
+  "          if (res.autoReport) {",
+  "            showNotice(formatApplyReport(res.autoReport));",
+  "          }",
+  "          renderCards();",
+  "        })",
+  "        .withFailureHandler((err) => {",
+  "          $(\"checkBtn\").disabled = false;",
+  "          $(\"checkBtn\").textContent = \"Check Document\";",
+  "          showErr(err.message || String(err));",
+  "        })",
+  "        .runReasoningAudit({",
+  "          model: $(\"modelSelect\").value,",
+  "          serverUrl: $(\"serverUrlInput\").value,",
+  "          highlight: true,",
+  "          autoAnnotate: $(\"autoAnnotateChk\").checked,",
+  "        });",
+  "    };",
+  "",
+  "    google.script.run.withSuccessHandler((s) => {",
+  "      if (s.model) $(\"modelSelect\").value = s.model;",
+  "      if (s.serverUrl) $(\"serverUrlInput\").value = s.serverUrl;",
+  "      $(\"autoAnnotateChk\").checked = Boolean(s.autoAnnotate);",
+  "      if (s.hasOrgKey && !s.hasUserKey) {",
+  "        $(\"keyStatusNote\").textContent = \"Using shared lab/organization API key (paste your own above to override).\";",
+  "      } else if (s.hasUserKey) {",
+  "        $(\"keyStatusNote\").textContent = \"Personal Gemini API key saved privately in your Google account.\";",
+  "      }",
+  "      if (!s.hasApiKey && !s.serverUrl) {",
+  "        $(\"settingsBox\").style.display = \"block\";",
+  "      }",
+  "    }).getSettings();",
+  "  </script>",
+  "</body>",
+  "</html>"
+].join("\n");

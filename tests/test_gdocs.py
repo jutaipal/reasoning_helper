@@ -82,15 +82,18 @@ def test_post_findings_as_comments_is_idempotent() -> None:
 
 
 def test_apps_script_suggest_mode_and_complex_comments() -> None:
-    """Verify Code.gs Docs API v1 Track Changes + complex comment routing via Node.js."""
+    """Verify single-file Code.gs Track Changes + complex comments + embedded SIDEBAR_HTML via Node.js."""
     import re
     import shutil
     import subprocess
 
     repo_root = Path(__file__).resolve().parents[1]
     gdocs_dir = repo_root / "integrations" / "google_docs"
-    code_gs = (gdocs_dir / "Code.gs").read_text(encoding="utf-8")
-    sidebar_html = (gdocs_dir / "Sidebar.html").read_text(encoding="utf-8")
+    code_path = gdocs_dir / "Code.gs"
+    assert code_path.exists()
+    assert not (gdocs_dir / "Sidebar.html").exists(), "Sidebar.html should stay bundled inside single-file Code.gs"
+    assert (gdocs_dir / "MARKETPLACE_SETUP.md").exists()
+    assert (gdocs_dir / "PRIVACY.md").exists()
     manifest = json.loads((gdocs_dir / "appsscript.json").read_text(encoding="utf-8"))
 
     assert manifest["dependencies"]["enabledAdvancedServices"][0]["serviceId"] == "docs"
@@ -99,17 +102,92 @@ def test_apps_script_suggest_mode_and_complex_comments() -> None:
     if not shutil.which("node"):
         pytest.skip("node not installed")
 
-    # 1. Syntax-check Sidebar.html inline script
-    script_match = re.search(r"<script>([\s\S]*?)</script>", sidebar_html)
-    assert script_match is not None
-    sidebar_js = script_match.group(1)
-    proc_syntax = subprocess.run(
-        ["node", "-e", "new Function(process.argv[1]);", sidebar_js],
+    # 1. Verify bundled SIDEBAR_HTML syntax, Marketplace onInstall/onOpen AuthMode.NONE, and dual key resolution
+    lifecycle_harness = r"""
+const fs = require("fs");
+const vm = require("vm");
+const code = fs.readFileSync(process.argv[1], "utf8");
+
+const menuCalls = [];
+const makeMenu = (kind) => {
+  const m = {
+    addItem: () => m,
+    addSeparator: () => m,
+    addToUi: () => { menuCalls.push(kind); },
+  };
+  return m;
+};
+
+const userStore = {};
+const scriptStore = { RH_GEMINI_API_KEY: "org-shared-key" };
+
+const sandbox = {
+  console,
+  DocumentApp: {
+    getUi: () => ({
+      createAddonMenu: () => makeMenu("addon"),
+      createMenu: () => makeMenu("top"),
+      showSidebar: () => {},
+    }),
+  },
+  HtmlService: {
+    createHtmlOutput: (html) => ({
+      html,
+      setTitle: function () { return this; },
+      setWidth: function () { return this; },
+    }),
+  },
+  PropertiesService: {
+    getUserProperties: () => ({
+      getProperty: (k) => userStore[k] || null,
+      setProperty: (k, v) => { userStore[k] = v; },
+    }),
+    getScriptProperties: () => ({
+      getProperty: (k) => scriptStore[k] || null,
+    }),
+  },
+};
+
+vm.runInNewContext(code, sandbox);
+
+// AuthMode.NONE (published Marketplace Add-on): must ONLY register addon menu, never top menu
+sandbox.onOpen({ authMode: "NONE" });
+const noneCalls = menuCalls.slice();
+menuCalls.length = 0;
+
+// onInstall in AuthMode.FULL: registers both addon + top menu when SHOW_TOP_LEVEL_MENU=true
+sandbox.onInstall({ authMode: "FULL" });
+const fullCalls = menuCalls.slice();
+
+// Dual API key resolution: falls back to org key, then prefers personal key when set
+const orgKey = sandbox._resolveGeminiApiKey();
+const s1 = sandbox.getSettings();
+sandbox.saveSettings({ apiKey: "user-personal-key", model: "gemini-3.5-flash-lite", serverUrl: "", autoAnnotate: false });
+const personalKey = sandbox._resolveGeminiApiKey();
+const s2 = sandbox.getSettings();
+
+const sidebarHtml = vm.runInNewContext("SIDEBAR_HTML", sandbox);
+const m = sidebarHtml.match(/<script>([\s\S]*?)<\/script>/);
+if (!m) throw new Error("Missing <script> in bundled SIDEBAR_HTML");
+new Function(m[1]); // syntax-checks inline sidebar JS
+
+console.log(JSON.stringify({ noneCalls, fullCalls, orgKey, personalKey, s1, s2, htmlLen: sidebarHtml.length }));
+"""
+    proc_life = subprocess.run(
+        ["node", "-e", lifecycle_harness, str(code_path)],
         capture_output=True,
         text=True,
         check=False,
     )
-    assert proc_syntax.returncode == 0, f"Sidebar.html JS syntax error: {proc_syntax.stderr}"
+    assert proc_life.returncode == 0, f"Code.gs single-file/Marketplace check failed: {proc_life.stderr}"
+    life = json.loads(proc_life.stdout)
+    assert life["noneCalls"] == ["addon"]
+    assert life["fullCalls"] == ["addon", "top"]
+    assert life["orgKey"] == "org-shared-key"
+    assert life["s1"]["hasApiKey"] is True and life["s1"]["hasOrgKey"] is True and life["s1"]["hasUserKey"] is False
+    assert life["personalKey"] == "user-personal-key"
+    assert life["s2"]["hasUserKey"] is True
+    assert life["htmlLen"] > 5000
 
     # 2. Execute Code.gs against a mocked Google Docs API v1 server in Node
     harness = r"""
