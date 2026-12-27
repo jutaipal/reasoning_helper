@@ -42,6 +42,15 @@ The last one answers how fast freedom should grow with a track record. Raise g o
 - One agent, fixed terms, constant payoffs. Collusion, copies of the AI, renegotiation and changing abilities are not covered.
 - The model with a known last round is not covered; there the last round has no future to lose.
 
+## Open wall: the inputs cannot yet be measured
+
+- **Goal:** lower bounds on p, d and V − O that hold for an agent trying to mislead us.
+- **Where I stopped:** the proof takes these bounds as given. Asking the agent, or watching it at low stakes, cannot supply them (`record_is_not_proof`).
+- **Clues toward a solution:** p might be bounded without trusting the agent, by planting known breaks and counting how many the auditors catch. g can be capped by design. d and V − O are the hard part.
+- **Likely unlock:** choices with real cost to the agent that reveal V − O, or reading its valuation from internals.
+- **Smallest discriminating experiment:** train small networks with a known hidden gain g and random checks at rate p. See whether cheating stops where g = d·p·(V − O) predicts, and whether planted breaks estimate p correctly when the network knows some breaks are planted.
+- **Where the framing is most likely wrong:** a trained network may not compare plans at all, so its behaviour could ignore the condition.
+
 ## What is known
 
 The condition is standard: the no-shirking condition of Shapiro and Stiglitz (1984) and self-enforcing contracts (Levin 2003). Deals with misaligned AIs are already discussed, with credible human commitment as the main obstacle. The common-cause ceiling is standard reliability engineering. What is added here is only the machine-checked assembly.
