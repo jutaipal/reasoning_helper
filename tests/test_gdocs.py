@@ -257,3 +257,68 @@ console.log(JSON.stringify({ report, apiCalls }));
     assert "[Reasoning Helper · F16" in ic["content"]
     assert "Benjamini-Hochberg FDR" in ic["content"]
 
+
+def test_apps_script_503_retry_and_fallback() -> None:
+    """Verify Code.gs retries HTTP 503 demand spikes and falls back to the next healthy Gemini model."""
+    import shutil
+    import subprocess
+
+    if not shutil.which("node"):
+        pytest.skip("node not installed")
+
+    repo_root = Path(__file__).resolve().parents[1]
+    code_path = repo_root / "integrations" / "google_docs" / "Code.gs"
+
+    harness = r"""
+const fs = require("fs");
+const vm = require("vm");
+const code = fs.readFileSync(process.argv[1], "utf8");
+
+const triedModels = [];
+const sleeps = [];
+const sandbox = {
+  console,
+  Utilities: { sleep: (ms) => sleeps.push(ms) },
+  UrlFetchApp: {
+    fetch: (_url, opts) => {
+      const payload = JSON.parse(opts.payload);
+      triedModels.push(payload.model);
+      if (payload.model === "gemini-3.5-flash") {
+        return {
+          getResponseCode: () => 503,
+          getContentText: () => JSON.stringify([{ error: { code: 503, message: "high demand", status: "UNAVAILABLE" } }]),
+        };
+      }
+      return {
+        getResponseCode: () => 200,
+        getContentText: () => JSON.stringify({
+          choices: [{ message: { content: JSON.stringify({ summary: "ok", findings: [] }) } }],
+        }),
+      };
+    },
+  },
+};
+
+vm.runInNewContext(code, sandbox);
+const res = sandbox._callGeminiJson("key", "gemini-3.5-flash", "sys", "user", 0.1);
+console.log(JSON.stringify({ res, triedModels, sleeps }));
+"""
+    proc = subprocess.run(
+        ["node", "-e", harness, str(code_path)],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert proc.returncode == 0, f"Code.gs fallback test failed: {proc.stderr}"
+    out = json.loads(proc.stdout)
+    assert out["res"]["modelUsed"] == "gemini-3.5-flash-lite"
+    assert out["res"]["data"] == {"summary": "ok", "findings": []}
+    assert out["triedModels"] == [
+        "gemini-3.5-flash",
+        "gemini-3.5-flash",
+        "gemini-3.5-flash",
+        "gemini-3.5-flash-lite",
+    ]
+    assert len(out["sleeps"]) == 2
+
+

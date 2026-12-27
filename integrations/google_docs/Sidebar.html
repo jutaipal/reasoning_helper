@@ -217,7 +217,9 @@
     <label>Gemini Model</label>
     <select id="modelSelect">
       <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite (Fast / Free Tier)</option>
-      <option value="gemini-3.5-flash">gemini-3.5-flash</option>
+      <option value="gemini-flash-lite-latest">gemini-flash-lite-latest (Auto-routed Fast)</option>
+      <option value="gemini-3.1-flash-lite">gemini-3.1-flash-lite (Reliable Backup)</option>
+      <option value="gemini-3.5-flash">gemini-3.5-flash (May be busy on Free Tier)</option>
       <option value="gemini-3.1-pro-preview">gemini-3.1-pro-preview (Deepest)</option>
     </select>
     <label>Optional Self-Hosted Checker URL (leave blank to call Gemini directly)</label>
@@ -470,10 +472,11 @@
           const n = latestFindings.length;
           const nSug = latestFindings.filter((f) => f.recommended_action === "suggest_edit" && f.suggested_rewrite).length;
           const nCom = n - nSug;
+          const modelTag = res.modelUsed ? " · " + esc(res.modelUsed) : "";
           $("summaryBox").innerHTML = `
             <div class="summary ${n === 0 ? "clean" : ""}">
               <b>${n === 0 ? "Clean Pass" : n + " Item(s) Flagged"}:</b> ${esc(res.summary)}
-              <div class="sub" style="margin-top:4px;">~${res.estimatedTokens.toLocaleString()} tokens · ${nSug} Track Changes · ${nCom} Comment(s) · Stage 3 filtered ${res.droppedCount} false alarm(s)</div>
+              <div class="sub" style="margin-top:4px;">~${res.estimatedTokens.toLocaleString()} tokens${modelTag} · ${nSug} Track Changes · ${nCom} Comment(s) · Stage 3 filtered ${res.droppedCount} false alarm(s)</div>
             </div>
           `;
           $("batchBar").style.display = n > 0 ? "flex" : "none";

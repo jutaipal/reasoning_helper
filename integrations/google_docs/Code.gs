@@ -17,6 +17,11 @@
  */
 
 const DEFAULT_GEMINI_MODEL = "gemini-3.5-flash-lite";
+const FALLBACK_GEMINI_MODELS = [
+  "gemini-3.5-flash-lite",
+  "gemini-flash-lite-latest",
+  "gemini-3.1-flash-lite",
+];
 const GEMINI_ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions";
 const DOCS_API_BASE = "https://docs.googleapis.com/v1/documents/";
 
@@ -176,34 +181,122 @@ function saveSettings(settings) {
 // Gemini Audit Engine (Stages 1+2 + Stage 3 Precision Filter)
 // ============================================================================
 
-function _callGeminiJson(apiKey, model, systemPrompt, userPrompt, temperature) {
-  const payload = {
-    model: model,
-    temperature: temperature,
-    max_tokens: 8192,
-    response_format: { type: "json_object" },
-    messages: [
-      { role: "system", content: systemPrompt + "\n\nRespond ONLY with a single valid RFC-8259 JSON object." },
-      { role: "user", content: userPrompt },
-    ],
-  };
-  const resp = UrlFetchApp.fetch(GEMINI_ENDPOINT, {
-    method: "post",
-    contentType: "application/json",
-    headers: { Authorization: "Bearer " + apiKey },
-    payload: JSON.stringify(payload),
-    muteHttpExceptions: true,
-  });
-  const code = resp.getResponseCode();
-  const body = resp.getContentText();
-  if (code < 200 || code >= 300) {
-    throw new Error("Gemini API HTTP " + code + ": " + body.slice(0, 350));
+function _parseRetryDelayMs(errBody, attemptIndex) {
+  const m = String(errBody || "").match(/retry in\s+([0-9]+(?:\.[0-9]+)?)s/i);
+  if (m) {
+    return Math.min(15000, Math.max(1500, Math.ceil(Number(m[1]) * 1000)));
   }
-  const parsed = JSON.parse(body);
-  const content = (parsed.choices && parsed.choices[0] && parsed.choices[0].message && parsed.choices[0].message.content) || "";
-  const cleaned = content.trim().replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/, "");
+  return Math.min(10000, 2000 * Math.pow(2, attemptIndex));
+}
+
+function _sleepMs(ms) {
+  if (typeof Utilities !== "undefined" && Utilities && typeof Utilities.sleep === "function") {
+    Utilities.sleep(ms);
+  }
+}
+
+function _parseJsonRelaxed(content) {
+  const cleaned = String(content || "")
+    .trim()
+    .replace(/^```(?:json)?\s*/i, "")
+    .replace(/\s*```$/, "");
   const repaired = cleaned.replace(/,\s*([}\]])/g, "$1");
-  return JSON.parse(repaired);
+  try {
+    return JSON.parse(repaired);
+  } catch (e) {
+    const first = repaired.indexOf("{");
+    const last = repaired.lastIndexOf("}");
+    if (first !== -1 && last > first) {
+      return JSON.parse(repaired.slice(first, last + 1).replace(/,\s*([}\]])/g, "$1"));
+    }
+    throw e;
+  }
+}
+
+function _callGeminiJson(apiKey, model, systemPrompt, userPrompt, temperature) {
+  // Try requested model first, then healthy fallbacks if Google returns 503/429/504/404
+  const candidateModels = [model];
+  for (let i = 0; i < FALLBACK_GEMINI_MODELS.length; i++) {
+    if (candidateModels.indexOf(FALLBACK_GEMINI_MODELS[i]) === -1) {
+      candidateModels.push(FALLBACK_GEMINI_MODELS[i]);
+    }
+  }
+
+  let lastError = null;
+  for (let mIdx = 0; mIdx < candidateModels.length; mIdx++) {
+    const currentModel = candidateModels[mIdx];
+    const maxAttempts = mIdx === 0 ? 3 : 2;
+
+    for (let attempt = 0; attempt < maxAttempts; attempt++) {
+      const payload = {
+        model: currentModel,
+        temperature: attempt > 0 ? 0.0 : temperature,
+        max_tokens: 8192,
+        response_format: { type: "json_object" },
+        messages: [
+          { role: "system", content: systemPrompt + "\n\nRespond ONLY with a single valid RFC-8259 JSON object." },
+          { role: "user", content: userPrompt },
+        ],
+      };
+
+      let resp;
+      try {
+        resp = UrlFetchApp.fetch(GEMINI_ENDPOINT, {
+          method: "post",
+          contentType: "application/json",
+          headers: { Authorization: "Bearer " + apiKey },
+          payload: JSON.stringify(payload),
+          muteHttpExceptions: true,
+        });
+      } catch (netErr) {
+        lastError = new Error("Gemini network error (" + currentModel + "): " + String(netErr.message || netErr));
+        if (attempt + 1 < maxAttempts) {
+          _sleepMs(_parseRetryDelayMs("", attempt));
+          continue;
+        }
+        break; // try next fallback model
+      }
+
+      const code = resp.getResponseCode();
+      const body = resp.getContentText();
+
+      if (code >= 200 && code < 300) {
+        try {
+          const parsed = JSON.parse(body);
+          const content =
+            (parsed.choices && parsed.choices[0] && parsed.choices[0].message && parsed.choices[0].message.content) || "";
+          const data = _parseJsonRelaxed(content);
+          return { data: data, modelUsed: currentModel };
+        } catch (parseErr) {
+          lastError = new Error("Gemini returned malformed JSON (" + currentModel + "): " + String(parseErr.message || parseErr));
+          if (attempt + 1 < maxAttempts) {
+            _sleepMs(1000);
+            continue;
+          }
+          break;
+        }
+      }
+
+      lastError = new Error("Gemini API HTTP " + code + " (" + currentModel + "): " + body.slice(0, 300));
+      const isTransient = code === 429 || code === 500 || code === 502 || code === 503 || code === 504;
+      const isModelMissing = code === 404;
+
+      if (isModelMissing) {
+        break; // jump straight to next fallback model
+      }
+      if (isTransient) {
+        if (attempt + 1 < maxAttempts) {
+          _sleepMs(_parseRetryDelayMs(body, attempt));
+          continue;
+        }
+        break; // exhausted retries on this model -> try next fallback model
+      }
+      // Non-retryable client error (e.g., 401/403 bad API key) -> fail immediately
+      throw lastError;
+    }
+  }
+
+  throw lastError || new Error("Gemini API is temporarily overloaded across all models. Please wait 30 seconds and try again.");
 }
 
 function _normalizeFinding(f) {
@@ -246,6 +339,7 @@ function runReasoningAudit(options) {
   let findings = [];
   let summary = "";
   let droppedCount = 0;
+  let modelUsed = model;
 
   if (serverUrl) {
     const apiKey = props.getProperty("RH_GEMINI_API_KEY") || "";
@@ -268,6 +362,7 @@ function runReasoningAudit(options) {
     const data = JSON.parse(resp.getContentText());
     summary = data.summary || "";
     droppedCount = (data.metrics && data.metrics.filtered_false_positives) || 0;
+    modelUsed = data.model || model;
     findings = (data.findings || []).map((f) => _normalizeFinding({
       failure_mode_id: f.failure_mode_id,
       layer: f.layer,
@@ -290,7 +385,9 @@ function runReasoningAudit(options) {
     const userPrompt =
       "### FAILURE MODES CATALOG (F01-F41)\n" + COMPACT_CATALOG +
       "\n\n### FULL GOOGLE DOC (" + doc.getName() + ")\n" + text;
-    const s12 = _callGeminiJson(apiKey, model, STAGE12_SYSTEM, userPrompt, 0.1);
+    const s12Res = _callGeminiJson(apiKey, model, STAGE12_SYSTEM, userPrompt, 0.1);
+    const s12 = s12Res.data || {};
+    modelUsed = s12Res.modelUsed || model;
     summary = s12.summary || "";
     findings = Array.isArray(s12.findings) ? s12.findings : [];
 
@@ -298,7 +395,10 @@ function runReasoningAudit(options) {
       const s3Prompt =
         "### CANDIDATE FINDINGS\n" + JSON.stringify(findings, null, 2) +
         "\n\n### FULL GOOGLE DOC FOR CAVEAT CHECKING\n" + text;
-      const s3 = _callGeminiJson(apiKey, model, STAGE3_SYSTEM, s3Prompt, 0.0);
+      // Use whichever healthy model just succeeded for Stage 3 too
+      const s3Res = _callGeminiJson(apiKey, modelUsed, STAGE3_SYSTEM, s3Prompt, 0.0);
+      const s3 = s3Res.data || {};
+      modelUsed = s3Res.modelUsed || modelUsed;
       if (Array.isArray(s3.kept_findings)) {
         droppedCount = Math.max(0, findings.length - s3.kept_findings.length);
         findings = s3.kept_findings;
@@ -318,6 +418,7 @@ function runReasoningAudit(options) {
 
   return {
     title: doc.getName(),
+    modelUsed: modelUsed,
     estimatedTokens: Math.ceil(text.length / 3.6),
     summary: summary || (findings.length ? "Flagged " + findings.length + " item(s)." : "No reasoning issues flagged."),
     droppedCount: droppedCount,
