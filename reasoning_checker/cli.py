@@ -335,6 +335,88 @@ def gdoc(
         )
 
 
+@main.command("import-gdoc")
+@click.argument("source")
+@click.argument("extra_files", nargs=-1, type=click.Path(exists=True, path_type=Path))
+@click.option("--title", type=str, default=None, help="Custom Google Doc title (defaults to paper/page title).")
+@click.option("--provider", type=click.Choice(["heuristic", "gemini", "anthropic", "openai"]), default="gemini", show_default=True)
+@click.option("--model", type=str, default=None)
+@click.option("--fast/--full", "fast_mode", default=True, show_default=True, help="Use fast 2-call mode (default) or full 4-stage mode.")
+@click.option("--comment/--no-comment", "post_comments", default=True, show_default=True, help="Post verified findings as native anchored comments on the new Google Doc.")
+@click.option("--dry-run", is_flag=True, default=False, help="Convert and audit locally without creating a Google Doc.")
+@click.option("--format", "output_format", type=click.Choice(["text", "markdown", "json", "html"]), default="text", show_default=True)
+@click.option("--output", "-o", type=click.Path(path_type=Path), default=None, help="Optional file path to also save the local report.")
+def import_gdoc(
+    source: str,
+    extra_files: tuple[Path, ...],
+    title: str | None,
+    provider: Literal["heuristic", "gemini", "anthropic", "openai"],
+    model: str | None,
+    fast_mode: bool,
+    post_comments: bool,
+    dry_run: bool,
+    output_format: Literal["text", "markdown", "json", "html"],
+    output: Path | None,
+) -> None:
+    """Filter a local PDF/DOCX/text file or full-text web URL into an audited Google Doc with comments."""
+    from .gdocs import GoogleDocsError, import_and_audit_to_gdoc
+    from .web_import import SourceFetchError
+
+    cfg = AuditConfig(provider=provider, model=model, fast_mode=fast_mode)
+    try:
+        outcome = import_and_audit_to_gdoc(
+            source,
+            extra_files=list(extra_files) or None,
+            config=cfg,
+            title=title,
+            dry_run=dry_run,
+            post_comments=post_comments,
+        )
+    except (SourceFetchError, GoogleDocsError, ProviderError, ValueError) as exc:
+        raise click.ClickException(str(exc)) from exc
+
+    result: AuditResult = outcome["result"]
+    if output_format == "json":
+        rendered = json.dumps(
+            {
+                "title": outcome["title"],
+                "source_type": outcome["source_type"],
+                "source_ref": outcome["source_ref"],
+                "doc_id": outcome["doc_id"],
+                "link": outcome["link"],
+                "comment_summary": outcome["comment_summary"],
+                "audit": result.model_dump(mode="json"),
+            },
+            indent=2,
+        )
+    elif output_format == "markdown":
+        rendered = format_result_markdown(result)
+    elif output_format == "html":
+        rendered = format_result_html(result)
+    else:
+        rendered = format_result_text(result)
+
+    if output:
+        output.write_text(rendered, encoding="utf-8")
+        click.echo(f"Wrote {output_format} report to {output}")
+    else:
+        click.echo(rendered)
+
+    if outcome["link"]:
+        cs = outcome["comment_summary"] or {}
+        click.echo(f"\n[GOOGLE DOC] {outcome['title']}: {outcome['link']}")
+        click.echo(
+            f"[COMMENTS] {cs.get('posted_count', 0)} added, "
+            f"{cs.get('skipped_duplicates', 0)} duplicate(s) skipped, "
+            f"{cs.get('failed_count', 0)} failed."
+        )
+    else:
+        click.echo(
+            f"\n[DRY RUN] Converted {outcome['source_type']} '{outcome['title']}' "
+            f"({len(outcome['markdown']):,} chars Markdown) — no Google Doc created."
+        )
+
+
 @main.command()
 @click.option("--layer", type=click.Choice(["discovery", "verification", "structural", "aggregation"]), default=None)
 @click.option("--search", "-s", type=str, default="")

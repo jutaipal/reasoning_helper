@@ -233,6 +233,67 @@ def create_app() -> FastAPI:
             "text": bundle.text,
         }
 
+    class UrlImportRequest(BaseModel):
+        url: str = Field(..., min_length=8)
+        title: str | None = None
+
+    class ImportGdocRequest(BaseModel):
+        source_url: str = Field(..., min_length=8)
+        title: str | None = None
+        config: AuditConfig = Field(default_factory=lambda: AuditConfig(provider="gemini", fast_mode=True))
+        post_comments: bool = True
+        dry_run: bool = False
+
+    @app.post("/api/import-url")
+    def import_url(req: UrlImportRequest) -> dict[str, Any]:
+        """Fetch a web PDF or full-text article URL and convert it to clean Markdown for the editor."""
+        from ..web_import import SourceFetchError, is_url, load_source
+
+        if not is_url(req.url):
+            raise HTTPException(status_code=400, detail="Expected an http:// or https:// URL.")
+        try:
+            loaded = load_source(req.url, title=req.title)
+        except SourceFetchError as exc:
+            raise HTTPException(status_code=422, detail=str(exc)) from exc
+        bundle = ingest_text(loaded.markdown, title=loaded.title, filename=f"{loaded.title}.md")
+        return {
+            "title": loaded.title,
+            "source_type": loaded.source_type,
+            "source_ref": loaded.source_ref,
+            "estimated_tokens": bundle.estimated_tokens,
+            "section_count": len(bundle.sections),
+            "warnings": loaded.warnings,
+            "text": loaded.markdown,
+        }
+
+    @app.post("/api/import-gdoc")
+    def import_url_to_gdoc(req: ImportGdocRequest) -> dict[str, Any]:
+        """Filter a web PDF or full-text article URL directly into an audited private Google Doc."""
+        from ..gdocs import GoogleDocsError, import_and_audit_to_gdoc
+        from ..web_import import SourceFetchError, is_url
+
+        if not is_url(req.source_url):
+            raise HTTPException(status_code=400, detail="Expected an http:// or https:// URL.")
+        try:
+            outcome = import_and_audit_to_gdoc(
+                req.source_url,
+                config=req.config,
+                title=req.title,
+                dry_run=req.dry_run,
+                post_comments=req.post_comments,
+            )
+        except (SourceFetchError, GoogleDocsError, ProviderError) as exc:
+            raise HTTPException(status_code=422, detail=str(exc)) from exc
+        return {
+            "title": outcome["title"],
+            "source_type": outcome["source_type"],
+            "doc_id": outcome["doc_id"],
+            "link": outcome["link"],
+            "comment_summary": outcome["comment_summary"],
+            "warnings": outcome["warnings"],
+            "audit": outcome["result"].model_dump(mode="json"),
+        }
+
     return app
 
 

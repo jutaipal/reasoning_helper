@@ -59,22 +59,35 @@ Follow the complete step-by-step instructions in **[MARKETPLACE_SETUP.md](MARKET
 
 ---
 
-## Method 4: CLI / Agent Connector (`reasoning-check gdoc`)
+## Method 4: PDF / Web Full-Text → Audited Google Doc Filter (`import-gdoc` & `gdoc`)
 
-Use the CLI when you want to **pair a Google Doc manuscript with local analysis code** (`.py`, `.ipynb`, `.R`) to catch code-vs-text data leakage (`F17`), or audit docs from the command line using the `gdocs` CLI:
+Convert any **local PDF / `.docx` / `.tex` / `.md`** OR **full-text web article / web PDF URL** directly into a clean, private Google Doc with Reasoning Helper's native anchored margin comments already attached:
 
 ```bash
-# Audit a Google Doc and print a report (read-only)
-python3 -m reasoning_checker gdoc "https://docs.google.com/document/d/<DOC_ID>/edit" --provider gemini --fast
+# 1. Convert a local PDF into an audited Google Doc with anchored comments
+python3 -m reasoning_checker import-gdoc manuscript.pdf
 
-# Pair a Google Doc manuscript with a local analysis notebook and post anchored comments
-python3 -m reasoning_checker gdoc "https://docs.google.com/document/d/<DOC_ID>/edit" analysis.ipynb --provider gemini --fast --comment
+# 2. Convert a full-text web article or web PDF URL into an audited Google Doc
+python3 -m reasoning_checker import-gdoc "https://arxiv.org/abs/2401.00001"
 
-# Preview comments without modifying the Google Doc
-python3 -m reasoning_checker gdoc "<DOC_ID>" --provider gemini --dry-run
+# 3. Pair a PDF or web paper with local analysis code (catches code-vs-text leakage)
+python3 -m reasoning_checker import-gdoc preprint.pdf analysis.ipynb
+
+# 4. Preview conversion & audit locally without creating a Google Doc yet
+python3 -m reasoning_checker import-gdoc paper.pdf --provider heuristic --dry-run
 ```
 
-Re-running `--comment` automatically checks existing open comments and skips duplicates.
+*(For compressed/complex PDFs, optionally install `pip install pypdf` or `pdftotext` for the cleanest text extraction. For sites behind a login or anti-bot check, download the PDF in your browser and pass the local file path.)*
+
+You can also audit an **existing** Google Doc by URL without creating a new one:
+
+```bash
+# Audit an existing Google Doc and print a report (read-only)
+python3 -m reasoning_checker gdoc "https://docs.google.com/document/d/<DOC_ID>/edit" --provider gemini --fast
+
+# Pair an existing Google Doc with local code and post anchored comments (duplicate-safe)
+python3 -m reasoning_checker gdoc "https://docs.google.com/document/d/<DOC_ID>/edit" analysis.ipynb --provider gemini --fast --comment
+```
 
 ---
 

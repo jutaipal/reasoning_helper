@@ -108,6 +108,17 @@ def read_google_doc(
     return doc_id, bundle
 
 
+def _trim_words(text: str, max_chars: int) -> str:
+    """Trim text cleanly at a word boundary without cutting words in half."""
+    clean = re.sub(r"\s+", " ", text).strip()
+    if len(clean) <= max_chars:
+        return clean
+    clipped = clean[:max_chars]
+    if " " in clipped:
+        clipped = clipped.rsplit(" ", 1)[0]
+    return clipped.rstrip(" ,;:")
+
+
 def format_finding_comment(finding: Finding) -> str:
     """Format a Finding as a clear, collegial, compact Google Docs comment."""
     lines = [
@@ -119,9 +130,9 @@ def format_finding_comment(finding: Finding) -> str:
     if finding.related_spans:
         rs = finding.related_spans[0]
         rloc = rs.span.section or "elsewhere in document"
-        snippet = rs.span.quote.replace("\n", " ").strip()[:140]
+        snippet = _trim_words(rs.span.quote, 140)
         lines.append("")
-        lines.append(f"Cross-reference ({rloc}): {rs.note} (\"{snippet}\")")
+        lines.append(f'Cross-reference ({rloc}): {rs.note} ("{snippet}")')
     if finding.suggested_rewrite:
         lines.append("")
         lines.append(f"Suggested wording: {finding.suggested_rewrite}")
@@ -174,9 +185,9 @@ def post_findings_as_comments(
             skipped_duplicates.append(finding.id)
             continue
 
-        # Anchor on a concise single-line verbatim quote when available (Docs API matches best on <=180 chars)
+        # Anchor on a concise single-line verbatim quote trimmed cleanly at a word boundary
         raw_quote = (finding.flagged_span.quote or "").strip()
-        anchor_quote = raw_quote.splitlines()[0].strip()[:180] if raw_quote else ""
+        anchor_quote = _trim_words(raw_quote.splitlines()[0], 180) if raw_quote else ""
 
         cmd = ["mutate", "add-comment", target_arg, body, "--native"]
         if anchor_quote:
@@ -216,3 +227,130 @@ def post_findings_as_comments(
         "posted": posted,
         "failed": failed,
     }
+
+
+def create_google_doc_from_markdown(markdown: str, title: str) -> dict[str, str]:
+    """Create a new private Google Doc from clean Markdown via `gdocs mutate import-md`."""
+    import tempfile
+
+    from .web_import import sanitize_for_gdocs_markdown
+
+    clean_md = sanitize_for_gdocs_markdown(markdown)
+    with tempfile.NamedTemporaryFile("w", suffix=".md", encoding="utf-8", delete=False) as tf:
+        tf.write(clean_md)
+        tmp_path = Path(tf.name)
+
+    try:
+        raw = _run_gdocs(
+            ["mutate", "import-md", str(tmp_path), "--title", title, "--auto-fit-tables", "--json"],
+            timeout_s=120,
+        )
+    finally:
+        tmp_path.unlink(missing_ok=True)
+
+    # Extract JSON object from stdout (in case gdocs emits extra log lines)
+    start = raw.find("{")
+    end = raw.rfind("}")
+    if start == -1 or end <= start:
+        raise GoogleDocsError(f"Unexpected `gdocs mutate import-md` response: {raw[:300]}")
+    data = json.loads(raw[start : end + 1])
+    doc_id = str(data.get("documentId") or data.get("id") or "").strip()
+    if not doc_id:
+        raise GoogleDocsError(f"Missing documentId in `gdocs mutate import-md` output: {data}")
+    link = str(data.get("link") or f"https://docs.google.com/document/d/{doc_id}/edit")
+    return {
+        "doc_id": doc_id,
+        "title": str(data.get("title") or title),
+        "link": link,
+    }
+
+
+def import_and_audit_to_gdoc(
+    source: str | Path,
+    *,
+    extra_files: list[str | Path] | None = None,
+    config: Any | None = None,
+    title: str | None = None,
+    dry_run: bool = False,
+    post_comments: bool = True,
+    max_comments: int = 15,
+) -> dict[str, Any]:
+    """Filter a PDF, web URL, or local manuscript into a private audited Google Doc with comments."""
+    from .engine import ReasoningChecker
+    from .models import AuditConfig
+    from .web_import import is_url, load_source
+
+    loaded = load_source(source, title=title)
+    doc_title = (title or loaded.title or "Reasoning Audit").strip()
+    if len(doc_title) > 120:
+        doc_title = _trim_words(doc_title, 115)
+
+    # Prepend concise provenance line after the top H1 heading
+    lines = loaded.markdown.splitlines()
+    if is_url(loaded.source_ref):
+        prov = f"*Imported and audited with Reasoning Helper · Source: [{doc_title}]({loaded.source_ref})*"
+    else:
+        prov = f"*Imported and audited with Reasoning Helper · Source file: `{Path(loaded.source_ref).name}`*"
+
+    if lines and lines[0].startswith("# "):
+        doc_markdown = "\n".join([lines[0], "", prov, "", *lines[1:]]).strip()
+    else:
+        doc_markdown = f"# {doc_title}\n\n{prov}\n\n{loaded.markdown}".strip()
+
+    # Build DocumentBundle (optionally pairing local code/notebooks for cross-checks)
+    if not extra_files:
+        bundle = ingest_text(doc_markdown, title=doc_title, filename=f"{doc_title}.md")
+        bundle.warnings.extend(loaded.warnings)
+    else:
+        parts = [f"=== FILE: {doc_title} ===\n{doc_markdown}"]
+        source_names = [loaded.source_ref]
+        warnings = list(loaded.warnings)
+        for fpath in extra_files:
+            p = Path(fpath)
+            sub = ingest_bytes(p.read_bytes(), p.name, document_kind="auto")
+            source_names.append(p.name)
+            warnings.extend(sub.warnings)
+            parts.append(f"=== FILE: {p.name} ===\n{sub.text}")
+        combined = "\n\n".join(parts)
+        inferred = infer_document_kind(combined, source_names, requested="auto")
+        bundle = ingest_text(combined, title=f"{doc_title} + {len(extra_files)} file(s)", document_kind=inferred)
+        bundle.source_files = source_names
+        bundle.warnings.extend(warnings)
+
+    cfg = config if isinstance(config, AuditConfig) else AuditConfig(provider="gemini", fast_mode=True)
+    result = ReasoningChecker().audit(bundle, config=cfg)
+
+    created: dict[str, str] | None = None
+    comment_summary: dict[str, Any] | None = None
+
+    if not dry_run:
+        created = create_google_doc_from_markdown(doc_markdown, title=doc_title)
+        if post_comments and result.findings:
+            comment_summary = post_findings_as_comments(
+                created["link"],
+                result,
+                dry_run=False,
+                max_comments=max_comments,
+            )
+        else:
+            comment_summary = {
+                "doc_id": created["doc_id"],
+                "posted_count": 0,
+                "skipped_duplicates": 0,
+                "failed_count": 0,
+                "posted": [],
+                "failed": [],
+            }
+
+    return {
+        "title": doc_title,
+        "source_type": loaded.source_type,
+        "source_ref": loaded.source_ref,
+        "doc_id": created["doc_id"] if created else None,
+        "link": created["link"] if created else None,
+        "markdown": doc_markdown,
+        "result": result,
+        "comment_summary": comment_summary,
+        "warnings": list(loaded.warnings),
+    }
+

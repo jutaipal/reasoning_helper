@@ -149,28 +149,32 @@ def _extract_ipynb_text(raw: str, filename: str) -> str:
 def _extract_pdf_bytes_fallback(data: bytes) -> str:
     """Best-effort pure-Python text extractor for simple/FlateDecode PDFs when pypdf is absent."""
     chunks: list[str] = []
-    # Collect uncompressed and Flate-decoded streams
-    raw_streams: list[bytes] = [data]
+    # Collect Flate-decoded or uncompressed streams (without duplicating raw file bytes)
+    raw_streams: list[bytes] = []
     for m in re.finditer(rb"stream\r?\n(.*?)\r?\nendstream", data, flags=re.DOTALL):
         stream_bytes = m.group(1)
         try:
             raw_streams.append(zlib.decompress(stream_bytes))
         except zlib.error:
             raw_streams.append(stream_bytes)
+    if not raw_streams:
+        raw_streams = [data]
+
+    def _decode_pdf_str(raw: bytes) -> str:
+        s_clean = raw.replace(rb"\(", b"(").replace(rb"\)", b")").replace(rb"\\", b"\\")
+        return s_clean.decode("latin-1", errors="ignore")
 
     for stream in raw_streams:
         for bt in re.finditer(rb"BT(.*?)ET", stream, flags=re.DOTALL):
             block = bt.group(1)
-            # Extract parenthesized PDF text strings inside Tj / TJ operators
-            strings = re.findall(rb"\(([^()\\]*(?:\\.[^()\\]*)*)\)", block)
-            if strings:
-                decoded = []
-                for s in strings:
-                    s_clean = s.replace(rb"\(", b"(").replace(rb"\)", b")").replace(rb"\\", b"\\")
-                    decoded.append(s_clean.decode("latin-1", errors="ignore"))
-                line = "".join(decoded).strip()
-                if line:
-                    chunks.append(line)
+            # Split into visual lines on PDF text-positioning operators (Td, TD, Tm, T*)
+            segments = re.split(rb"\b(?:T\*|Td|TD|Tm)\b", block)
+            for seg in segments:
+                strings = re.findall(rb"\(([^()\\]*(?:\\.[^()\\]*)*)\)", seg)
+                if strings:
+                    line = "".join(_decode_pdf_str(s) for s in strings).strip()
+                    if line:
+                        chunks.append(line)
     return "\n".join(chunks).strip()
 
 
