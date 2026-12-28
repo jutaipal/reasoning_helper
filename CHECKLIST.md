@@ -24,6 +24,7 @@ Use only the relevant section; scale review to the downstream consequence. Every
 
 ## Escalation and record
 
+- **Prepare the terrain for stronger models, don't build fragile crutches (F43).** *Rule of thumb:* Don't build brittle workarounds for reasoning walls stronger models will soon smash — and never wait on future models for missing data no model can invent. **Formal check:** Classify every blocker as an *(i) Information/identifiability wall* (collect wide interventional data now), *(ii) Easy structural wall* (solve and verify now), or *(iii) Reasoning/search capability wall* (tag `Deferred` with locked scoreboard, clues, and unlock trigger; invest today in data, nulls, and evaluators rather than brittle solver crutches).
 - **Escalate consequential ambiguity, not routine work.** *Rule of thumb:* Hand a human a decision packet, not a request to rubber-stamp an unverified claim. **Formal check:** For high-consequence, irreversible, or conflicting independent results, present claim, strongest supporting/opposing evidence, neglected alternatives, discriminating test, and cost; human agreement is not independent verification.
 - **Record full provenance.** *Rule of thumb:* Work left out of the ledger does not exist to later reviewers. **Formal check:** Preserve claims, independent evidence, negative results, candidate losses, stage of loss, and reproducibility metadata; report discovery recall and final false acceptance separately when ground truth permits.
 
