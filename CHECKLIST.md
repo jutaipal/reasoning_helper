@@ -1,6 +1,6 @@
 # AI reasoning checklist
 
-Use only the relevant section; scale review to the downstream consequence. Every item pairs a fast **Rule of thumb** (to trigger a pause) directly with its **Formal check** (so no ambiguity remains; see [FAILURE_MODES.md](FAILURE_MODES.md) for IDs F01–F42). Never apply a rule of thumb without checking its formal condition.
+Use only the relevant section; scale review to the downstream consequence. Every item pairs a fast **Rule of thumb** (to trigger a pause) directly with its **Formal check** (so no ambiguity remains; see [FAILURE_MODES.md](FAILURE_MODES.md) for IDs F01–F42 and [proofs/MATH_REFERENCE.md](proofs/MATH_REFERENCE.md) for the mathematical derivations and compiler-verified Lean 4 proofs). Never apply a rule of thumb without checking its formal condition.
 
 ## Lower: avoid missed discoveries
 

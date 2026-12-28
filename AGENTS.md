@@ -4,7 +4,7 @@ Apply proportionately to consequential tasks. See [REASONING_LAYERS.md](REASONIN
 
 ## Paired-rule convention (Rule of thumb + Formal check)
 
-Rules across this repository pair a short **Rule of thumb** (fast recall cue) directly with a **Formal check** (exact validity condition). **Never separate a rule of thumb from its formal check** or treat a memorable heuristic as a standalone law: use the rule of thumb to pause, and the formal check to decide (prevents **F10** heuristic over-generalisation and **F36** context-bound misfires).
+Rules across this repository pair a short **Rule of thumb** (fast recall cue) directly with a **Formal check** (exact validity condition), and every failure mode F01–F42 links directly from its formal check to its mathematical specification in [proofs/MATH_REFERENCE.md](proofs/MATH_REFERENCE.md) and compiler-verified Lean 4 proof in `proofs/`. **Never separate a rule of thumb from its formal check** or treat a memorable heuristic as a standalone law: use the rule of thumb to pause, the formal check to decide, and the math/Lean 4 proof to audit exact premises (prevents **F10** heuristic over-generalisation and **F36** context-bound misfires).
 
 ## Pioneering and communicating to stronger future models
 

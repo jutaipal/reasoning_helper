@@ -21,14 +21,15 @@ Most of the failure modes catalogued here relate to two complementary processes:
 
 Both processes can generate false positives and false negatives. Establish the purpose before simplifying a problem, and distinguish information supplied by the evidence from information imposed by its representation or analysis.
 
-## Paired format: Rule of thumb + Formal check
+## Paired format: Rule of thumb + Formal check + Lean 4 proof
 
 Every principle, checklist item, and failure mode in this repository uses a **strictly paired inline format**:
 
 - **Rule of thumb:** a short, memorable human trigger (cognitive forcing cue; [Croskerry, 2003](https://doi.org/10.1067/mem.2003.22); [Gigerenzer & Gaissmaier, 2011](https://doi.org/10.1146/annurev-psych-120709-145346)) that fires quickly during live work. It is deliberately compact and **imperfect on its own**.
 - **Formal check / specification:** the exact logical, statistical, or experimental criterion immediately alongside it, so that reading both leaves no ambiguity.
+- **Math & Lean 4 proof:** every failure mode (**F01–F42**) links directly from its formal check to its mathematical formulation in [proofs/MATH_REFERENCE.md](proofs/MATH_REFERENCE.md) and its **compiler-verified pure Lean 4.37.1 proof** (`proofs/FailureModes*.lean` and [OptimalActiveLearning.lean](optimal_active_learning/OptimalActiveLearning.lean)).
 
-**Why heuristics are never split into a separate file:** separating fast rules of thumb from their formal validity conditions invites heuristic over-generalisation (**F10**), context-bound misfires (**F36**), and premature rejection (**F32**). Use the rule of thumb to pause, and the formal check to decide.
+**Why heuristics are never split into a separate file:** separating fast rules of thumb from their formal validity conditions invites heuristic over-generalisation (**F10**), context-bound misfires (**F36**), and premature rejection (**F32**). Use the rule of thumb to pause, the formal check to decide, and the Lean 4 proofs to audit exact mathematical premises.
 
 ## Layers of reasoning for optimal discovery
 
@@ -111,7 +112,17 @@ Discovery agents should propose aggregate estimators and informative partitions 
 
 ## Operational use
 
-Start with [AGENTS.md](AGENTS.md). Retrieve [CHECKLIST.md](CHECKLIST.md) or [FAILURE_MODES.md](FAILURE_MODES.md) when relevant rather than loading all notes routinely; never extract rules of thumb out of their paired formal checks. See [THEORY_OF_EXPERIMENTAL_SCIENCE.md](THEORY_OF_EXPERIMENTAL_SCIENCE.md) and [TRADEOFFS.md](TRADEOFFS.md) for formalised mathematical work, and [REFERENCES.md](REFERENCES.md) for annotated literature on human and AI reasoning and further reading.
+Start with [AGENTS.md](AGENTS.md). Retrieve [CHECKLIST.md](CHECKLIST.md) or [FAILURE_MODES.md](FAILURE_MODES.md) when relevant rather than loading all notes routinely; never extract rules of thumb out of their paired formal checks. See [proofs/MATH_REFERENCE.md](proofs/MATH_REFERENCE.md) for the mathematical specifications and **compiler-verified Lean 4.37.1 proofs** covering all **F01–F42**, [THEORY_OF_EXPERIMENTAL_SCIENCE.md](THEORY_OF_EXPERIMENTAL_SCIENCE.md) and [TRADEOFFS.md](TRADEOFFS.md) for extended mathematical work, and [REFERENCES.md](REFERENCES.md) for annotated literature.
+
+To re-verify all pure Lean 4 proofs locally (zero external dependencies, zero `sorry`, standard axioms only):
+
+```bash
+lean proofs/FailureModesA_Discovery.lean
+lean proofs/FailureModesB_Verification.lean
+lean proofs/FailureModesC_Structure.lean
+lean proofs/FailureModesD_Aggregation.lean
+lean optimal_active_learning/OptimalActiveLearning.lean
+```
 
 ## Research programme
 

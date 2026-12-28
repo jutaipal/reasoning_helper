@@ -2,14 +2,15 @@
 
 Categorised by where the principal downstream harm occurs: missed discoveries (false negatives), unsupported accepted claims (false positives), or both. Stable IDs F01–F32 retain the previous catalogue numbering; F33–F42 add dimensionality, perturbation design, imposed-information concerns, transfer, informative partitions, generative complexity, and error overestimation / tampering. These are operational priorities, not mutually exclusive psychological categories or measured rates. All layers should know the rules relevant to their task; do not require exhaustive expensive verification before a candidate can be proposed.
 
-## Paired format: Rule of thumb + Formal check
+## Paired format: Rule of thumb + Formal check + Lean 4 proof
 
-Every entry below pairs two elements **strictly inline**:
+Every entry below pairs three elements **strictly inline**:
 
 - **Rule of thumb:** a short, memorable trigger (cognitive forcing cue; Croskerry, 2003; Gigerenzer & Gaissmaier, 2011) designed for fast recall during live work. It is deliberately compact and **imperfect on its own**.
 - **Formal check:** the exact logical, statistical, or experimental condition that resolves the trigger so that reading both leaves no ambiguity.
+- **Math & Lean 4 proof:** direct link to the exact equations in [proofs/MATH_REFERENCE.md](proofs/MATH_REFERENCE.md) and the **compiler-verified Lean 4.37.1 theorem(s)** in `proofs/` (pure Lean 4, zero external dependencies, zero `sorry`, standard axioms only).
 
-**Why they are never split into separate files:** detaching memorable heuristics from their formal validity conditions invites heuristic over-generalisation (**F10**), context-bound misfires (**F36**), and premature rejection (**F32**). Always use the rule of thumb to pause, and the formal check to decide.
+**Why they are never split into separate files:** detaching memorable heuristics from their formal validity conditions invites heuristic over-generalisation (**F10**), context-bound misfires (**F36**), and premature rejection (**F32**). Always use the rule of thumb to pause, the formal check to decide, and the math/Lean 4 proof to inspect exact premises and boundaries.
 
 ---
 
@@ -20,56 +21,67 @@ These errors can prevent true hypotheses from ever reaching review. The agent sh
 - **F06. Incomplete mental models / failure to iterate.** Considering only explicit scenarios rather than systematically enumerating alternatives and revising the model. *Established broad phenomenon; specific explanation (e.g. a precise second-order-logic threshold in natural language) remains speculative (Johnson-Laird, 2010).*
   - **Rule of thumb:** *What you didn't write down can still be true — draw the full possibility table before reasoning.*
   - **Formal check:** Construct a complete outcome matrix, explicit countermodels, quantified propositions, and counterfactuals; iterate the representation whenever boundary cases appear.
+  - **Math & Lean 4 proof:** [MATH_REFERENCE.md#f06](proofs/MATH_REFERENCE.md#f06) · `f06_incomplete_model_misses_valid_world` in [FailureModesA_Discovery.lean](proofs/FailureModesA_Discovery.lean).
   - **Priority rationale:** Omitted possible worlds hide valid candidates.
 
 - **F24. False dichotomies and omitted quadrants.** Considering A or B while ignoring both, neither, interactions, or latent third factors.
   - **Rule of thumb:** *Whenever a problem sounds like "A or B," immediately ask about "both," "neither," and a hidden C.*
   - **Formal check:** Enumerate the full truth table — $\{A \land \neg B,\; \neg A \land B,\; A \land B,\; \neg A \land \neg B\}$ plus interaction terms and latent confounders — and identify which cells lack discriminating experiments.
+  - **Math & Lean 4 proof:** [MATH_REFERENCE.md#f24](proofs/MATH_REFERENCE.md#f24) · `f24_dichotomy_omits_both_and_neither` in [FailureModesA_Discovery.lean](proofs/FailureModesA_Discovery.lean).
   - **Priority rationale:** Missing cases never enter the search.
 
 - **F21. Single-cause fixation / premature explanation.** Treating a plausible explanation as uniquely supported without contrasting alternatives.
   - **Rule of thumb:** *Never stop at the first story that fits the data — fitting a fact is cheap, ruling out rivals is what counts.*
   - **Formal check:** Formulate at least two mechanistically distinct hypotheses $H_1, H_2$ compatible with current data, derive an observable $O$ with $P(O \mid H_1) \neq P(O \mid H_2)$, and run that discriminating measurement.
+  - **Math & Lean 4 proof:** [MATH_REFERENCE.md#f21](proofs/MATH_REFERENCE.md#f21) · `f21_observed_fit_does_not_uniquely_identify_cause` in [FailureModesA_Discovery.lean](proofs/FailureModesA_Discovery.lean).
   - **Priority rationale:** A plausible explanation crowds out alternatives.
 
 - **F30. Premature closure / belief bias.** A convincing explanation or familiar conclusion halts search before unfamiliar valid alternatives are represented.
   - **Rule of thumb:** *The more familiar a conclusion feels, the harder you should try to state it in unfamiliar symbols.*
   - **Formal check:** Strip domain labels and test a formally equivalent problem with neutral or unfamiliar semantic content; keep search open until competing models are evaluated under identical formal criteria.
+  - **Math & Lean 4 proof:** [MATH_REFERENCE.md#f30](proofs/MATH_REFERENCE.md#f30) · `f30_semantic_relabeling_preserves_validity` in [FailureModesA_Discovery.lean](proofs/FailureModesA_Discovery.lean).
   - **Priority rationale:** Familiarity prevents exploration of less familiar valid explanations.
 
 - **F32. Premature hypothesis rejection.** Treating a candidate that fails a low-power or heuristic screen as disproven.
   - **Rule of thumb:** *Failing a cheap filter is a "not yet," never a disproof.*
   - **Formal check:** Separate *contradicted on adequate evidence* from *unresolved* or *deferred* due to low power, assay limits, or compute/budget caps; measure discovery recall separately from final precision and preserve deferred candidates with explicit reactivation conditions.
+  - **Math & Lean 4 proof:** [MATH_REFERENCE.md#f32](proofs/MATH_REFERENCE.md#f32) · `f32_low_power_screen_retains_majority_of_true_candidates` in [FailureModesA_Discovery.lean](proofs/FailureModesA_Discovery.lean).
   - **Priority rationale:** Weak evidence is mistaken for disproof.
 
 - **F09. Non-significance as evidence of no effect.** Treating failure to reject a null hypothesis as proof that the null is true. *Established.*
   - **Rule of thumb:** *Never read $p > 0.05$ as "zero effect" — ask how large an effect could still hide inside the noise.*
   - **Formal check:** Report point estimates and confidence/credible intervals in meaningful units, statistical power (or minimal detectable effect at $1 - \beta$), equivalence bounds (e.g. TOST against the smallest scientifically relevant effect $\Delta_{\min}$), and estimator precision.
+  - **Math & Lean 4 proof:** [MATH_REFERENCE.md#f09](proofs/MATH_REFERENCE.md#f09) · `f09_nonsignificance_compatible_with_nonzero_effect` in [FailureModesA_Discovery.lean](proofs/FailureModesA_Discovery.lean).
   - **Priority rationale:** Low statistical power excludes real effects.
 
 - **F23. Conflating absence of evidence and evidence of absence.** Treating non-detection as negative evidence when the observation was unlikely even under the hypothesised effect.
   - **Rule of thumb:** *Not seeing something only rules it out if you would almost surely have seen it were it there.*
   - **Formal check:** Calculate detection probability $P(\text{detect} \mid H_1)$ under the alternative; a negative outcome shifts odds by the likelihood ratio $\frac{1 - P(\text{detect} \mid H_1)}{1 - P(\text{detect} \mid H_0)}$, which is near $1$ (uninformative) whenever sensitivity is low.
+  - **Math & Lean 4 proof:** [MATH_REFERENCE.md#f23](proofs/MATH_REFERENCE.md#f23) · `f23_zero_discrimination_negative_result_uninformative`, `f23_imperfect_sensitivity_leaves_nonzero_mass` in [FailureModesA_Discovery.lean](proofs/FailureModesA_Discovery.lean).
   - **Priority rationale:** Non-detection is used as an unjustified veto.
 
 - **F07. Assumed optimality and premature trade-offs.** Treating observed conflicting objectives as a fundamental frontier without testing whether common improvement directions remain. *See [TRADEOFFS.md](TRADEOFFS.md); broad dynamic principle remains a hypothesis.*
   - **Rule of thumb:** *Never accept a trade-off as a law of nature until you have tested a move that improves both.*
   - **Formal check:** Test for a strict common improvement direction $v$ with $\nabla f_i(x)\cdot v > 0\;\forall i$, quantify the common-improvement margin $\gamma(x) = \min_{p \in \Delta_k} \|\sum_i p_i \nabla f_i(x)\|$, and separate true hard constraints from distance to local Pareto stationarity.
+  - **Math & Lean 4 proof:** [MATH_REFERENCE.md#f07](proofs/MATH_REFERENCE.md#f07) · `f07_strict_common_improvement_2d`, `f07_rank_deficiency_not_tradeoff`, `f07_finite_smooth_simultaneous_gain` in [FailureModesA_Discovery.lean](proofs/FailureModesA_Discovery.lean); see also [TRADEOFFS.md](TRADEOFFS.md).
   - **Priority rationale:** Potential joint improvements are never attempted.
 
 - **F12. Survivorship and publication bias.** Inferring mechanism or success rates from visible successes while missing failed trials, unpublished negatives, or discarded model runs.
   - **Rule of thumb:** *Never judge a method by its survivors alone — count the graveyard too.*
   - **Formal check:** Reconstruct the full selection process and denominator (all attempted trials, discarded runs, and unpublished negatives), and model $P(\text{observed} \mid \text{outcome})$ before estimating rates or mechanisms.
+  - **Math & Lean 4 proof:** [MATH_REFERENCE.md#f12](proofs/MATH_REFERENCE.md#f12) · `f12_survivorship_inflates_apparent_rate` in [FailureModesA_Discovery.lean](proofs/FailureModesA_Discovery.lean).
   - **Priority rationale:** Unseen failures or mechanisms disappear from the evidence base.
 
 - **F33. Ambient versus intrinsic dimensionality.** Assuming every input variable or possible interaction requires separate inference merely because the ambient problem is high-dimensional. *See [THEORY_OF_EXPERIMENTAL_SCIENCE.md](THEORY_OF_EXPERIMENTAL_SCIENCE.md).*
   - **Rule of thumb:** *A million knobs do not mean a million independent rules — check for a low-dimensional mechanism before surrendering to combinatorial scale.*
   - **Formal check:** Distinguish ambient dimension $X$ from intrinsic predictive dimension $k \ll X$; compare sparse, low-order, modular, or latent models against dense/unstructured baselines under matched sampling budgets, while preserving supported rare residual mechanisms.
+  - **Math & Lean 4 proof:** [MATH_REFERENCE.md#f33](proofs/MATH_REFERENCE.md#f33) · `f33_intrinsic_space_strictly_smaller_than_ambient` in [FailureModesA_Discovery.lean](proofs/FailureModesA_Discovery.lean); see also `two_cycle_beats_do_all_on_compressible_system` in [OptimalActiveLearning.lean](optimal_active_learning/OptimalActiveLearning.lean).
   - **Priority rationale:** Treating all ambient dimensions as essential causes premature rejection of promising search strategies.
 
 - **F34. One-factor-at-a-time dogma.** Rejecting simultaneous randomised or factorial perturbations as inherently unable to identify mechanisms.
   - **Rule of thumb:** *Never reject moving many knobs at once just because they vary together — moving one knob at a time is blind to interactions.*
   - **Formal check:** Compare randomised simultaneous, factorial, and multi-context designs against one-factor-at-a-time (OFAT) on identifiability, interaction sensitivity (e.g. $x_0 \land x_1$ yields zero OFAT signal around baseline), and budget-matched information gain; follow wide discovery with targeted confirmation without mistaking randomisation for guaranteed identification.
+  - **Math & Lean 4 proof:** [MATH_REFERENCE.md#f34](proofs/MATH_REFERENCE.md#f34) · `f34_simultaneous_perturbation_detects_interaction` in [FailureModesA_Discovery.lean](proofs/FailureModesA_Discovery.lean); see also `ofat_blind_to_interaction`, `wedge_never_optimal_any_concave_I` in [OptimalActiveLearning.lean](optimal_active_learning/OptimalActiveLearning.lean).
   - **Priority rationale:** Real interactions and reusable general rules may never be tested.
 
 ---
@@ -81,86 +93,103 @@ These errors can turn attractive but invalid ideas into accepted conclusions. Re
 - **F02. Statistics-to-biology leap.** Treating statistical enrichment, or lack thereof, as direct evidence of biological mechanism or its absence. *Established inference concern.*
   - **Rule of thumb:** *A significant number is a measurement fact, not a mechanism.*
   - **Formal check:** Write separate statements for (1) raw measurement, (2) statistical test and null model, (3) power and effect size, (4) causal inference, and (5) biological interpretation; explicitly check assay sensitivity and background confounding at each step.
+  - **Math & Lean 4 proof:** [MATH_REFERENCE.md#f02](proofs/MATH_REFERENCE.md#f02) · `f02_identical_enrichment_two_distinct_mechanisms` in [FailureModesB_Verification.lean](proofs/FailureModesB_Verification.lean).
   - **Priority rationale:** Association is promoted to mechanism.
 
 - **F04. Ecological fallacy (and atomistic converse).** Inferring individual-level associations from group-level summaries, or conversely projecting individual relationships onto aggregates. *Established.*
   - **Rule of thumb:** *What holds for group averages need not hold for any individual in the group (and vice versa).*
   - **Formal check:** Specify the exact aggregation level of both observations and claims; test individual-level conclusions on appropriately matched individual data (or specify an explicit cross-level aggregation model).
+  - **Math & Lean 4 proof:** [MATH_REFERENCE.md#f04](proofs/MATH_REFERENCE.md#f04) · `f04_ecological_reversal_counterexample` in [FailureModesB_Verification.lean](proofs/FailureModesB_Verification.lean).
   - **Priority rationale:** Group-level observations become unsupported individual claims.
 
 - **F08. Independence as an unjustified default.** Treating independence as a methodological convention rather than a mathematical hypothesis; real variables, samples, and model errors frequently share origins or constraints, and tiny positive covariance can destroy nominal precision at large $n$. *Established statistical concern; universality of dependence is not assumed.*
   - **Rule of thumb:** *Never assume observations are independent just because nothing looks correlated — ask what origin or constraint they share.*
   - **Formal check:** State the asserted factorisation $P(X_1,\dots,X_n)=\prod_i P(X_i)$ and its justification for the actual variables, errors, or experimental units; bound cumulative covariance ($\operatorname{Var}(\bar X)=\frac{\sigma^2}{n}[1+(n-1)\bar\rho]$ does not vanish as $n\to\infty$ when $\bar\rho>0$), use dependence-aware or blocked/clustered inference and sensitivity analysis, and never equate zero linear correlation with independence.
+  - **Math & Lean 4 proof:** [MATH_REFERENCE.md#f08](proofs/MATH_REFERENCE.md#f08) · `f08_equicorrelated_variance_floor`, `f08_zero_covariance_does_not_imply_independence` in [FailureModesB_Verification.lean](proofs/FailureModesB_Verification.lean).
   - **Priority rationale:** Multiple dependent observations are mistakenly treated as independent evidence.
 
 - **F11. Selection / collider bias.** Conditioning on inclusion in a dataset or on a common effect induces an association absent in the population.
   - **Rule of thumb:** *Filtering on a shared consequence can manufacture a correlation out of thin air.*
   - **Formal check:** Draw the causal DAG including the selection/inclusion node $S$; verify whether conditioning on $S$ (or any descendant of a collider $A \to S \leftarrow B$) opens a spurious path, and model or adjust for selection probabilities explicitly.
+  - **Math & Lean 4 proof:** [MATH_REFERENCE.md#f11](proofs/MATH_REFERENCE.md#f11) · `f11_collider_conditioning_induces_dependence` in [FailureModesB_Verification.lean](proofs/FailureModesB_Verification.lean).
   - **Priority rationale:** Selection-induced association is accepted as real.
 
 - **F13. Pseudoreplication.** Treating technical replicates or nested subsamples as independent biological replicates.
   - **Rule of thumb:** *Measuring the same sample ten times does not give you ten independent samples.*
   - **Formal check:** Specify the true independent experimental unit at which treatment or sampling occurred; aggregate nested measurements or apply hierarchical/cluster-aware inference with effective degrees of freedom matched to biological units.
+  - **Math & Lean 4 proof:** [MATH_REFERENCE.md#f13](proofs/MATH_REFERENCE.md#f13) · `f13_pseudoreplication_underestimates_variance` in [FailureModesB_Verification.lean](proofs/FailureModesB_Verification.lean).
   - **Priority rationale:** Inflated replicate counts exaggerate certainty.
 
 - **F14. Regression to the mean.** Misattributing natural reversion following extreme observations to an intervention.
   - **Rule of thumb:** *After an extreme reading, the next reading drifts back toward average even if you do nothing.*
   - **Formal check:** Compare post-selection shifts against an untreated control selected by the identical extreme threshold (or model measurement-error attenuation $\mathbb{E}[X_2 - X_1 \mid X_1] = -(1-\rho)(X_1-\mu)$) before crediting an intervention.
+  - **Math & Lean 4 proof:** [MATH_REFERENCE.md#f14](proofs/MATH_REFERENCE.md#f14) · `f14_regression_to_mean_without_intervention` in [FailureModesB_Verification.lean](proofs/FailureModesB_Verification.lean).
   - **Priority rationale:** Natural reversion is misattributed to intervention.
 
 - **F15. Confounding and reverse causation.** Interpreting an observed association as a causal effect without separating common causes and directionality.
   - **Rule of thumb:** *Seeing A move with B never tells you whether A drives B, B drives A, or C drives both.*
   - **Formal check:** Specify an explicit causal estimand (e.g. $\mathbb{E}[Y \mid \operatorname{do}(A=a)]$), identification design (randomisation, intervention, instrumental variable, or valid adjustment set), temporal directionality, and negative controls.
+  - **Math & Lean 4 proof:** [MATH_REFERENCE.md#f15](proofs/MATH_REFERENCE.md#f15) · `f15_confounder_induces_association_without_causal_effect` in [FailureModesB_Verification.lean](proofs/FailureModesB_Verification.lean).
   - **Priority rationale:** Association is accepted as causal.
 
 - **F16. Multiple testing / researcher degrees of freedom.** Selecting hypotheses, features, or thresholds after observing the same data and reporting unadjusted significance.
   - **Rule of thumb:** *Count every path you looked down, not just the one you kept.*
   - **Formal check:** Predefine primary contrasts, log all data-dependent selection and tuning steps ($K_{\text{eff}}$), control family-wise error rate (FWER) or false discovery rate (FDR), or confirm on an untouched independent split.
+  - **Math & Lean 4 proof:** [MATH_REFERENCE.md#f16](proofs/MATH_REFERENCE.md#f16) · `f16_fwer_strictly_exceeds_nominal_alpha` in [FailureModesB_Verification.lean](proofs/FailureModesB_Verification.lean).
   - **Priority rationale:** Selected noise is declared signal.
 
 - **F17. Data leakage and correlated evaluation splits.** Apparent out-of-sample performance caused by train/test overlap, correlated samples, shared origin, sequence similarity, or preprocessing/selection using the test set.
   - **Rule of thumb:** *If the test set shares genes, donors, sequences, or preprocessing with training, your benchmark is grading its own memory.*
   - **Formal check:** Split strictly by biological independence, homology/similarity cluster, and experimental provenance; fit every scaler, selector, and hyperparameter strictly inside training folds and benchmark against leakage-resistant baselines.
+  - **Math & Lean 4 proof:** [MATH_REFERENCE.md#f17](proofs/MATH_REFERENCE.md#f17) · `f17_memorizer_perfect_on_leaked_zero_on_clean` in [FailureModesB_Verification.lean](proofs/FailureModesB_Verification.lean).
   - **Priority rationale:** Contamination inflates apparent generalisation.
 
 - **F18. Base-rate neglect.** Ignoring prevalence when translating sensitivity and specificity into the probability that a positive prediction is true.
   - **Rule of thumb:** *A sharp test on a rare target still produces mostly false alarms.*
   - **Formal check:** Compute posterior predictive value explicitly with prior prevalence $\pi$: $\text{PPV} = \frac{\pi \cdot \text{TPR}}{\pi \cdot \text{TPR} + (1 - \pi)\cdot \text{FPR}}$, and report sensitivity across plausible bounds on $\pi$.
+  - **Math & Lean 4 proof:** [MATH_REFERENCE.md#f18](proofs/MATH_REFERENCE.md#f18) · `f18_low_prevalence_majority_false_positives`, `f18_concrete_rare_disease_example` in [FailureModesB_Verification.lean](proofs/FailureModesB_Verification.lean).
   - **Priority rationale:** Posterior confidence is overstated.
 
 - **F20. Metric substitution / Goodhart effects.** Optimising an easy proxy while silently losing the property of interest.
   - **Rule of thumb:** *The moment you optimise a convenient proxy, assume it is silently drifting away from what you actually care about.*
   - **Formal check:** Pair every proxy metric with independent audits of the true target outcome, tail/rare failure modes, and out-of-distribution stress tests.
+  - **Math & Lean 4 proof:** [MATH_REFERENCE.md#f20](proofs/MATH_REFERENCE.md#f20) · `f20_proxy_optimum_degrades_target` in [FailureModesB_Verification.lean](proofs/FailureModesB_Verification.lean).
   - **Priority rationale:** Proxy performance is mistaken for target success.
 
 - **F22. Overconfidence from model expressivity.** Treating a flexible model's predictive fit as proof that its internal features correspond to genuine mechanisms.
   - **Rule of thumb:** *A flexible model fitting the curve proves it can mimic the data, not that its parts are real mechanisms.*
   - **Formal check:** Test claimed internal mechanisms with targeted interventions, ablations, null-feature rejection, replication on independent datasets, and comparison against simpler parameterisations.
+  - **Math & Lean 4 proof:** [MATH_REFERENCE.md#f22](proofs/MATH_REFERENCE.md#f22) · `f22_distinct_mechanisms_exact_fit_same_data` in [FailureModesB_Verification.lean](proofs/FailureModesB_Verification.lean).
   - **Priority rationale:** Predictive fit is mistaken for mechanistic truth.
 
 - **F25. Dependence-blind null / permutation tests.** Permuting labels or inputs in ways that destroy valid nuisance dependencies and manufacture invalid p-values.
   - **Rule of thumb:** *If your shuffle breaks the real structure of the data, your null will make almost anything look significant.*
   - **Formal check:** Verify exchangeability under $H_0$; preserve all nuisance dependencies (blocks, clusters, temporal/spatial autocorrelation, sequence dinucleotide/repeat composition, and batch provenance) in every permutation or simulated null.
+  - **Math & Lean 4 proof:** [MATH_REFERENCE.md#f25](proofs/MATH_REFERENCE.md#f25) · `f25_iid_shuffle_underestimates_clustered_null_variance` in [FailureModesB_Verification.lean](proofs/FailureModesB_Verification.lean).
   - **Priority rationale:** Invalid null distributions create misleading evidence.
 
 - **F27. Conditional reversal and necessary versus sufficient conditions.** Confusing $P(A \mid B)$ with $P(B \mid A)$ or treating $A \Rightarrow B$ as entailing $B \Rightarrow A$.
   - **Rule of thumb:** *Never read "if A then B" backwards — most wet streets are from rain, but not every cloudy day rains.*
   - **Formal check:** Evaluate both directions separately: relate $P(A \mid B)$ and $P(B \mid A)$ via base rates ($P(A \mid B)=P(B \mid A)P(A)/P(B)$), and test necessity ($B \Rightarrow A$) independently from sufficiency ($A \Rightarrow B$).
+  - **Math & Lean 4 proof:** [MATH_REFERENCE.md#f27](proofs/MATH_REFERENCE.md#f27) · `f27_converse_not_entailed`, `f27_conditional_probability_asymmetry` in [FailureModesB_Verification.lean](proofs/FailureModesB_Verification.lean).
   - **Priority rationale:** An invalid converse is accepted.
 
 - **F31. Correlated reviewer errors.** Treating agreement between agents with shared priors, training data, or heuristics as independent verification.
   - **Rule of thumb:** *Two agents trained on the same priors agreeing with each other is an echo, not independent proof.*
   - **Formal check:** Treat correlated reviewer agreement as non-independent; require external evidence, executable tests, independent data, or machine-checked formal verification.
+  - **Math & Lean 4 proof:** [MATH_REFERENCE.md#f31](proofs/MATH_REFERENCE.md#f31) · `f31_identical_reviewers_zero_variance_reduction` in [FailureModesB_Verification.lean](proofs/FailureModesB_Verification.lean).
   - **Priority rationale:** Correlated judgement is treated as independent corroboration.
 
 - **F35. Rediscovery of analysis-imposed information.** Generalising F03 beyond sequence analysis: features used to select, cluster, label, align, or constrain objects reappear in the output without supplying new evidence about the world. Conditioning-induced patterns can be real properties of the selected subset without demonstrating the proposed mechanism.
   - **Rule of thumb:** *Never trust a pattern until you run the exact same pipeline on matched noise and watch it disappear.*
   - **Formal check:** Track the provenance of each claimed feature; construct a mechanism-free generative null, run the *entire* adaptive analysis (including selection, tuning, and labelling) on that null, and compare independently measured consequences.
+  - **Math & Lean 4 proof:** [MATH_REFERENCE.md#f35](proofs/MATH_REFERENCE.md#f35) · `f35_selection_manufactures_apparent_enrichment_in_null` in [FailureModesB_Verification.lean](proofs/FailureModesB_Verification.lean).
   - **Priority rationale:** A representation's built-in assumptions are reported as empirical discoveries.
 
 - **F42. Error overestimation, post-selection error search, and tampering.** Attributing a flagged anomaly or false positive directly to a defect in the method when the alarm arose from a mismatched null/background, faulty diagnostic, common-cause noise, or adaptive error search — and then patching what is not wrong. *Established statistical and process-control foundations (Shewhart, 1931; Deming, 1986; Ioannidis, 2008; Gelman & Carlin, 2014; Berk et al., 2013; Zöllner & Pritchard, 2007); operational rule of thumb is a project heuristic.*
   - **Rule of thumb:** *If you think you spotted an error, you have — either a real error in the outcome, or the error of mistakenly thinking there is one. Never blame or patch the method from a flagged outcome alone; audit the whole process (outcome, diagnostic, null, and search).*
   - **Formal check:** Treat every alarm as a joint output of *(system, data, null/background, evaluator, adaptive search path)*. Account for unknown effective multiplicity $K_{\text{eff}}$ from adaptive search (garden of forking paths; Gelman & Loken, 2013/2014), low baseline defect prevalence $\pi$ keeping $\text{PPV} = \frac{\pi(1-\beta)}{\pi(1-\beta)+(1-\pi)\alpha_{\text{eff}}}$ small, Winner's Curse / Type M exaggeration conditional on crossing an attention or significance threshold ($\mathbb{E}[|\hat{\delta}| \mid |\hat{\delta}| > c] > |\delta|$), and tampering variance inflation when adjusting a stable process to common-cause noise (cancelling the last independent deviation doubles variance: $\operatorname{Var}(e_t - e_{t-1}) = 2\sigma^2$). Separate error discovery from confirmation by replicating on a locked, independent, or pre-specified test and a matched null. Require a **higher evidentiary bar to modify a validated system** than to flag a suspect: verify net improvement on both the flagged case and out-of-sample/null regression controls before patching.
+  - **Math & Lean 4 proof:** [MATH_REFERENCE.md#f42](proofs/MATH_REFERENCE.md#f42) · `f42_winners_curse_threshold_inflation`, `f42_deming_funnel_rule2_doubles_variance`, `f42_adaptive_search_lowers_defect_ppv` in [FailureModesB_Verification.lean](proofs/FailureModesB_Verification.lean).
   - **Priority rationale:** False-positive error attribution triggers over-correction (tampering) that degrades working parts of a system.
 
 ---
@@ -172,46 +201,55 @@ These failures can either omit a true possibility or manufacture a false one. Di
 - **F01. UMI / objects versus kinds (type–token confusion).** Confusing the number of observed objects, molecules, or reads with the number of distinct types or mechanisms. Unique molecular identifiers estimate distinct original molecules under specific experimental assumptions; they do not directly count distinct sequence classes or biological mechanisms. *Illustrative domain-specific observation.*
   - **Rule of thumb:** *Never confuse how many copies you counted with how many distinct kinds exist.*
   - **Formal check:** Explicitly define the identity/equivalence relation and denominator for each count; separate token multiplicity (reads or UMI-estimated molecules) from type cardinality (distinct classes or mechanisms).
+  - **Math & Lean 4 proof:** [MATH_REFERENCE.md#f01](proofs/MATH_REFERENCE.md#f01) · `f01_token_count_exceeds_type_cardinality` in [FailureModesC_Structure.lean](proofs/FailureModesC_Structure.lean).
   - **Priority rationale:** Wrong counting units can omit genuine types or inflate their support.
 
 - **F03. Conditional representation / imposed structure (Jolma et al., Cell 2013 Fig. 1B).** In a seed-matched set, counting bases fixed by the matching procedure as independent evidence for specificity is circular: the BARHL2 seed `TAATTG` alignment looks specific even in the cycle-0 input library, whereas multinomial variable-position counts remove that imposed structure. An alignment can still be appropriate if evaluated against an identically selected matched null. *Figure supplied by project author.*
   - **Rule of thumb:** *Never count the filter you used to pick the data as evidence that the data matched your filter.*
   - **Formal check:** Reconstruct how each observation entered the representation; use conditional variable-position counts or a matched null that repeats the exact selection and preprocessing steps.
+  - **Math & Lean 4 proof:** [MATH_REFERENCE.md#f03](proofs/MATH_REFERENCE.md#f03) · `f03_seed_selection_fixes_seed_position_leaves_flanks_free` in [FailureModesC_Structure.lean](proofs/FailureModesC_Structure.lean).
   - **Priority rationale:** An imposed pattern can become a false discovery or mask real conditional variation.
 
 - **F05. Type I / Type II confusion and pathway coverage.** Treating high precision or recovery of known positives as implying high recall of unknown positives, or treating recovery of known pathway components as validating every additional candidate from the same assay. *Established.*
   - **Rule of thumb:** *Zero false alarms says nothing about what you missed, and finding every known component does not validate every new hit.*
   - **Formal check:** Distinguish sensitivity (recall), specificity, positive predictive value, false discovery rate, and sampling bias; calibrate on independently adjudicated positive and negative sets. (Not identical to base-rate neglect F18, though base-rate neglect compounds it.)
+  - **Math & Lean 4 proof:** [MATH_REFERENCE.md#f05](proofs/MATH_REFERENCE.md#f05) · `f05_error_rates_are_independent_axes` in [FailureModesC_Structure.lean](proofs/FailureModesC_Structure.lean).
   - **Priority rationale:** Confusing error rates can suppress discoveries or validate false positives.
 
 - **F10. Irrelevant-context heuristic transfer.** Extending an approximation or shortcut beyond the conditions that make it valid; for instance, $8.888\dots \neq 9$, despite superficial similarity to the mathematically exact identity $8.999\dots = 9$. *Project illustration.*
   - **Rule of thumb:** *Never carry a shortcut into a new problem just because it looks familiar — check that the exact condition making it work still holds.*
   - **Formal check:** State the exact transformation, boundary condition, limiting argument, or invariant needed to generalise, and verify each premise in the target context.
+  - **Math & Lean 4 proof:** [MATH_REFERENCE.md#f10](proofs/MATH_REFERENCE.md#f10) · `f10_eight_repeating_not_nine` in [FailureModesC_Structure.lean](proofs/FailureModesC_Structure.lean).
   - **Priority rationale:** An invalid analogy can both rule out a genuine exception and accept a wrong claim.
 
 - **F19. Simpson's paradox.** Aggregate trends reverse or change after stratifying by relevant groups.
   - **Rule of thumb:** *Always check the subgroups — pooling can flip the sign of a real trend.*
   - **Formal check:** Compare stratified and pooled estimates explicitly, and use a causal account of confounding vs. mediation to determine which level answers the target estimand.
+  - **Math & Lean 4 proof:** [MATH_REFERENCE.md#f19](proofs/MATH_REFERENCE.md#f19) · `f19_simpsons_paradox_exact_witness` in [FailureModesC_Structure.lean](proofs/FailureModesC_Structure.lean).
   - **Priority rationale:** Aggregation can hide an effect or manufacture a marginal trend.
 
 - **F26. Quantifier reversal.** Treating $\forall x\,\exists y\,P(x,y)$ as entailing $\exists y\,\forall x\,P(x,y)$.
   - **Rule of thumb:** *"Everyone has someone" does not mean "one person fits everyone" — check the order of "for all" and "there exists."*
   - **Formal check:** Write quantifier scope explicitly and test the swapped statement on a minimal countermodel (e.g. a two-element universe with $P(x,y) \equiv (x = y)$).
+  - **Math & Lean 4 proof:** [MATH_REFERENCE.md#f26](proofs/MATH_REFERENCE.md#f26) · `f26_quantifier_reversal_invalid` in [FailureModesC_Structure.lean](proofs/FailureModesC_Structure.lean).
   - **Priority rationale:** Reversed quantifiers omit possible solutions or assert nonexistent ones.
 
 - **F28. Noncommutativity.** Assuming operations such as selection and aggregation, averaging and nonlinear transformations, or matrix multiplication can be reordered without changing the result.
   - **Rule of thumb:** *Changing the order of two operations can change the answer — never swap filtering, averaging, or nonlinear transforms without checking.*
   - **Formal check:** Verify whether $f(\mathbb{E}[X]) = \mathbb{E}[f(X)]$ or $A(B(x)) = B(A(x))$ holds (e.g. Jensen's inequality, pre- vs. post-selection aggregation) on a small exact example.
+  - **Math & Lean 4 proof:** [MATH_REFERENCE.md#f28](proofs/MATH_REFERENCE.md#f28) · `f28_averaging_and_squaring_do_not_commute`, `f28_matrix_multiplication_noncommutative` in [FailureModesC_Structure.lean](proofs/FailureModesC_Structure.lean).
   - **Priority rationale:** Changing operation order can erase signal or manufacture artifacts.
 
 - **F29. Invalid composition.** Assuming individually valid statements or locally optimal actions compose into a jointly valid or globally optimal system.
   - **Rule of thumb:** *Parts that each work on their own can still break when you wire them together.*
   - **Formal check:** Test joint constraints, interface assumptions, and interaction terms explicitly rather than inferring global validity from component-wise checks.
+  - **Math & Lean 4 proof:** [MATH_REFERENCE.md#f29](proofs/MATH_REFERENCE.md#f29) · `f29_locally_valid_components_can_fail_jointly` in [FailureModesC_Structure.lean](proofs/FailureModesC_Structure.lean).
   - **Priority rationale:** Ignored interactions can conceal real mechanisms or validate broken combinations.
 
 - **F36. Context-bound correction / failure of structural transfer.** Accepting a corrected rule in one example while reverting to the original erroneous heuristic in another formally equivalent setting. *Project observation; related to established transfer and analogy research.*
   - **Rule of thumb:** *You haven't really learned a fix until you spot the same bug wearing different clothes.*
   - **Formal check:** Extract the abstract invariant, map entities and assumptions explicitly, and test both a novel isomorphic case (same structure, new vocabulary) and a misleading near-match (similar surface, broken assumption).
+  - **Math & Lean 4 proof:** [MATH_REFERENCE.md#f36](proofs/MATH_REFERENCE.md#f36) · `f36_invariant_transfers_across_isomorphism_not_surface_tag` in [FailureModesC_Structure.lean](proofs/FailureModesC_Structure.lean).
   - **Priority rationale:** Both discovery false negatives and verification false positives recur whenever corrections stay tied to surface topics.
 
 ---
@@ -221,26 +259,31 @@ These failures can either omit a true possibility or manufacture a false one. Di
 - **F37. Individual reliability fallacy (lower).** Rejecting a population estimator merely because individual observations are noisy.
   - **Rule of thumb:** *Noisy single measurements can still make a razor-sharp average — judge the estimator, not one raw point.*
   - **Formal check:** Derive estimator uncertainty separately from single-observation variance ($\operatorname{Var}(\bar X) = \frac{\sigma^2}{n} + \frac{n-1}{n}\overline{\operatorname{Cov}}$); assess bias and covariance explicitly before discarding an aggregate estimator.
+  - **Math & Lean 4 proof:** [MATH_REFERENCE.md#f37](proofs/MATH_REFERENCE.md#f37) · `f37_aggregate_variance_beats_any_precision_bound` in [FailureModesD_Aggregation.lean](proofs/FailureModesD_Aggregation.lean).
   - **Priority rationale:** Demanding low per-observation noise discards informative aggregate signals.
 
 - **F38. Assumed completeness requirement (lower).** Assuming each group or molecule must be exhaustively observed before aggregate inference is useful.
   - **Rule of thumb:** *You don't need to count every member of every group to estimate the population accurately.*
   - **Formal check:** Derive sampling probabilities, inclusion weights, and uncertainty for the target estimand; compare incomplete random sampling against exhaustive coverage at matched cost.
+  - **Math & Lean 4 proof:** [MATH_REFERENCE.md#f38](proofs/MATH_REFERENCE.md#f38) · `f38_horvitz_thompson_unbiased_incomplete_sampling` in [FailureModesD_Aggregation.lean](proofs/FailureModesD_Aggregation.lean).
   - **Priority rationale:** Unnecessary completeness requirements block tractable discovery designs.
 
 - **F39. Failure to recognise informational partitions (both).** Treating labels identifying shared latent objects as useless overhead, without evaluating the partition structure they reveal.
   - **Rule of thumb:** *Labels that tell you which measurements came from the same object are signal, not overhead.*
   - **Formal check:** Compare labelled (partition-aware) and unlabelled observation models at fixed total cost and at reduced sampling depth; explicitly account for collisions, label errors, and read-budget costs.
+  - **Math & Lean 4 proof:** [MATH_REFERENCE.md#f39](proofs/MATH_REFERENCE.md#f39) · `f39_partition_labels_distinguish_profiles_with_identical_total` in [FailureModesD_Aggregation.lean](proofs/FailureModesD_Aggregation.lean).
   - **Priority rationale:** Ignoring informative partitions forfeits statistical power (FN) or mis-specifies the estimator (FP).
 
 - **F40. Confusing random and systematic error (higher).** Assuming errors necessarily compound, or conversely that all errors average away with larger $n$.
   - **Rule of thumb:** *Random noise averages down, shared bias never does — never assume errors either all cancel or all compound.*
   - **Formal check:** Decompose estimator error into bias, shared/correlated covariance, and independent variance ($\operatorname{MSE} = \text{Bias}^2 + \operatorname{Var}_{\text{shared}} + \operatorname{Var}_{\text{indep}}/n$); test explicitly for systematic bias and cross-sample correlation.
+  - **Math & Lean 4 proof:** [MATH_REFERENCE.md#f40](proofs/MATH_REFERENCE.md#f40) · `f40_mse_systematic_floor_vs_random_averaging` in [FailureModesD_Aggregation.lean](proofs/FailureModesD_Aggregation.lean).
   - **Priority rationale:** Mistaking systematic bias for averaging noise produces high-confidence false positives, while mistaking random noise for compounding bias suppresses real aggregates.
 
 - **F41. Confusing observed dimensionality with generative complexity (both).** Equating many measured dimensions or possible interactions with many independently encoded mechanisms. *Kolmogorov complexity and minimum description length motivate this check; exact Kolmogorov complexity is uncomputable. Whether AI is less susceptible than humans is untested.*
   - **Rule of thumb:** *Count the bits of the generator, not the size of the printout.*
   - **Formal check:** Distinguish ambient dimension from intrinsic dimension and independent information sources (e.g. a DNA sequence of length $L$ holds at most $2L$ bits in nucleotide identity; a computable deterministic generator cannot exceed input plus program length up to a constant); test simpler generative explanations while accounting for environmental inputs, randomness, and cellular machinery.
+  - **Math & Lean 4 proof:** [MATH_REFERENCE.md#f41](proofs/MATH_REFERENCE.md#f41) · `f41_generator_output_bounded_by_seed_bits` in [FailureModesD_Aggregation.lean](proofs/FailureModesD_Aggregation.lean); see also `concept_compression_loses_distinctions` in [OptimalActiveLearning.lean](optimal_active_learning/OptimalActiveLearning.lean).
   - **Priority rationale:** Confusing measured dimension with encoded complexity blocks low-dimensional discovery (FN) and encourages over-parameterised stories (FP).
 
 ---
