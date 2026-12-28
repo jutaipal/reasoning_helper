@@ -85,6 +85,10 @@ Do not equate measured dimensionality or possible interactions with independentl
 
 When an $X$-dimensional system has a compressible predictive solution of strictly lower dimension $k < X$ and both **cycles (time)** and **budget** matter, running wide, high-information experiments ("wide $\to$ think $\to$ wide") beats both 1-cycle exhaustive testing (impractical $m^X$ budget) and narrow concept-extracting / Popperian wedges (excessive cycles, interaction blindness, and lossy non-compositional concepts). See [THEORY_OF_EXPERIMENTAL_SCIENCE.md](THEORY_OF_EXPERIMENTAL_SCIENCE.md) and its compiler-verified Lean 4 proofs in [optimal_active_learning/OptimalActiveLearning.lean](optimal_active_learning/OptimalActiveLearning.lean).
 
+## Epistemic–Ontological Matrix (False Knowns, Tacit Shortcuts & Rare Mechanisms)
+
+Rumsfeld's classic 2×2 (*Known/Unknown*) omits **truth/falsifiability** and therefore misses **False Knowns** (overabstractions, false abstractions, and confident catastrophic errors) as well as **Tacit False Shortcuts** (hidden confounders and simplicity-bias bloat). See [EPISTEMIC_MATRIX.md](EPISTEMIC_MATRIX.md) for the corrected **4 × 2 Epistemic–Ontological Matrix** and five concise operational checks (visual/inversion forensics with codec-matched nulls, honest supervised+unsupervised MDL parameter accounting, semantic equivalence with I/O-preserving fiber nulls, strict compression + rarity-prioritised post-peeling search, and readout-level OOD abstention).
+
 ## Operational use
 
 Start with [AGENTS.md](AGENTS.md). Retrieve [CHECKLIST.md](CHECKLIST.md) or [FAILURE_MODES.md](FAILURE_MODES.md) when relevant rather than loading all notes routinely. See [THEORY_OF_EXPERIMENTAL_SCIENCE.md](THEORY_OF_EXPERIMENTAL_SCIENCE.md) and [TRADEOFFS.md](TRADEOFFS.md) for formalised mathematical work, and [REFERENCES.md](REFERENCES.md) for annotated literature on human and AI reasoning and further reading.
