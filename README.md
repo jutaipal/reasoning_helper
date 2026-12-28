@@ -44,7 +44,7 @@ Layers describe functions, not necessarily different agents or models. Iterate: 
 - **Both:** errors in representation (types versus tokens, quantifiers, joint outcome spaces, aggregation and operation order) should be checked early and formally audited later. Some failures generate both error types.
 - **Human oversight:** route consequential unresolved choices or conflicting independent validation to a human with a compact evidence packet. Keep an auditable inventory of hypotheses not accepted; inability to verify is not evidence against.
 
-See [REASONING_LAYERS.md](REASONING_LAYERS.md) for stage-specific gates, review authority, human escalation and metrics. [FAILURE_MODES.md](FAILURE_MODES.md) groups all 41 concerns by primary priority. The categories are operational, not mutually exclusive.
+See [REASONING_LAYERS.md](REASONING_LAYERS.md) for stage-specific gates, review authority, human escalation and metrics. [FAILURE_MODES.md](FAILURE_MODES.md) groups all 42 concerns by primary priority. The categories are operational, not mutually exclusive.
 
 ## Foundational principles: generative reasoning
 
@@ -69,6 +69,7 @@ These principles apply asymmetrically: the first two primarily protect verificat
 - **Absence of evidence:** Interpreting non-significance as evidence of no meaningful effect.
 - **Heuristic overgeneralisation:** Transferring a rule on the basis of irrelevant similarities; e.g. 8.888… is not 9.
 - **Shared reasoning defects:** Correlated AI errors cannot be ruled out by agent consensus alone.
+- **Error overestimation and tampering (F42):** Adaptive error search and mismatched nulls make apparent defects look worse than they are (Winner's Curse / Type M inflation); auditing the whole process and requiring independent replication prevents over-correcting what is not wrong.
 
 ## Statistical aggregation and informative partitions
 

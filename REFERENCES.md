@@ -36,5 +36,14 @@ These support investigating shared reasoning patterns, not the stronger claim th
 - Green, D. M. & Swets, J. A. (1966). *Signal Detection Theory and Psychophysics*. Wiley. https://books.google.com/books/about/Signal_detection_theory_and_psychophysic.html?id=oHV9AAAAMAAJ . Separates discriminability from decision criterion; motivates asymmetric stage-specific loss functions rather than a single threshold.
 - Altman, D. G. & Bland, J. M. (1995). *Absence of evidence is not evidence of absence*. BMJ 311:485. https://doi.org/10.1136/bmj.311.7003.485. Supports preserving hypotheses when evidence is underpowered or imprecise.
 
+## Error overestimation, post-selection inference, and tampering (F42)
+
+- Shewhart, W. A. (1931). *Economic Control of Quality of Manufactured Product*. Van Nostrand. Introduces the distinction between common-cause (inherent random system) variation and special-cause (assignable defect) variation, motivating control limits before intervening.
+- Deming, W. E. (1986). *Out of the Crisis*. MIT Center for Advanced Engineering Study / MIT Press. Formalises *tampering* and the Funnel Experiment: reacting to common-cause variation in a stable process amplifies error (compensating for the previous independent deviation doubles variance; other reactive rules diverge).
+- Ioannidis, J. P. A. (2008). *Why most discovered true associations are inflated*. Epidemiology 19(5):640–648. https://doi.org/10.1097/EDE.0b013e31818131e7. Shows that even true findings crossing a discovery or significance threshold suffer Winner's Curse and "vibration of effects," systematically inflating apparent severity.
+- Gelman, A. & Carlin, J. (2014). *Beyond power calculations: Assessing Type S (sign) and Type M (magnitude) errors*. Perspectives on Psychological Science 9(6):641–651. https://doi.org/10.1177/1745691614551642. Quantifies the Type M (exaggeration) ratio and Type S (sign) error conditional on threshold crossing under noise.
+- Berk, R., Brown, L., Buja, A., Zhang, K. & Zhao, L. (2013). *Valid post-selection inference*. Annals of Statistics 41(2):802–837. https://doi.org/10.1214/12-AOS1077. Formalises valid statistical inference (PoSI) when the tested hypothesis itself was selected by searching the same data.
+- Zöllner, S. & Pritchard, J. K. (2007). *Overcoming the winner's curse: Estimating penetrance parameters from case-control data*. American Journal of Human Genetics 80(4):605–615. https://doi.org/10.1086/512821. Quantifies and corrects threshold-conditioned effect inflation in genomics.
+
 Lampinen et al. and Eisape et al. above provide direct empirical evidence of some human-like reasoning patterns in language models, while showing that model and human errors are not identical. The proposed FN/FP layering, actual optimal thresholds, and causal explanation of shared reasoning errors need independent experimental evaluation.
 

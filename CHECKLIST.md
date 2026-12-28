@@ -24,6 +24,7 @@ Use only the relevant section; scale review to the downstream consequence.
 - Label verified within scope, contradicted with evidence, unresolved or deferred. Do not infer impossibility from failure to verify.
 
 - Compare estimator bias, covariance, variance and total cost with and without grouping labels; do not require per-group consensus unless the estimand requires it.
+- Before patching a validated method in response to a flagged error, audit the whole process (outcome, diagnostic, null/background, and adaptive search path $K_{\text{eff}}$), account for Winner's Curse inflation and tampering risk, and confirm the defect on an independent locked test (F42).
 
 ## Escalation and record
 
