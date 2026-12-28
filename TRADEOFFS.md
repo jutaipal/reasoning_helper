@@ -1,5 +1,8 @@
 # Trade-offs, dimensionality, and optimality
 
+> **Rule of thumb (F07):** *Never accept a trade-off as a law of nature until you have tested a move that improves both.*
+> **Formal statement:** For differentiable objectives $F : \mathbb{R}^n \to \mathbb{R}^k$ at $x$, a strict common first-order improvement direction $v$ exists if and only if $0 \notin \operatorname{conv}\{\nabla f_i(x)\}$, equivalently $\gamma(x) = \min_{p \in \Delta_k} \|\sum_i p_i \nabla f_i(x)\| > 0$. Read this together with the explicit boundaries in *What is NOT established* below.
+
 ## Verified analytic first-order theorem
 
 Let F: R^n → R^k be differentiable at x, all objectives maximised, and J = DF(x). If J has full row rank k (necessarily k ≤ n), choose v = Jᵀ(JJᵀ)⁻¹ 1. Then Jv = 1; hence F_i(x+tv) > F_i(x) for every i and all sufficiently small positive t. Therefore a local Pareto optimum cannot have full-row-rank J. This is a **necessary** condition, not a characterisation of all non-Pareto points.

@@ -1,40 +1,32 @@
 # AI reasoning checklist
 
-Use only the relevant section; scale review to the downstream consequence.
+Use only the relevant section; scale review to the downstream consequence. Every item pairs a fast **Rule of thumb** (to trigger a pause) directly with its **Formal check** (so no ambiguity remains; see [FAILURE_MODES.md](FAILURE_MODES.md) for IDs F01–F42). Never apply a rule of thumb without checking its formal condition.
 
 ## Lower: avoid missed discoveries
 
-- Are all relevant possible worlds, outcomes and alternatives represented, including both/neither and rare mechanisms?
-- Do identity, counting units, aggregation or joint outcome models exclude genuine possibilities?
-- Have we mistaken insufficient power or non-significance for disproof, or assumed an untested trade-off is necessary?
-- Is assumed mechanism complexity justified by independent information sources rather than measured dimensions or possible interactions?
-- Could a sparse, modular or low-dimensional mechanism explain a high-dimensional problem? Would randomised simultaneous perturbations reveal interactions missed by a one-variable-at-a-time screen? Compare coverage and identification under equal budgets.
-- Are unusual candidates retained as unresolved rather than discarded on plausibility alone? Can a later agent recover the candidate inventory?
-
-- Could noisy individual observations or incomplete sampling still yield a precise aggregate? Would labels identifying shared objects improve inference without more observations?
+- **Draw the whole table (F06, F24, F21, F30).** *Rule of thumb:* What you didn't write down can still be true — whenever it sounds like "A or B," check "both," "neither," and a hidden C. **Formal check:** Enumerate the complete outcome matrix, joint states, and competing hypotheses $H_1, H_2$; test an unfamiliar isomorphic re-framing before halting search.
+- **Count kinds, check order, and test composition (F01, F19, F26, F28, F29).** *Rule of thumb:* Never confuse copies with kinds, swap operation order, reverse "for all" and "there exists," or assume working parts compose safely. **Formal check:** Define identity relations, denominators, stratification, quantifier scope, operation order, and joint interface/interaction constraints explicitly before filtering or combining steps.
+- **No signal is not zero signal (F09, F23, F32).** *Rule of thumb:* Failing a cheap filter or getting $p > 0.05$ is a "not yet," never a disproof. **Formal check:** Compute effect intervals, statistical power $P(\text{detect} \mid H_1)$, and equivalence bounds ($\Delta_{\min}$); retain underpowered candidates as *unresolved* or *deferred* with reactivation conditions rather than *contradicted*.
+- **Test before accepting a trade-off (F07).** *Rule of thumb:* Never accept a trade-off as a law of nature until you have tested a move that improves both. **Formal check:** Check for a strict common improvement direction ($\nabla f_i \cdot v > 0\;\forall i$) and quantify the margin $\gamma(x) = \min_{p\in\Delta_k}\|\sum_i p_i \nabla f_i(x)\|$.
+- **Count generator bits, not ambient knobs (F33, F34, F41).** *Rule of thumb:* A million knobs do not mean a million independent rules, and moving one knob at a time is blind to interactions. **Formal check:** Separate ambient dimension $X$ from intrinsic predictive dimension $k$ and independent information sources; compare randomised simultaneous/factorial perturbations against OFAT under matched budgets.
+- **Noisy points still make sharp averages (F37, F38, F39).** *Rule of thumb:* Judge the estimator, not one noisy observation, and treat shared-object labels as signal rather than overhead. **Formal check:** Derive aggregate variance and sampling weights under incomplete random sampling, and compare labelled (partition-aware) vs. unlabelled models at matched total cost.
+- **Keep the graveyard visible (F12, F32).** *Rule of thumb:* Never judge a search by its survivors alone. **Formal check:** Preserve an auditable inventory of unresolved, deferred, and failed candidates so later layers can recover them and compute true denominators.
 
 ## Higher: avoid unsupported acceptance
 
-- Is the claim measurement, association, prediction, causation or mechanism? Does the evidence identify it?
-- Verify both implication directions, quantifier scope, joint probabilities, base rates, sensitivity and specificity.
-- Check selection, aggregation, independent sampling, multiple testing, causal confounders, leakage and valid permutation/null design.
-- What structure is imposed by conditioning, matching, alignment, labels or model architecture? Apply the identical analysis to a mechanism-free matched null, including adaptive selection where necessary.
-- Which variables or observations are assumed independent, and why? Consider weak but cumulative covariance, shared causes and selection-created dependence; test sensitivity to deviations.
-- Test alternative mechanisms, counterexamples and the boundaries of heuristic transfer. Use independent data/proofs/tests rather than consensus.
-- Label verified within scope, contradicted with evidence, unresolved or deferred. Do not infer impossibility from failure to verify.
-
-- Compare estimator bias, covariance, variance and total cost with and without grouping labels; do not require per-group consensus unless the estimand requires it.
-- Before patching a validated method in response to a flagged error, audit the whole process (outcome, diagnostic, null/background, and adaptive search path $K_{\text{eff}}$), account for Winner's Curse inflation and tampering risk, and confirm the defect on an independent locked test (F42).
+- **Separate numbers from mechanisms (F02, F15, F22).** *Rule of thumb:* A significant number or a smooth model fit is a measurement fact, not a causal mechanism. **Formal check:** State measurement, statistical test, power, causal estimand ($\mathbb{E}[Y\mid\operatorname{do}(A=a)]$), and biological mechanism separately; test interventions, ablations, and negative controls.
+- **Check both directions and base rates (F05, F18, F27).** *Rule of thumb:* Zero false alarms says nothing about misses, a sharp test on a rare target still produces mostly false alarms, and "if A then B" does not read backwards. **Formal check:** Report sensitivity, specificity, FDR, and $\text{PPV} = \frac{\pi\cdot\text{TPR}}{\pi\cdot\text{TPR}+(1-\pi)\cdot\text{FPR}}$ separately; check $P(A\mid B)$ vs. $P(B\mid A)$ and necessity vs. sufficiency explicitly.
+- **Audit selection, dependence, and leakage (F04, F08, F11, F13, F14, F16, F17, F25).** *Rule of thumb:* Ask what origin your samples share, count every path you looked down, and assume a broken shuffle or leaky split will grade its own memory. **Formal check:** Specify aggregation level and independent experimental unit; draw the selection/collider DAG; bound cumulative covariance ($\bar\rho > 0$); preserve nuisance blocks in permutation nulls; split strictly by biological/homology provenance; adjust for $K_{\text{eff}}$ or validate on untouched splits.
+- **Run the same pipeline on matched noise (F03, F35).** *Rule of thumb:* Never trust a pattern until you run the exact same pipeline on matched noise and watch it disappear. **Formal check:** Trace feature provenance through selection, matching, alignment, and labelling; pass a mechanism-free matched null through the identical adaptive analysis.
+- **Audit the whole process before patching a flagged error (F42).** *Rule of thumb:* If you think you spotted an error, you have — either a real error in the outcome, or the error of mistakenly thinking there is one; audit the whole process (outcome, diagnostic, null, and search) before blaming or patching the method. **Formal check:** Account for unknown search multiplicity $K_{\text{eff}}$, Winner's Curse / Type M exaggeration ($\mathbb{E}[|\hat\delta|\mid|\hat\delta|>c]>|\delta|$), and Deming tampering variance; replicate on a locked independent test and matched null, and require a higher evidentiary bar to modify a validated system than to flag a suspect.
+- **Audit proxy drift, error type, and echoed agreement (F20, F31, F40).** *Rule of thumb:* Optimised proxies drift, shared bias never averages out, and agreement between similar agents is an echo rather than proof. **Formal check:** Audit true target outcomes and rare failures independently; decompose $\operatorname{MSE}=\text{Bias}^2+\operatorname{Var}_{\text{shared}}+\operatorname{Var}_{\text{indep}}/n$; verify via external data, executable tests, or formal proofs rather than agent consensus.
+- **Scope every verdict (F09, F32).** *Rule of thumb:* Label what you actually proved — inability to verify is not disproof. **Formal check:** Classify each candidate as *verified within scope*, *contradicted with evidence*, *unresolved*, or *deferred*, with explicit validity boundaries.
 
 ## Escalation and record
 
-- For high consequence, unresolved conflicts or costly actions, present evidence and alternatives for human review; human agreement is not verification.
-- Preserve claims, independent evidence, negative results, candidate losses, rationale and reproducibility metadata. Report discovery recall and final false acceptance separately when ground truth permits.
+- **Escalate consequential ambiguity, not routine work.** *Rule of thumb:* Hand a human a decision packet, not a request to rubber-stamp an unverified claim. **Formal check:** For high-consequence, irreversible, or conflicting independent results, present claim, strongest supporting/opposing evidence, neglected alternatives, discriminating test, and cost; human agreement is not independent verification.
+- **Record full provenance.** *Rule of thumb:* Work left out of the ledger does not exist to later reviewers. **Formal check:** Preserve claims, independent evidence, negative results, candidate losses, stage of loss, and reproducibility metadata; report discovery recall and final false acceptance separately when ground truth permits.
 
+## Transfer audit (F10, F36)
 
-
-## Transfer audit
-
-- What abstract rule explains the correction? Which assumptions matter?
-- Would the same reasoning hold if objects, domain and vocabulary changed? Test an isomorphic example and a misleading near-match.
-- Is a previously corrected error recurring in a new context? Record the invariant, not merely the answer.
+- **Test the rule in different clothes.** *Rule of thumb:* You haven't learned a fix until you spot the same bug in a new domain — and catch a near-match where the rule breaks. **Formal check:** Extract the abstract invariant and its exact premises; verify on one novel isomorphic case (same structure, new vocabulary) and one misleading near-match (similar surface, broken premise).

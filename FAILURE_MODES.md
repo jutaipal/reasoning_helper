@@ -2,107 +2,248 @@
 
 Categorised by where the principal downstream harm occurs: missed discoveries (false negatives), unsupported accepted claims (false positives), or both. Stable IDs F01–F32 retain the previous catalogue numbering; F33–F42 add dimensionality, perturbation design, imposed-information concerns, transfer, informative partitions, generative complexity, and error overestimation / tampering. These are operational priorities, not mutually exclusive psychological categories or measured rates. All layers should know the rules relevant to their task; do not require exhaustive expensive verification before a candidate can be proposed.
 
+## Paired format: Rule of thumb + Formal check
+
+Every entry below pairs two elements **strictly inline**:
+
+- **Rule of thumb:** a short, memorable trigger (cognitive forcing cue; Croskerry, 2003; Gigerenzer & Gaissmaier, 2011) designed for fast recall during live work. It is deliberately compact and **imperfect on its own**.
+- **Formal check:** the exact logical, statistical, or experimental condition that resolves the trigger so that reading both leaves no ambiguity.
+
+**Why they are never split into separate files:** detaching memorable heuristics from their formal validity conditions invites heuristic over-generalisation (**F10**), context-bound misfires (**F36**), and premature rejection (**F32**). Always use the rule of thumb to pause, and the formal check to decide.
+
+---
+
 ## A. Discovery: prevent false negatives (highest priority for lower-level agents)
 
 These errors can prevent true hypotheses from ever reaching review. The agent should systematically broaden the candidate set, retain unusual possibilities and distinguish failure to detect from evidence against. A candidate remains provisional.
 
-- **F06.** **Incomplete mental models / failure to iterate.** Considering only explicit scenarios rather than systematically enumerating alternatives and revising the model. Johnson-Laird's mental-model theory provides a framework; claims about a precise second-order-logic threshold in natural language remain hypotheses pending verification. **Check:** construct a full outcome matrix, countermodels, quantified propositions and counterfactuals. *Established broad phenomenon; specific explanation speculative.*
+- **F06. Incomplete mental models / failure to iterate.** Considering only explicit scenarios rather than systematically enumerating alternatives and revising the model. *Established broad phenomenon; specific explanation (e.g. a precise second-order-logic threshold in natural language) remains speculative (Johnson-Laird, 2010).*
+  - **Rule of thumb:** *What you didn't write down can still be true — draw the full possibility table before reasoning.*
+  - **Formal check:** Construct a complete outcome matrix, explicit countermodels, quantified propositions, and counterfactuals; iterate the representation whenever boundary cases appear.
   - **Priority rationale:** Omitted possible worlds hide valid candidates.
-- **F24.** **False dichotomies and omitted quadrants.** Considering A or B while ignoring both, neither, interactions or latent third factors. **Check:** enumerate the truth table and identify missing experiments.
+
+- **F24. False dichotomies and omitted quadrants.** Considering A or B while ignoring both, neither, interactions, or latent third factors.
+  - **Rule of thumb:** *Whenever a problem sounds like "A or B," immediately ask about "both," "neither," and a hidden C.*
+  - **Formal check:** Enumerate the full truth table — $\{A \land \neg B,\; \neg A \land B,\; A \land B,\; \neg A \land \neg B\}$ plus interaction terms and latent confounders — and identify which cells lack discriminating experiments.
   - **Priority rationale:** Missing cases never enter the search.
-- **F21.** **Single-cause fixation / premature explanation.** Treating a plausible explanation as uniquely supported without contrasting alternatives. **Check:** compute competing predictions and look for discriminating measurements.
+
+- **F21. Single-cause fixation / premature explanation.** Treating a plausible explanation as uniquely supported without contrasting alternatives.
+  - **Rule of thumb:** *Never stop at the first story that fits the data — fitting a fact is cheap, ruling out rivals is what counts.*
+  - **Formal check:** Formulate at least two mechanistically distinct hypotheses $H_1, H_2$ compatible with current data, derive an observable $O$ with $P(O \mid H_1) \neq P(O \mid H_2)$, and run that discriminating measurement.
   - **Priority rationale:** A plausible explanation crowds out alternatives.
-- **F30.** **Premature closure / belief bias.** A convincing explanation or familiar conclusion can halt search before alternatives are represented. Check formally equivalent problems with different semantic content.
+
+- **F30. Premature closure / belief bias.** A convincing explanation or familiar conclusion halts search before unfamiliar valid alternatives are represented.
+  - **Rule of thumb:** *The more familiar a conclusion feels, the harder you should try to state it in unfamiliar symbols.*
+  - **Formal check:** Strip domain labels and test a formally equivalent problem with neutral or unfamiliar semantic content; keep search open until competing models are evaluated under identical formal criteria.
   - **Priority rationale:** Familiarity prevents exploration of less familiar valid explanations.
-- **F32.** **Premature hypothesis rejection.** A candidate failing a low-power screen is not disproven. Separate rejection on evidence from deferral, uncertainty or resource limits; measure discovery recall as well as final precision.
+
+- **F32. Premature hypothesis rejection.** Treating a candidate that fails a low-power or heuristic screen as disproven.
+  - **Rule of thumb:** *Failing a cheap filter is a "not yet," never a disproof.*
+  - **Formal check:** Separate *contradicted on adequate evidence* from *unresolved* or *deferred* due to low power, assay limits, or compute/budget caps; measure discovery recall separately from final precision and preserve deferred candidates with explicit reactivation conditions.
   - **Priority rationale:** Weak evidence is mistaken for disproof.
-- **F09.** **Non-significance as evidence of no effect.** Failure to reject a null is not proof of the null. **Check:** report effect intervals, power or precision, equivalence bounds where appropriate, and the smallest scientifically relevant effect. *Established.*
+
+- **F09. Non-significance as evidence of no effect.** Treating failure to reject a null hypothesis as proof that the null is true. *Established.*
+  - **Rule of thumb:** *Never read $p > 0.05$ as "zero effect" — ask how large an effect could still hide inside the noise.*
+  - **Formal check:** Report point estimates and confidence/credible intervals in meaningful units, statistical power (or minimal detectable effect at $1 - \beta$), equivalence bounds (e.g. TOST against the smallest scientifically relevant effect $\Delta_{\min}$), and estimator precision.
   - **Priority rationale:** Low statistical power excludes real effects.
-- **F23.** **Conflating absence of evidence and evidence of absence.** Negative evidence becomes meaningful only if the observation would probably have occurred under the hypothesised effect. **Check:** calculate detection probability under the alternative.
-  - **Priority rationale:** Non-detection is used as a veto.
-- **F07.** **Assumed optimality and premature trade-offs.** Treating observed conflicting objectives as fundamental without testing whether common improvement directions remain. **Check:** seek Pareto-improving directions and quantify local Pareto stationarity; distinguish constraints, objective geometry and distance to stationarity. *See TRADEOFFS.md; broad dynamic principle remains a hypothesis.*
+
+- **F23. Conflating absence of evidence and evidence of absence.** Treating non-detection as negative evidence when the observation was unlikely even under the hypothesised effect.
+  - **Rule of thumb:** *Not seeing something only rules it out if you would almost surely have seen it were it there.*
+  - **Formal check:** Calculate detection probability $P(\text{detect} \mid H_1)$ under the alternative; a negative outcome shifts odds by the likelihood ratio $\frac{1 - P(\text{detect} \mid H_1)}{1 - P(\text{detect} \mid H_0)}$, which is near $1$ (uninformative) whenever sensitivity is low.
+  - **Priority rationale:** Non-detection is used as an unjustified veto.
+
+- **F07. Assumed optimality and premature trade-offs.** Treating observed conflicting objectives as a fundamental frontier without testing whether common improvement directions remain. *See [TRADEOFFS.md](TRADEOFFS.md); broad dynamic principle remains a hypothesis.*
+  - **Rule of thumb:** *Never accept a trade-off as a law of nature until you have tested a move that improves both.*
+  - **Formal check:** Test for a strict common improvement direction $v$ with $\nabla f_i(x)\cdot v > 0\;\forall i$, quantify the common-improvement margin $\gamma(x) = \min_{p \in \Delta_k} \|\sum_i p_i \nabla f_i(x)\|$, and separate true hard constraints from distance to local Pareto stationarity.
   - **Priority rationale:** Potential joint improvements are never attempted.
-- **F12.** **Survivorship and publication bias.** Inferring mechanism or success rates from visible successes while missing failed trials, unpublished negatives or discarded model runs. **Check:** account for the selection process and denominator.
+
+- **F12. Survivorship and publication bias.** Inferring mechanism or success rates from visible successes while missing failed trials, unpublished negatives, or discarded model runs.
+  - **Rule of thumb:** *Never judge a method by its survivors alone — count the graveyard too.*
+  - **Formal check:** Reconstruct the full selection process and denominator (all attempted trials, discarded runs, and unpublished negatives), and model $P(\text{observed} \mid \text{outcome})$ before estimating rates or mechanisms.
   - **Priority rationale:** Unseen failures or mechanisms disappear from the evidence base.
 
-- **F33.** **Ambient versus intrinsic dimensionality.** Assuming that every input variable or possible interaction requires separate inference because the ambient problem is high-dimensional. **Check:** seek sparse, low-order, modular or latent representations; compare mechanism discovery and prediction under matched sampling budgets. Preserve rare supported residual mechanisms and test dense/unstructured alternatives.
-  - **Priority rationale:** Treating all dimensions as essential causes premature rejection of promising search strategies.
-- **F34.** **One-factor-at-a-time dogma.** Rejecting simultaneous randomised or factorial perturbations as inherently unable to identify mechanisms. OFAT may miss interactions invisible at its baseline; randomised designs can estimate effects when coverage, identifiability and signal-to-noise suffice. **Check:** compare random/factorial/multi-context and single-variable designs; perform targeted validation of discoveries. Do not mistake randomisation for guaranteed identification.
+- **F33. Ambient versus intrinsic dimensionality.** Assuming every input variable or possible interaction requires separate inference merely because the ambient problem is high-dimensional. *See [THEORY_OF_EXPERIMENTAL_SCIENCE.md](THEORY_OF_EXPERIMENTAL_SCIENCE.md).*
+  - **Rule of thumb:** *A million knobs do not mean a million independent rules — check for a low-dimensional mechanism before surrendering to combinatorial scale.*
+  - **Formal check:** Distinguish ambient dimension $X$ from intrinsic predictive dimension $k \ll X$; compare sparse, low-order, modular, or latent models against dense/unstructured baselines under matched sampling budgets, while preserving supported rare residual mechanisms.
+  - **Priority rationale:** Treating all ambient dimensions as essential causes premature rejection of promising search strategies.
+
+- **F34. One-factor-at-a-time dogma.** Rejecting simultaneous randomised or factorial perturbations as inherently unable to identify mechanisms.
+  - **Rule of thumb:** *Never reject moving many knobs at once just because they vary together — moving one knob at a time is blind to interactions.*
+  - **Formal check:** Compare randomised simultaneous, factorial, and multi-context designs against one-factor-at-a-time (OFAT) on identifiability, interaction sensitivity (e.g. $x_0 \land x_1$ yields zero OFAT signal around baseline), and budget-matched information gain; follow wide discovery with targeted confirmation without mistaking randomisation for guaranteed identification.
   - **Priority rationale:** Real interactions and reusable general rules may never be tested.
+
+---
 
 ## B. Verification: prevent false positives (highest priority for higher-level agents)
 
 These errors can turn attractive but invalid ideas into accepted conclusions. Review demands formally valid inference and evidence appropriate to the claim; agreement or plausibility alone is insufficient. Retain unresolved candidates rather than rejecting them on missing evidence.
 
-- **F02.** **Statistics-to-biology leap.** Treating statistical enrichment, or lack thereof, as direct evidence of biological mechanism or its absence. **Check:** write separate statements for measurement, test, power, causal inference and biological interpretation; consider assay sensitivity and relevant background. *Established inference concern.*
+- **F02. Statistics-to-biology leap.** Treating statistical enrichment, or lack thereof, as direct evidence of biological mechanism or its absence. *Established inference concern.*
+  - **Rule of thumb:** *A significant number is a measurement fact, not a mechanism.*
+  - **Formal check:** Write separate statements for (1) raw measurement, (2) statistical test and null model, (3) power and effect size, (4) causal inference, and (5) biological interpretation; explicitly check assay sensitivity and background confounding at each step.
   - **Priority rationale:** Association is promoted to mechanism.
-- **F04.** **Ecological fallacy.** Inferring individual-level associations from group-level summaries (and the converse error, atomistic fallacy). **Check:** specify aggregation level; test conclusions with appropriately matched individual data. *Established.*
+
+- **F04. Ecological fallacy (and atomistic converse).** Inferring individual-level associations from group-level summaries, or conversely projecting individual relationships onto aggregates. *Established.*
+  - **Rule of thumb:** *What holds for group averages need not hold for any individual in the group (and vice versa).*
+  - **Formal check:** Specify the exact aggregation level of both observations and claims; test individual-level conclusions on appropriately matched individual data (or specify an explicit cross-level aggregation model).
   - **Priority rationale:** Group-level observations become unsupported individual claims.
-- **F08.** **Independence as an unjustified default.** Treating independence as a methodological convention rather than a mathematical hypothesis. Real variables, samples and model errors frequently have common origins or constraints. Even tiny positive average covariance can destroy nominal precision at large n. **Check:** identify the asserted factorisation, its justification and consequences if it fails. Use dependence-aware inference, blocked/clustered resampling, appropriate experimental units and sensitivity analysis; do not infer independence from zero correlation. Independence may be a useful designed or approximate property. *Established statistical concern; universality of dependence is not assumed.*
-  - **Priority rationale:** Multiple dependent observations may be mistakenly treated as independent evidence.
-- **F11.** **Selection/collider bias.** Conditioning on inclusion in a dataset can induce an association that does not exist in the population. **Check:** draw a causal diagram and test how selection occurs.
+
+- **F08. Independence as an unjustified default.** Treating independence as a methodological convention rather than a mathematical hypothesis; real variables, samples, and model errors frequently share origins or constraints, and tiny positive covariance can destroy nominal precision at large $n$. *Established statistical concern; universality of dependence is not assumed.*
+  - **Rule of thumb:** *Never assume observations are independent just because nothing looks correlated — ask what origin or constraint they share.*
+  - **Formal check:** State the asserted factorisation $P(X_1,\dots,X_n)=\prod_i P(X_i)$ and its justification for the actual variables, errors, or experimental units; bound cumulative covariance ($\operatorname{Var}(\bar X)=\frac{\sigma^2}{n}[1+(n-1)\bar\rho]$ does not vanish as $n\to\infty$ when $\bar\rho>0$), use dependence-aware or blocked/clustered inference and sensitivity analysis, and never equate zero linear correlation with independence.
+  - **Priority rationale:** Multiple dependent observations are mistakenly treated as independent evidence.
+
+- **F11. Selection / collider bias.** Conditioning on inclusion in a dataset or on a common effect induces an association absent in the population.
+  - **Rule of thumb:** *Filtering on a shared consequence can manufacture a correlation out of thin air.*
+  - **Formal check:** Draw the causal DAG including the selection/inclusion node $S$; verify whether conditioning on $S$ (or any descendant of a collider $A \to S \leftarrow B$) opens a spurious path, and model or adjust for selection probabilities explicitly.
   - **Priority rationale:** Selection-induced association is accepted as real.
-- **F13.** **Pseudoreplication.** Treating technical replicates or nested samples as independent biological replicates. **Check:** specify experimental unit; use hierarchical modelling or cluster-aware inference.
-  - **Priority rationale:** Replicate counts exaggerate certainty.
-- **F14.** **Regression to the mean.** Misattributing natural reversion following extreme observations to an intervention. **Check:** compare with appropriate controls and repeated measurements.
+
+- **F13. Pseudoreplication.** Treating technical replicates or nested subsamples as independent biological replicates.
+  - **Rule of thumb:** *Measuring the same sample ten times does not give you ten independent samples.*
+  - **Formal check:** Specify the true independent experimental unit at which treatment or sampling occurred; aggregate nested measurements or apply hierarchical/cluster-aware inference with effective degrees of freedom matched to biological units.
+  - **Priority rationale:** Inflated replicate counts exaggerate certainty.
+
+- **F14. Regression to the mean.** Misattributing natural reversion following extreme observations to an intervention.
+  - **Rule of thumb:** *After an extreme reading, the next reading drifts back toward average even if you do nothing.*
+  - **Formal check:** Compare post-selection shifts against an untreated control selected by the identical extreme threshold (or model measurement-error attenuation $\mathbb{E}[X_2 - X_1 \mid X_1] = -(1-\rho)(X_1-\mu)$) before crediting an intervention.
   - **Priority rationale:** Natural reversion is misattributed to intervention.
-- **F15.** **Confounding and reverse causation.** Interpreting an observed association as a causal effect without separating common causes and directionality. **Check:** explicit causal estimand, design and negative controls.
+
+- **F15. Confounding and reverse causation.** Interpreting an observed association as a causal effect without separating common causes and directionality.
+  - **Rule of thumb:** *Seeing A move with B never tells you whether A drives B, B drives A, or C drives both.*
+  - **Formal check:** Specify an explicit causal estimand (e.g. $\mathbb{E}[Y \mid \operatorname{do}(A=a)]$), identification design (randomisation, intervention, instrumental variable, or valid adjustment set), temporal directionality, and negative controls.
   - **Priority rationale:** Association is accepted as causal.
-- **F16.** **Multiple testing / researcher degrees of freedom.** Selecting hypotheses, features or thresholds after observing the same data and reporting unadjusted significance. **Check:** predefine contrasts, report all selection steps, independently validate, control relevant error rates.
+
+- **F16. Multiple testing / researcher degrees of freedom.** Selecting hypotheses, features, or thresholds after observing the same data and reporting unadjusted significance.
+  - **Rule of thumb:** *Count every path you looked down, not just the one you kept.*
+  - **Formal check:** Predefine primary contrasts, log all data-dependent selection and tuning steps ($K_{\text{eff}}$), control family-wise error rate (FWER) or false discovery rate (FDR), or confirm on an untouched independent split.
   - **Priority rationale:** Selected noise is declared signal.
-- **F17.** **Data leakage and correlated evaluation splits.** Apparent out-of-sample performance caused by train/test overlap, correlated samples, shared origin, sequence similarity or selection using the test set. **Check:** split by biological independence and experimental provenance; compare against leakage-resistant baselines.
+
+- **F17. Data leakage and correlated evaluation splits.** Apparent out-of-sample performance caused by train/test overlap, correlated samples, shared origin, sequence similarity, or preprocessing/selection using the test set.
+  - **Rule of thumb:** *If the test set shares genes, donors, sequences, or preprocessing with training, your benchmark is grading its own memory.*
+  - **Formal check:** Split strictly by biological independence, homology/similarity cluster, and experimental provenance; fit every scaler, selector, and hyperparameter strictly inside training folds and benchmark against leakage-resistant baselines.
   - **Priority rationale:** Contamination inflates apparent generalisation.
-- **F18.** **Base-rate neglect.** Ignoring prevalence when translating test sensitivity and specificity to the probability that a positive prediction is correct. **Check:** compute posterior predictive value with an explicit prior prevalence.
+
+- **F18. Base-rate neglect.** Ignoring prevalence when translating sensitivity and specificity into the probability that a positive prediction is true.
+  - **Rule of thumb:** *A sharp test on a rare target still produces mostly false alarms.*
+  - **Formal check:** Compute posterior predictive value explicitly with prior prevalence $\pi$: $\text{PPV} = \frac{\pi \cdot \text{TPR}}{\pi \cdot \text{TPR} + (1 - \pi)\cdot \text{FPR}}$, and report sensitivity across plausible bounds on $\pi$.
   - **Priority rationale:** Posterior confidence is overstated.
-- **F20.** **Metric substitution / Goodhart effects.** Optimising an easy proxy while silently losing the property of interest. **Check:** independently audit intended outcomes, rare failures and distribution shifts.
+
+- **F20. Metric substitution / Goodhart effects.** Optimising an easy proxy while silently losing the property of interest.
+  - **Rule of thumb:** *The moment you optimise a convenient proxy, assume it is silently drifting away from what you actually care about.*
+  - **Formal check:** Pair every proxy metric with independent audits of the true target outcome, tail/rare failure modes, and out-of-distribution stress tests.
   - **Priority rationale:** Proxy performance is mistaken for target success.
-- **F22.** **Overconfidence from model expressivity.** A flexible model's fit does not show that its internal features correspond to genuine mechanisms. **Check:** intervention, replication, null-feature rejection, ablations, independent datasets.
+
+- **F22. Overconfidence from model expressivity.** Treating a flexible model's predictive fit as proof that its internal features correspond to genuine mechanisms.
+  - **Rule of thumb:** *A flexible model fitting the curve proves it can mimic the data, not that its parts are real mechanisms.*
+  - **Formal check:** Test claimed internal mechanisms with targeted interventions, ablations, null-feature rejection, replication on independent datasets, and comparison against simpler parameterisations.
   - **Priority rationale:** Predictive fit is mistaken for mechanistic truth.
-- **F25.** **Dependence-blind null/permutation tests.** Permuting labels in ways that destroy valid dependencies and create invalid p-values. **Check:** preserve exchangeability blocks and cluster structure under the null.
+
+- **F25. Dependence-blind null / permutation tests.** Permuting labels or inputs in ways that destroy valid nuisance dependencies and manufacture invalid p-values.
+  - **Rule of thumb:** *If your shuffle breaks the real structure of the data, your null will make almost anything look significant.*
+  - **Formal check:** Verify exchangeability under $H_0$; preserve all nuisance dependencies (blocks, clusters, temporal/spatial autocorrelation, sequence dinucleotide/repeat composition, and batch provenance) in every permutation or simulated null.
   - **Priority rationale:** Invalid null distributions create misleading evidence.
-- **F27.** **Conditional reversal and necessary versus sufficient conditions.** P(A|B) is not P(B|A); A → B does not entail B → A. Check both directions and base rates explicitly.
+
+- **F27. Conditional reversal and necessary versus sufficient conditions.** Confusing $P(A \mid B)$ with $P(B \mid A)$ or treating $A \Rightarrow B$ as entailing $B \Rightarrow A$.
+  - **Rule of thumb:** *Never read "if A then B" backwards — most wet streets are from rain, but not every cloudy day rains.*
+  - **Formal check:** Evaluate both directions separately: relate $P(A \mid B)$ and $P(B \mid A)$ via base rates ($P(A \mid B)=P(B \mid A)P(A)/P(B)$), and test necessity ($B \Rightarrow A$) independently from sufficiency ($A \Rightarrow B$).
   - **Priority rationale:** An invalid converse is accepted.
-- **F31.** **Correlated reviewer errors.** Agreement between agents with shared priors or training is not proof; use external evidence, formal verification or independent tests.
+
+- **F31. Correlated reviewer errors.** Treating agreement between agents with shared priors, training data, or heuristics as independent verification.
+  - **Rule of thumb:** *Two agents trained on the same priors agreeing with each other is an echo, not independent proof.*
+  - **Formal check:** Treat correlated reviewer agreement as non-independent; require external evidence, executable tests, independent data, or machine-checked formal verification.
   - **Priority rationale:** Correlated judgement is treated as independent corroboration.
 
-- **F35.** **Rediscovery of analysis-imposed information.** Generalising F03 beyond sequence analysis: features used to select, cluster, label, align or constrain objects may reappear in the output without supplying new evidence about the world. **Check:** track provenance of each claimed feature; reconstruct the mechanism-free generative model and run the entire adaptive analysis on appropriate null data; compare independently measured consequences. Conditioning-induced patterns can be real properties of the selected population without demonstrating the proposed mechanism.
-  - **Priority rationale:** A representation's built-in assumptions can be reported as empirical discoveries.
-- **F42.** **Error overestimation, post-selection error search, and tampering.** Attributing a flagged anomaly or false positive directly to a defect in the method when the alarm was generated by a mismatched null/background, faulty diagnostic, common-cause noise, or adaptive error search—and then patching what is not wrong.
+- **F35. Rediscovery of analysis-imposed information.** Generalising F03 beyond sequence analysis: features used to select, cluster, label, align, or constrain objects reappear in the output without supplying new evidence about the world. Conditioning-induced patterns can be real properties of the selected subset without demonstrating the proposed mechanism.
+  - **Rule of thumb:** *Never trust a pattern until you run the exact same pipeline on matched noise and watch it disappear.*
+  - **Formal check:** Track the provenance of each claimed feature; construct a mechanism-free generative null, run the *entire* adaptive analysis (including selection, tuning, and labelling) on that null, and compare independently measured consequences.
+  - **Priority rationale:** A representation's built-in assumptions are reported as empirical discoveries.
+
+- **F42. Error overestimation, post-selection error search, and tampering.** Attributing a flagged anomaly or false positive directly to a defect in the method when the alarm arose from a mismatched null/background, faulty diagnostic, common-cause noise, or adaptive error search — and then patching what is not wrong. *Established statistical and process-control foundations (Shewhart, 1931; Deming, 1986; Ioannidis, 2008; Gelman & Carlin, 2014; Berk et al., 2013; Zöllner & Pritchard, 2007); operational rule of thumb is a project heuristic.*
   - **Rule of thumb:** *If you think you spotted an error, you have — either a real error in the outcome, or the error of mistakenly thinking there is one. Never blame or patch the method from a flagged outcome alone; audit the whole process (outcome, diagnostic, null, and search).*
-  - **Formal check:** Treat every alarm as a joint output of *(system, data, null/background, evaluator, adaptive search path)*. Account for unknown effective multiplicity $K_{\text{eff}}$ from adaptive search (garden of forking paths; Gelman & Loken, 2013/2014), low baseline defect prevalence $\pi$ keeping $\text{PPV} = \frac{\pi(1-\beta)}{\pi(1-\beta)+(1-\pi)\alpha_{\text{eff}}}$ small, Winner's Curse / Type M exaggeration conditional on crossing an attention or significance threshold ($\mathbb{E}[|\hat{\delta}| \mid |\hat{\delta}| > c] > |\delta|$; Ioannidis, 2008; Gelman & Carlin, 2014; Zöllner & Pritchard, 2007), and tampering variance inflation when adjusting a stable process to noise (Shewhart, 1931; Deming, 1986: cancelling the last independent deviation doubles variance, $\operatorname{Var}(e_t - e_{t-1}) = 2\sigma^2$). Separate error discovery from confirmation by replicating on a locked, independent, or pre-specified test and a matched null (Berk et al., 2013). Require a higher evidentiary bar to edit a validated system than to flag a suspect: verify net gain on both the flagged case and out-of-sample/null regression controls before patching. *Established statistical and process-control foundations; operational rule of thumb is a project heuristic.*
+  - **Formal check:** Treat every alarm as a joint output of *(system, data, null/background, evaluator, adaptive search path)*. Account for unknown effective multiplicity $K_{\text{eff}}$ from adaptive search (garden of forking paths; Gelman & Loken, 2013/2014), low baseline defect prevalence $\pi$ keeping $\text{PPV} = \frac{\pi(1-\beta)}{\pi(1-\beta)+(1-\pi)\alpha_{\text{eff}}}$ small, Winner's Curse / Type M exaggeration conditional on crossing an attention or significance threshold ($\mathbb{E}[|\hat{\delta}| \mid |\hat{\delta}| > c] > |\delta|$), and tampering variance inflation when adjusting a stable process to common-cause noise (cancelling the last independent deviation doubles variance: $\operatorname{Var}(e_t - e_{t-1}) = 2\sigma^2$). Separate error discovery from confirmation by replicating on a locked, independent, or pre-specified test and a matched null. Require a **higher evidentiary bar to modify a validated system** than to flag a suspect: verify net improvement on both the flagged case and out-of-sample/null regression controls before patching.
   - **Priority rationale:** False-positive error attribution triggers over-correction (tampering) that degrades working parts of a system.
+
+---
 
 ## C. Both: structural representation errors (check early, audit formally at review)
 
 These failures can either omit a true possibility or manufacture a false one. Discovery should use quick explicit representations without over-filtering; verification should check the representation itself and its implications.
 
-- **F01.** **UMI / objects versus kinds (type–token confusion).** Confusing the number of observed objects, molecules or reads with the number of distinct types or mechanisms. Unique molecular identifiers estimate distinct original molecules under specific experimental assumptions; they do not directly count distinct sequence classes or biological mechanisms. **Check:** explicitly define the identity relation and denominator for each count. *Illustrative domain-specific observation.*
+- **F01. UMI / objects versus kinds (type–token confusion).** Confusing the number of observed objects, molecules, or reads with the number of distinct types or mechanisms. Unique molecular identifiers estimate distinct original molecules under specific experimental assumptions; they do not directly count distinct sequence classes or biological mechanisms. *Illustrative domain-specific observation.*
+  - **Rule of thumb:** *Never confuse how many copies you counted with how many distinct kinds exist.*
+  - **Formal check:** Explicitly define the identity/equivalence relation and denominator for each count; separate token multiplicity (reads or UMI-estimated molecules) from type cardinality (distinct classes or mechanisms).
   - **Priority rationale:** Wrong counting units can omit genuine types or inflate their support.
-- **F03.** **Conditional representation / imposed structure (Jolma et al., Cell 2013 Fig. 1B).** In a seed-matched set, counting bases fixed by the matching procedure as independent evidence for specificity is circular. The BARHL2 seed alignment looks specific even in the input library; the multinomial variable-position counts remove this particular imposed structure. **Check:** reconstruct how each observation entered the representation; use conditional counts or a matched null that repeats selection and preprocessing. An alignment can still be appropriate if evaluated against a matched null. *Figure supplied by project author; analytic null example in THEORETICAL_FOUNDATIONS.md.*
-  - **Priority rationale:** An imposed pattern can become a false discovery or mask real conditional variation.
-- **F05.** **Type I / Type II confusion and pathway coverage.** High precision or recovery of known positives does not imply high recall of unknown positives; absence of observed false positives says little about false negatives. Conversely, recovering all known pathway components does not, by itself, validate every additional candidate from the same assay. **Check:** distinguish sensitivity, specificity, positive predictive value, false discovery rate and sampling bias; calibrate on independently adjudicated labels. Not identical to failure to apply Bayes' rule, though base-rate neglect can compound it. *Established.*
-  - **Priority rationale:** Confusing error rates can suppress discoveries or validate false positives.
-- **F10.** **Irrelevant-context heuristic transfer.** Extending an approximation beyond the conditions that make it valid; for instance, an infinite decimal such as 8.888… is not equal to 9, despite superficial similarity to the mathematically exact identity 8.999… = 9. **Check:** state the exact transformation, limiting argument or invariant needed to generalise. *Project illustration.*
-  - **Priority rationale:** An invalid analogy can both rule out an exception and accept a wrong claim.
-- **F19.** **Simpson's paradox.** Aggregate trends reverse or change after stratifying by relevant groups. **Check:** compare stratified and pooled estimates with a causal account of which is appropriate.
-  - **Priority rationale:** Aggregation can hide an effect or manufacture a marginal trend.
-- **F26.** **Quantifier reversal.** ∀x ∃y P(x,y) does not entail ∃y ∀x P(x,y). Test with a two-element universe and P(x,y) meaning equality.
-  - **Priority rationale:** Reversed quantifiers omit possible solutions or assert nonexistent ones.
-- **F28.** **Noncommutativity.** Operations such as selection and aggregation, averaging and nonlinear transformations, or matrix multiplication need not commute. Check order on small exact examples.
-  - **Priority rationale:** Changing operation order can erase signal or produce artifacts.
-- **F29.** **Invalid composition.** Individually valid statements or locally optimal actions need not compose into a jointly valid or globally optimal result. Test interactions and constraints.
-  - **Priority rationale:** Ignored interactions can conceal real mechanisms or validate incorrect combinations.
 
-- **F36. Context-bound correction / failure of structural transfer.** A correct rule is accepted in one example but the original erroneous heuristic returns in another formally equivalent setting. **Check:** extract the invariant, map entities and assumptions, and test novel isomorphic and non-isomorphic cases. See REASONING_TRANSFER.md. **Priority:** both; discovery false negatives and verification false positives. *Project observation; related to established transfer and analogy research.*
+- **F03. Conditional representation / imposed structure (Jolma et al., Cell 2013 Fig. 1B).** In a seed-matched set, counting bases fixed by the matching procedure as independent evidence for specificity is circular: the BARHL2 seed `TAATTG` alignment looks specific even in the cycle-0 input library, whereas multinomial variable-position counts remove that imposed structure. An alignment can still be appropriate if evaluated against an identically selected matched null. *Figure supplied by project author.*
+  - **Rule of thumb:** *Never count the filter you used to pick the data as evidence that the data matched your filter.*
+  - **Formal check:** Reconstruct how each observation entered the representation; use conditional variable-position counts or a matched null that repeats the exact selection and preprocessing steps.
+  - **Priority rationale:** An imposed pattern can become a false discovery or mask real conditional variation.
+
+- **F05. Type I / Type II confusion and pathway coverage.** Treating high precision or recovery of known positives as implying high recall of unknown positives, or treating recovery of known pathway components as validating every additional candidate from the same assay. *Established.*
+  - **Rule of thumb:** *Zero false alarms says nothing about what you missed, and finding every known component does not validate every new hit.*
+  - **Formal check:** Distinguish sensitivity (recall), specificity, positive predictive value, false discovery rate, and sampling bias; calibrate on independently adjudicated positive and negative sets. (Not identical to base-rate neglect F18, though base-rate neglect compounds it.)
+  - **Priority rationale:** Confusing error rates can suppress discoveries or validate false positives.
+
+- **F10. Irrelevant-context heuristic transfer.** Extending an approximation or shortcut beyond the conditions that make it valid; for instance, $8.888\dots \neq 9$, despite superficial similarity to the mathematically exact identity $8.999\dots = 9$. *Project illustration.*
+  - **Rule of thumb:** *Never carry a shortcut into a new problem just because it looks familiar — check that the exact condition making it work still holds.*
+  - **Formal check:** State the exact transformation, boundary condition, limiting argument, or invariant needed to generalise, and verify each premise in the target context.
+  - **Priority rationale:** An invalid analogy can both rule out a genuine exception and accept a wrong claim.
+
+- **F19. Simpson's paradox.** Aggregate trends reverse or change after stratifying by relevant groups.
+  - **Rule of thumb:** *Always check the subgroups — pooling can flip the sign of a real trend.*
+  - **Formal check:** Compare stratified and pooled estimates explicitly, and use a causal account of confounding vs. mediation to determine which level answers the target estimand.
+  - **Priority rationale:** Aggregation can hide an effect or manufacture a marginal trend.
+
+- **F26. Quantifier reversal.** Treating $\forall x\,\exists y\,P(x,y)$ as entailing $\exists y\,\forall x\,P(x,y)$.
+  - **Rule of thumb:** *"Everyone has someone" does not mean "one person fits everyone" — check the order of "for all" and "there exists."*
+  - **Formal check:** Write quantifier scope explicitly and test the swapped statement on a minimal countermodel (e.g. a two-element universe with $P(x,y) \equiv (x = y)$).
+  - **Priority rationale:** Reversed quantifiers omit possible solutions or assert nonexistent ones.
+
+- **F28. Noncommutativity.** Assuming operations such as selection and aggregation, averaging and nonlinear transformations, or matrix multiplication can be reordered without changing the result.
+  - **Rule of thumb:** *Changing the order of two operations can change the answer — never swap filtering, averaging, or nonlinear transforms without checking.*
+  - **Formal check:** Verify whether $f(\mathbb{E}[X]) = \mathbb{E}[f(X)]$ or $A(B(x)) = B(A(x))$ holds (e.g. Jensen's inequality, pre- vs. post-selection aggregation) on a small exact example.
+  - **Priority rationale:** Changing operation order can erase signal or manufacture artifacts.
+
+- **F29. Invalid composition.** Assuming individually valid statements or locally optimal actions compose into a jointly valid or globally optimal system.
+  - **Rule of thumb:** *Parts that each work on their own can still break when you wire them together.*
+  - **Formal check:** Test joint constraints, interface assumptions, and interaction terms explicitly rather than inferring global validity from component-wise checks.
+  - **Priority rationale:** Ignored interactions can conceal real mechanisms or validate broken combinations.
+
+- **F36. Context-bound correction / failure of structural transfer.** Accepting a corrected rule in one example while reverting to the original erroneous heuristic in another formally equivalent setting. *Project observation; related to established transfer and analogy research.*
+  - **Rule of thumb:** *You haven't really learned a fix until you spot the same bug wearing different clothes.*
+  - **Formal check:** Extract the abstract invariant, map entities and assumptions explicitly, and test both a novel isomorphic case (same structure, new vocabulary) and a misleading near-match (similar surface, broken assumption).
+  - **Priority rationale:** Both discovery false negatives and verification false positives recur whenever corrections stay tied to surface topics.
+
+---
 
 ## D. Statistical aggregation and informative partitions
 
-- **F37. Individual reliability fallacy (lower).** Rejecting a population estimator because individual observations are noisy. **Check:** derive estimator uncertainty separately from observation uncertainty; assess bias and covariance.
-- **F38. Assumed completeness requirement (lower).** Assuming each group or molecule must be exhaustively observed before aggregate inference is useful. **Check:** derive sampling probabilities and uncertainty for the target estimand; compare incomplete random sampling with exhaustive coverage.
-- **F39. Failure to recognise informational partitions (both).** Treating labels identifying shared latent objects as useless overhead, without considering the partition they reveal. **Check:** compare labelled and unlabelled observation models at fixed cost and at reduced depth; account for collisions and label errors.
-- **F40. Confusing random and systematic error (higher).** Assuming errors necessarily compound, or conversely that all errors average away. **Check:** calculate bias and covariance of the actual estimator; test shared errors and systematic bias.
+- **F37. Individual reliability fallacy (lower).** Rejecting a population estimator merely because individual observations are noisy.
+  - **Rule of thumb:** *Noisy single measurements can still make a razor-sharp average — judge the estimator, not one raw point.*
+  - **Formal check:** Derive estimator uncertainty separately from single-observation variance ($\operatorname{Var}(\bar X) = \frac{\sigma^2}{n} + \frac{n-1}{n}\overline{\operatorname{Cov}}$); assess bias and covariance explicitly before discarding an aggregate estimator.
+  - **Priority rationale:** Demanding low per-observation noise discards informative aggregate signals.
 
-- **F41. Confusing observed dimensionality with generative complexity (both).** Many measured dimensions or possible interactions do not imply many independently encoded mechanisms. **Check:** distinguish ambient and intrinsic dimension, identify information sources, and test simpler generative explanations. Kolmogorov complexity and minimum description length motivate this check; exact Kolmogorov complexity is uncomputable. Whether AI is less susceptible than humans is untested.
+- **F38. Assumed completeness requirement (lower).** Assuming each group or molecule must be exhaustively observed before aggregate inference is useful.
+  - **Rule of thumb:** *You don't need to count every member of every group to estimate the population accurately.*
+  - **Formal check:** Derive sampling probabilities, inclusion weights, and uncertainty for the target estimand; compare incomplete random sampling against exhaustive coverage at matched cost.
+  - **Priority rationale:** Unnecessary completeness requirements block tractable discovery designs.
+
+- **F39. Failure to recognise informational partitions (both).** Treating labels identifying shared latent objects as useless overhead, without evaluating the partition structure they reveal.
+  - **Rule of thumb:** *Labels that tell you which measurements came from the same object are signal, not overhead.*
+  - **Formal check:** Compare labelled (partition-aware) and unlabelled observation models at fixed total cost and at reduced sampling depth; explicitly account for collisions, label errors, and read-budget costs.
+  - **Priority rationale:** Ignoring informative partitions forfeits statistical power (FN) or mis-specifies the estimator (FP).
+
+- **F40. Confusing random and systematic error (higher).** Assuming errors necessarily compound, or conversely that all errors average away with larger $n$.
+  - **Rule of thumb:** *Random noise averages down, shared bias never does — never assume errors either all cancel or all compound.*
+  - **Formal check:** Decompose estimator error into bias, shared/correlated covariance, and independent variance ($\operatorname{MSE} = \text{Bias}^2 + \operatorname{Var}_{\text{shared}} + \operatorname{Var}_{\text{indep}}/n$); test explicitly for systematic bias and cross-sample correlation.
+  - **Priority rationale:** Mistaking systematic bias for averaging noise produces high-confidence false positives, while mistaking random noise for compounding bias suppresses real aggregates.
+
+- **F41. Confusing observed dimensionality with generative complexity (both).** Equating many measured dimensions or possible interactions with many independently encoded mechanisms. *Kolmogorov complexity and minimum description length motivate this check; exact Kolmogorov complexity is uncomputable. Whether AI is less susceptible than humans is untested.*
+  - **Rule of thumb:** *Count the bits of the generator, not the size of the printout.*
+  - **Formal check:** Distinguish ambient dimension from intrinsic dimension and independent information sources (e.g. a DNA sequence of length $L$ holds at most $2L$ bits in nucleotide identity; a computable deterministic generator cannot exceed input plus program length up to a constant); test simpler generative explanations while accounting for environmental inputs, randomness, and cellular machinery.
+  - **Priority rationale:** Confusing measured dimension with encoded complexity blocks low-dimensional discovery (FN) and encourages over-parameterised stories (FP).
+
+---
 
 ## Reporting template
 
@@ -114,7 +255,4 @@ These failures can either omit a true possibility or manufacture a false one. Di
 - **Failure condition:** observations that would overturn the claim.
 - **Status:** proven mathematical fact / replicated empirical observation / provisional interpretation / conjecture.
 
-
-For human escalation, candidate lifecycle and error measurement, see REASONING_LAYERS.md. Relevant literature is in REFERENCES.md.
-
-
+For human escalation, candidate lifecycle and error measurement, see [REASONING_LAYERS.md](REASONING_LAYERS.md). Relevant literature is in [REFERENCES.md](REFERENCES.md).
