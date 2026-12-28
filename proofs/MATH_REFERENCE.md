@@ -1,6 +1,6 @@
-# Mathematical Specifications and Compiler-Verified Lean 4 Proofs (F01–F42)
+# Mathematical Specifications and Compiler-Verified Lean 4 Proofs (F01–F44)
 
-This document links every failure mode in [FAILURE_MODES.md](../FAILURE_MODES.md) (**F01–F42**) to its exact mathematical formulation and **compiler-verified Lean 4.37.1 proof** (pure Lean 4, zero external dependencies, zero `sorry`, standard axioms only).
+This document links every failure mode in [FAILURE_MODES.md](../FAILURE_MODES.md) (**F01–F44**) to its exact mathematical formulation and **compiler-verified Lean 4.37.1 proof** (pure Lean 4, zero external dependencies, zero `sorry`, standard axioms only).
 
 ## Re-verifying locally
 
@@ -9,6 +9,8 @@ lean proofs/FailureModesA_Discovery.lean
 lean proofs/FailureModesB_Verification.lean
 lean proofs/FailureModesC_Structure.lean
 lean proofs/FailureModesD_Aggregation.lean
+lean proofs/FailureModes_F43_CapabilityHorizon.lean
+lean proofs/FailureModes_F44_Overabstraction.lean
 lean optimal_active_learning/OptimalActiveLearning.lean
 ```
 
@@ -283,4 +285,16 @@ lean optimal_active_learning/OptimalActiveLearning.lean
 **Confusing observed dimensionality with generative complexity**
 - **Mathematics:** Any deterministic generator $G : \operatorname{Fin}(2^B) \to \operatorname{Fin}(2^D)$ from a $B$-bit input/seed space into a $D$-bit observed space with $B < D$ leaves at least one observable state unreachable (since $2^B < 2^D$). See also `OptimalActiveLearning.concept_compression_loses_distinctions` and `OptimalActiveLearning.no_exact_predictor_from_lossy_concepts`.
 - **Lean 4 proof:** `FailureModesD.f41_generator_output_bounded_by_seed_bits` in [FailureModesD_Aggregation.lean](FailureModesD_Aggregation.lean).
-- **Scope boundary:** Deterministic finite-state bit-counting bound; real biological systems also incorporate environmental inputs and stochasticity, and exact Kolmogorov complexity is uncomputable.
+- **Scope boundary:** Deterministic finite-state bit-counting bound; real biological systems also incorporate environmental inputs and stochasticity, and inside finite physical regimes restricted finite-precision MDL replaces uncomputable Kolmogorov complexity (see **F44**).
+
+### F43
+**Capability-horizon misclassification / temporal Bitter Lesson error**
+- **Mathematics:** (a) *Information wall invariance:* if two distinct mechanisms $h_1 \neq h_2$ agree on every observational input ($\forall x,\; \operatorname{isObs}(x) \implies h_1(x) = h_2(x)$) and differ only on an interventional query $q$ ($h_1(q) \neq h_2(q)$), then every purely observational solver `futureSolver` — regardless of unbounded future compute or reasoning capability — outputs the identical verdict `futureSolver h1 = futureSolver h2` and cannot access $q$. (b) *Terrain vs. crutch dominance:* if a stronger future solver reduces solver error from `cCrutch` to `cFuture < cCrutch` while an unresolved data/evaluator gap `dataGap > 0` persists, allocating today's fixed budget to closing `dataGap` yields post-horizon error `cFuture < cFuture + dataGap` and `cFuture < cCrutch + dataGap`.
+- **Lean 4 proof:** `FailureModesF43.f43_information_wall_immune_to_infinite_capability` and `FailureModesF43.f43_terrain_investment_strictly_dominates_brittle_crutch` in [FailureModes_F43_CapabilityHorizon.lean](FailureModes_F43_CapabilityHorizon.lean).
+- **Scope boundary:** Exact identifiability and resource-allocation bounds given a true capability jump (`cFuture < cCrutch`) and persistent `dataGap > 0`; predicting *when* a specific model capability will arrive remains an empirical horizon judgement.
+
+### F44
+**Over-abstraction to unphysical idealisations (infinite / unbounded / continuum fallacy)**
+- **Mathematics:** (a) *Finite computability:* on any finite non-empty bounded hypothesis box $0,\dots,N$ (modelling bounded length, precision $\epsilon$, and runtime $t_{\max}$), a constructive finite argmin always yields an exact global minimizer $\text{cost}(\text{argmin}) \le \text{cost}(i)\;\forall i \le N$, showing infinite-tape/halting uncomputability cannot arise inside a bounded physical regime. (b) *Finite-regime reversal of asymptotics:* for `errAsymptotic(N0, n) = (N0 + 1) + n` and `errFiniteRegime(n) = 2n`, asymptotic dominance holds for all $n > N_0 + 1$ yet strictly reverses at every realistic finite sample size $n \le N_0$. (c) *Bounded approximation vs. unbounded impossibility:* unbounded impossibility ($\forall c\,\exists n,\,c \neq n$) is logically compatible with an arbitrarily accurate ($\le \epsilon$, even exact) finite approximation on every bounded domain $n \le B$.
+- **Lean 4 proof:** `FailureModesF44.f44_finite_bounded_optimum_computable`, `FailureModesF44.f44_asymptotic_dominance_reverses_at_finite_n`, and `FailureModesF44.f44_idealised_impossibility_does_not_veto_finite_approximation` in [FailureModes_F44_Overabstraction.lean](FailureModes_F44_Overabstraction.lean).
+- **Scope boundary:** Proves that idealised infinite/asymptotic premises must be audited against the actual finite regime; does not replace finite-compute search complexity or finite-sample statistical bounds (which remain genuinely hard inside finite boxes).
