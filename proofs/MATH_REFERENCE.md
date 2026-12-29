@@ -1,6 +1,6 @@
-# Mathematical Specifications and Compiler-Verified Lean 4 Proofs (F01–F44)
+# Mathematical Specifications and Compiler-Verified Lean 4 Proofs (F01–F46)
 
-This document links every failure mode in [FAILURE_MODES.md](../FAILURE_MODES.md) (**F01–F44**) to its exact mathematical formulation and **compiler-verified Lean 4.37.1 proof** (pure Lean 4, zero external dependencies, zero `sorry`, standard axioms only).
+This document links every failure mode in [FAILURE_MODES.md](../FAILURE_MODES.md) (**F01–F46**) to its exact mathematical formulation and **compiler-verified Lean 4 proof** (pure Lean 4, zero external dependencies, zero `sorry`, standard axioms only).
 
 ## Re-verifying locally
 
@@ -11,6 +11,8 @@ lean proofs/FailureModesC_Structure.lean
 lean proofs/FailureModesD_Aggregation.lean
 lean proofs/FailureModes_F43_CapabilityHorizon.lean
 lean proofs/FailureModes_F44_Overabstraction.lean
+lean proofs/FailureModes_F45_ScalarSummaryCompression.lean
+lean proofs/FailureModes_F46_UnsubtractedSmoothing.lean
 lean optimal_active_learning/OptimalActiveLearning.lean
 ```
 
@@ -305,3 +307,9 @@ lean optimal_active_learning/OptimalActiveLearning.lean
 - **Mathematics:** (a) *Identical SSE/MSE/$R^2$ with arbitrarily large catastrophic spike:* on $n = k^2$ observations ($k \ge 2$), the bounded error profile $e_{\text{safe}}(i) = 1$ and the spike profile $e_{\text{cat}}(0) = k,\; e_{\text{cat}}(i>0) = 0$ have identical total squared error $\sum_{i<k^2} e^2 = k^2$ (hence identical MSE and $R^2$), yet $e_{\text{safe}}$ has zero catastrophic errors ($< k$) while $e_{\text{cat}}$ suffers an arbitrarily large spike $k$. (b) *High overall $R^2$ masks 100% rare-stratum failure:* for any non-zero rare/epistatic error `rareSSE > 0` and any target $R^2$ threshold $1 - 1/D$, choosing $n_{\text{common}} = \text{rareSSE}\cdot D + 1$ common points with variance $v_{\text{common}} \ge 1$ yields $R^2 > 1 - 1/D$ even while 100% of rare features fail catastrophically. (c) *Dimensional collapse of any scalar projection:* no scalar map $s : \operatorname{Fin}(M+1)^2 \to \operatorname{Fin}(M+1)$ ($M \ge 1$) is injective, so every 1D summary collapses strictly distinct multi-metric profiles `(overallErr, catastrophicErr)` that a vector of orthogonal metrics distinguishes.
 - **Lean 4 proof:** `FailureModesF45.f45_identical_sse_catastrophic_tail_counterexample`, `FailureModesF45.f45_high_overall_r2_masks_total_rare_failure`, and `FailureModesF45.f45_scalar_projection_loses_multiobjective_distinction` in [FailureModes_F45_ScalarSummaryCompression.lean](FailureModes_F45_ScalarSummaryCompression.lean).
 - **Scope boundary:** Proves scalar compression necessarily loses multi-dimensional error distinctions; does not prescribe domain-specific thresholds $\tau_{\text{cat}}$, which must be pre-specified from downstream scientific or safety consequences.
+
+### F46
+**Unsubtracted smoothing / background-hypersphere contamination**
+- **Mathematics:** (a) *Ratio dilution from unsubtracted background:* adding an unsubtracted positive background count $B > 0$ to true signal counts $S_1 > S_2 > 0$ strictly compresses relative contrast: $\frac{S_1 + B}{S_2 + B} < \frac{S_1}{S_2}$ (exact cross-multiplied inequality $(S_1 + B)S_2 < S_1(S_2 + B)$), and for any $D > 0$, $B \ge D(S_1 - S_2)$ forces $\frac{S_1 + B}{S_2 + B} \le 1 + 1/D$. (b) *Mean-only subtraction leaks fluctuation noise:* on a pure-noise coordinate ($S = 0$) with upward fluctuation $\varepsilon > 0$ ($O = B + \varepsilon$), rectified mean subtraction $\max(O - B, 0) = \varepsilon > 0$ leaks phantom feature weight, whereas subtracting the background plus calibrated noise shell $B + \tau$ ($\varepsilon \le \tau$) maps noise to exact `0`. (c) *Post-transform soft-shrinkage bias vs. support-gated denoising:* on any in-shell noise $n \le \tau$, both `softThresh` and `supportGate` output `0`, but on any strong signal $s > \tau$ ($\tau > 0$), `softThresh s tau = s - tau < s` introduces systematic downward bias $\tau > 0$ whereas `supportGate s tau = s` retains the exact unbiased signal. (d) *Noncommutativity with nonlinear transforms:* subtracting additive background $B > 0$ before squaring recovers $S^2$ identically, whereas subtracting $B^2$ after squaring leaves a strictly positive systematic cross-term $(S + B)^2 - B^2 = S^2 + 2SB > S^2$.
+- **Lean 4 proof:** `FailureModesF46.f46_unsubtracted_smoothing_dilutes_signal_ratio`, `FailureModesF46.f46_mean_only_subtraction_leaks_noise_shell_eliminates_it`, `FailureModesF46.f46_post_transform_soft_shrinkage_adds_systematic_bias`, and `FailureModesF46.f46_background_subtraction_does_not_commute_with_nonlinear_transform` in [FailureModes_F46_UnsubtractedSmoothing.lean](FailureModes_F46_UnsubtractedSmoothing.lean).
+- **Scope boundary:** Establishes exact algebraic and order-of-operations invariants for additive background contamination; estimating the true background model $B$ and noise-shell radius $z$ remains a domain- and sample-calibrated statistical step.
