@@ -1,6 +1,6 @@
-# Mathematical Specifications and Compiler-Verified Lean 4 Proofs (F01–F46)
+# Mathematical Specifications and Compiler-Verified Lean 4 Proofs (F01–F47)
 
-This document links every failure mode in [FAILURE_MODES.md](../FAILURE_MODES.md) (**F01–F46**) to its exact mathematical formulation and **compiler-verified Lean 4 proof** (pure Lean 4, zero external dependencies, zero `sorry`, standard axioms only).
+This document links every failure mode in [FAILURE_MODES.md](../FAILURE_MODES.md) (**F01–F47**) to its exact mathematical formulation and **compiler-verified Lean 4 proof** (pure Lean 4, zero external dependencies, zero `sorry`, standard axioms only).
 
 ## Re-verifying locally
 
@@ -13,6 +13,7 @@ lean proofs/FailureModes_F43_CapabilityHorizon.lean
 lean proofs/FailureModes_F44_Overabstraction.lean
 lean proofs/FailureModes_F45_ScalarSummaryCompression.lean
 lean proofs/FailureModes_F46_UnsubtractedSmoothing.lean
+lean proofs/FailureModes_F47_ChannelBandwidthEntropy.lean
 lean optimal_active_learning/OptimalActiveLearning.lean
 ```
 
@@ -313,3 +314,9 @@ lean optimal_active_learning/OptimalActiveLearning.lean
 - **Mathematics:** (a) *Ratio dilution from unsubtracted background:* adding an unsubtracted positive background count $B > 0$ to true signal counts $S_1 > S_2 > 0$ strictly compresses relative contrast: $\frac{S_1 + B}{S_2 + B} < \frac{S_1}{S_2}$ (exact cross-multiplied inequality $(S_1 + B)S_2 < S_1(S_2 + B)$), and for any $D > 0$, $B \ge D(S_1 - S_2)$ forces $\frac{S_1 + B}{S_2 + B} \le 1 + 1/D$. (b) *Mean-only subtraction leaks fluctuation noise:* on a pure-noise coordinate ($S = 0$) with upward fluctuation $\varepsilon > 0$ ($O = B + \varepsilon$), rectified mean subtraction $\max(O - B, 0) = \varepsilon > 0$ leaks phantom feature weight, whereas subtracting the background plus calibrated noise shell $B + \tau$ ($\varepsilon \le \tau$) maps noise to exact `0`. (c) *Post-transform soft-shrinkage bias vs. support-gated denoising:* on any in-shell noise $n \le \tau$, both `softThresh` and `supportGate` output `0`, but on any strong signal $s > \tau$ ($\tau > 0$), `softThresh s tau = s - tau < s` introduces systematic downward bias $\tau > 0$ whereas `supportGate s tau = s` retains the exact unbiased signal. (d) *Noncommutativity with nonlinear transforms:* subtracting additive background $B > 0$ before squaring recovers $S^2$ identically, whereas subtracting $B^2$ after squaring leaves a strictly positive systematic cross-term $(S + B)^2 - B^2 = S^2 + 2SB > S^2$.
 - **Lean 4 proof:** `FailureModesF46.f46_unsubtracted_smoothing_dilutes_signal_ratio`, `FailureModesF46.f46_mean_only_subtraction_leaks_noise_shell_eliminates_it`, `FailureModesF46.f46_post_transform_soft_shrinkage_adds_systematic_bias`, and `FailureModesF46.f46_background_subtraction_does_not_commute_with_nonlinear_transform` in [FailureModes_F46_UnsubtractedSmoothing.lean](FailureModes_F46_UnsubtractedSmoothing.lean).
 - **Scope boundary:** Establishes exact algebraic and order-of-operations invariants for additive background contamination; estimating the true background model $B$ and noise-shell radius $z$ remains a domain- and sample-calibrated statistical step.
+
+### F47
+**Information-theoretic blindness / uncalibrated channel width & low-entropy test design**
+- **Mathematics:** (a) *Exact Shannon binary entropy maximum at 50/50:* for all positive $a, b \in \mathbb{N}$ ($p = a/(a+b)$), $H_2(p) \le 1 \iff (a+b)^{a+b} \le 2^{a+b} a^a b^b$, with equality iff $a = b$ ($p = 1/2$) and strict inequality $(a+b)^{a+b} < 2^{a+b} a^a b^b$ whenever $a \neq b$. (b) *Uncertainty & efficiency collapse of skewed tests:* partitioning $N = 2m$ hypotheses into $(k, N-k)$ with $k \neq m$ strictly increases both worst-case remaining count ($m < \max(k, N-k)$) and expected remaining count ($k^2 + (N-k)^2 = 2m^2 + 2(k-m)^2 > 2m^2$); concretely, at 95%/5% ($p = 1/20$), three independent tests together return strictly less than one 50/50 test ($3 H_2(1/20) < 1 \iff 20^{60} < 2^{20} \cdot 19^{57}$). (c) *Channel-width cap:* $R$ queries over a $B$-outcome channel ($\log_2 B$ bits/query) distinguish at most $B^R$ hypotheses ($B^R < N \implies \exists h_1 \neq h_2$ with identical transcript). (d) *Saturated zero-capacity tests:* any constant-outcome test ($p \in \{0, 1\}$) resolves zero distinctions across any $R$.
+- **Lean 4 proof:** `FailureModesF47.f47_shannon_binary_entropy_strictly_maximized_at_half`, `FailureModesF47.f47_skewed_test_efficiency_collapse`, `FailureModesF47.f47_channel_width_caps_distinguishable_hypotheses`, and `FailureModesF47.f47_constant_outcome_test_zero_information` in [FailureModes_F47_ChannelBandwidthEntropy.lean](FailureModes_F47_ChannelBandwidthEntropy.lean).
+- **Scope boundary:** Proves exact information-theoretic limits for symmetric uncertainty reduction; under strongly asymmetric error costs or noisy readouts, maximise expected mutual information $I(\Theta; Y)$ or value-of-information per unit cost rather than raw marginal entropy $H(Y)$ alone.
