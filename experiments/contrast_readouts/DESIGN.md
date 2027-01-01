@@ -64,3 +64,15 @@ wx, hold the gap at two (9 vs 7), put three identical letters last and
 cross their identity with majority. Compare with a four-query mean over
 order permutations without relabelling. Inspect the effect of controlling
 option bias directly. No new model fitting.
+
+## Mechanism audit after comparator reversal failed
+
+For each more/less prompt decompose the two-token margin via the final
+residual stream and LayerNorm, holding its observed scale per example.
+Separate attention, feed-forward and embedding/bias components. This
+is a direct projection, not a causal intervention on earlier layers.
+Test the eight-query projection odd under both identity and instruction
+flips as an exploratory control. Check for mixed/unknown input signs,
+for additional two-edge routes from the input triad into the nominated
+downstream fly cell, and for a strict signed balance beyond the first
+pair. Do not promote a local path to an isolated operation.

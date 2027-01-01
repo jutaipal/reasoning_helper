@@ -1,0 +1,31 @@
+{
+  "worm": {
+    "unresolved_equal": 169,
+    "hit_rows": 0,
+    "targets": 0,
+    "triplets": 0,
+    "hit_blocks": 0,
+    "any_known_equal": 36,
+    "equal_only_unassigned": 151
+  },
+  "fly": {
+    "all_inputs_known": 4,
+    "all_signed_ordered": 4,
+    "glu_-1": 50,
+    "glu_1": 76,
+    "high_confidence": 17,
+    "high_strong_no_bypass": 3,
+    "high_strong_no_bypass_input_sign": 1,
+    "opposite_only_ordered": 48,
+    "signed_and_uniform_input_sign": 4,
+    "signed_including_third": 25,
+    "signed_sum_fails": 19,
+    "unresolved_equal": 225,
+    "hit_rows": 37,
+    "targets": 15,
+    "triplets": 18,
+    "hit_blocks": 19,
+    "any_known_equal": 100,
+    "equal_only_unassigned": 224
+  }
+}
