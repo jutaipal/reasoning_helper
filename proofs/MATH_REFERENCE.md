@@ -251,6 +251,10 @@ lean optimal_active_learning/OptimalActiveLearning.lean
 - **Lean 4 proof:** `FailureModesC.f29_locally_valid_components_can_fail_jointly` in [FailureModesC_Structure.lean](FailureModesC_Structure.lean).
 - **Scope boundary:** Exact countermodel proving local validity does not imply joint feasibility.
 
+**Unobserved relationships.** The binary sequences `0010` and `0100` agree in length, endpoints, symbol counts and every adjacent pair count. Only one contains `001`. An estimator given exactly those lower-order summaries must be wrong on at least one sequence for that target. An intact observation of a discriminating triple suffices for this pair. This counterexample gives no universal sufficient order. If the first stage always meets the next stage's input contract on allowed inputs and the next stage always meets the output specification there, their composition is valid.
+
+[Executable check](check_f29.py) enumerates all sixteen length-four binary sequences. It also tests two switches whose separate uptime counts hide whether they were ever on together. The paired logs determine joint uptime. Pair with the [F45](#f45) observation and readout audit.
+
 ### F36
 **Context-bound correction / failure of structural transfer**
 - **Mathematics:** If validity is governed by an invariant `Inv`, any invariant-preserving isomorphism transports validity cleanly (`InvA a₀ → InvB (iso a₀)`), whereas a near-match violating `Inv` fails despite arbitrary surface similarity.
