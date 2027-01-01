@@ -76,3 +76,13 @@ flips as an exploratory control. Check for mixed/unknown input signs,
 for additional two-edge routes from the input triad into the nominated
 downstream fly cell, and for a strict signed balance beyond the first
 pair. Do not promote a local path to an isolated operation.
+
+## Additional conditional endpoint, chosen after inspecting the routes
+
+Re-evaluate both shuffles using only equal, signed, no-bypass hits for
+which the six edges into the two readouts have a common assigned sign.
+Require no other two-hop path in one test. In a second test retain all
+two-hop paths, require every path to have assigned signs, and require
+ordered separation to disappear upon removal of either arm alone and
+upon flipping the cancelling arm to the same sign. These are exploratory
+sensitivity analyses motivated by the observed hits.
