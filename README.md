@@ -137,6 +137,16 @@ Status: preliminary operational guide and research programme; effectiveness and 
 *Rule of thumb:* A correction is not learned until it spots the same bug in unfamiliar clothes and rejects a misleading near-match.
 *Formal specification:* After fixing a failure mode, state the abstract invariant and its validity boundaries, then test both a novel isomorphic problem (same mathematical structure, different domain vocabulary) and a near-match where one premise fails. *(Worked transfer examples, including the original Jolma et al. Figure 1B panel, are tracked on the `consolidate-prompts-and-audit-fixes` research branch.)* The project reports repeated initial errors by humans and AI (including ChatGPT and Claude); this is an anecdotal observation, not a measured universal failure rate.
 
+## Testing whether a system follows the comparison
+
+*Rule of thumb.* Reverse the requested comparison on the same evidence.
+*Formal check.* On a binary task without ties, preserve the correct answer
+under an irrelevant reorder and require the answer to reverse under the
+inverse instruction. Score both instructions jointly against truth.
+[Worked example, raw trials and proofs](experiments/contrast_readouts/README.md)
+show how a frequency preference can survive both instructions, and how to
+test whether a possible subtraction is wired downstream.
+
 ## References for scope and rationale
 
 - Johnson-Laird, P. N. (2010). [Mental models and human reasoning](https://doi.org/10.1073/pnas.1012933107). *PNAS*, 107, 18243–18250.
