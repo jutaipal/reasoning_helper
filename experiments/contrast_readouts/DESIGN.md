@@ -53,3 +53,14 @@ new lowercase pairs ab, cd, ef, gh, ij, kl and new seed 78352, with no
 calibration. Compare ordinary, position averaging, label differencing
 and both. The first two letters differ by design. Test at the level of
 letter pairs, disclose multiplicity, and retain failures.
+
+## New falsification after observing lowercase majority scores
+
+A four-query external contrast scored 252/264 on lowercase majority.
+It may reveal token-frequency sensitivity with no understanding of
+comparison direction. Replace only "more" with "less" on the same lists.
+A task-sensitive answer must reverse. On fresh pairs mn, op, qr, st, uv,
+wx, hold the gap at two (9 vs 7), put three identical letters last and
+cross their identity with majority. Compare with a four-query mean over
+order permutations without relabelling. Inspect the effect of controlling
+option bias directly. No new model fitting.
