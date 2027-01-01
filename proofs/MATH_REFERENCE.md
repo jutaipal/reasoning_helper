@@ -12,6 +12,7 @@ lean proofs/FailureModesD_Aggregation.lean
 lean proofs/FailureModes_F43_CapabilityHorizon.lean
 lean proofs/FailureModes_F44_Overabstraction.lean
 lean proofs/FailureModes_F45_ScalarSummaryCompression.lean
+lean proofs/FailureModes_F45_TaskSufficiency.lean
 lean proofs/FailureModes_F46_UnsubtractedSmoothing.lean
 lean proofs/FailureModes_F47_ChannelBandwidthEntropy.lean
 lean optimal_active_learning/OptimalActiveLearning.lean
@@ -308,6 +309,18 @@ lean optimal_active_learning/OptimalActiveLearning.lean
 - **Mathematics:** (a) *Identical SSE/MSE/$R^2$ with arbitrarily large catastrophic spike:* on $n = k^2$ observations ($k \ge 2$), the bounded error profile $e_{\text{safe}}(i) = 1$ and the spike profile $e_{\text{cat}}(0) = k,\; e_{\text{cat}}(i>0) = 0$ have identical total squared error $\sum_{i<k^2} e^2 = k^2$ (hence identical MSE and $R^2$), yet $e_{\text{safe}}$ has zero catastrophic errors ($< k$) while $e_{\text{cat}}$ suffers an arbitrarily large spike $k$. (b) *High overall $R^2$ masks 100% rare-stratum failure:* for any non-zero rare/epistatic error `rareSSE > 0` and any target $R^2$ threshold $1 - 1/D$, choosing $n_{\text{common}} = \text{rareSSE}\cdot D + 1$ common points with variance $v_{\text{common}} \ge 1$ yields $R^2 > 1 - 1/D$ even while 100% of rare features fail catastrophically. (c) *Dimensional collapse of any scalar projection:* no scalar map $s : \operatorname{Fin}(M+1)^2 \to \operatorname{Fin}(M+1)$ ($M \ge 1$) is injective, so every 1D summary collapses strictly distinct multi-metric profiles `(overallErr, catastrophicErr)` that a vector of orthogonal metrics distinguishes.
 - **Lean 4 proof:** `FailureModesF45.f45_identical_sse_catastrophic_tail_counterexample`, `FailureModesF45.f45_high_overall_r2_masks_total_rare_failure`, and `FailureModesF45.f45_scalar_projection_loses_multiobjective_distinction` in [FailureModes_F45_ScalarSummaryCompression.lean](FailureModes_F45_ScalarSummaryCompression.lean).
 - **Scope boundary:** Proves scalar compression necessarily loses multi-dimensional error distinctions; does not prescribe domain-specific thresholds $\tau_{\text{cat}}$, which must be pre-specified from downstream scientific or safety consequences.
+
+#### Task sufficiency and sensitivity at every scale
+
+Given true task $T$, input $o$, frame $r$ and decision $j$, consider each of $o$, $r ∘ o$ and $j ∘ r ∘ o$ as a map $f$. Include all side information visible to the evaluator. The exact condition for recovering the task from $f$ is
+
+$f(x)=f(y) ⇒ T(x)=T(y).$
+
+Given a default for observations outside the image, this is equivalent to $T=d ∘ f$ for some decoder $d$. Fibre equality propagates forward. If observations already agree across a required difference, ask for another observation. If only the frame agrees, retain detail or change the frame. If only the verdict agrees, change the readout or threshold. A bijective change of coordinates preserves information. Even an identity representation permits a judge that counts parts and loses order. A unit error in one of $n$ coordinates has mean square $1/n$, below or equal to tolerance $1/k$ when $1<k≤n$. This is sensitivity at a stated resolution, distinct from exact equality.
+
+Test matched whole changes, local edits and permutations preserving constituent counts. Test nuisance invariances too. A family of vetoes is sufficient on the specified critical relation if each critical pair has a witness and each witness vetoes. XOR passes both single-bit sensitivity tests while missing a double flip. No finite probe suite certifies unseen distinctions without a coverage assumption. A label-free discrepancy can prompt an audit. Semantic importance requires independent evidence.
+
+[Lean 4 source](FailureModes_F45_TaskSufficiency.lean) · `f45_factor`, `f45_no_recovery`, `f45_first_loss`, `f45_order`, `f45_dilution`, `f45_coverage`, `f45_singletons_incomplete`. Deterministic maps only. Existence of a decoder says nothing about its computational cost.
 
 ### F46
 **Unsubtracted smoothing / background-hypersphere contamination**
