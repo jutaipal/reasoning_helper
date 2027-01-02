@@ -41,4 +41,13 @@ Enumerating hard graph computations exposed four iterative/structural blind spot
 - **F52** — Structural isomorphism / **SC blindness** / functional fixedness (missing valid cross-domain Semantic Composer wormhole transfers because surface node labels differ).
 - **F53** — Recursive / adversarial depth truncation and Winner's Curse across iterative rounds.
 
-Formal machine-verified Lean 4 proofs live in [proofs/FailureModes_F50_F53_IterativeGraphErrors.lean](proofs/FailureModes_F50_F53_IterativeGraphErrors.lean) and (in `self-abstracting-networks`) `GraphComplexityToReasoningErrorsTheory.lean`.
+Formal machine-verified Lean 4 proofs live in [proofs/FailureModes_F50_F53_IterativeGraphErrors.lean](proofs/FailureModes_F50_F53_IterativeGraphErrors.lean), [proofs/FailureModes_F54_F56_HigherOrderGraphFrontier.lean](proofs/FailureModes_F54_F56_HigherOrderGraphFrontier.lean), and (in `self-abstracting-networks`) `GraphComplexityToReasoningErrorsTheory.lean`.
+
+---
+
+## Separate Tier — Section E: Beyond-2-Body & Higher-Complexity Frontier (`F54–F56`)
+
+Kept intentionally as a separate higher-complexity set beyond everyday 2-body graph errors (`F01–F53`):
+- **F54 (`#P` Degeneracy):** Single `NP` witness vs. `#P`-hard count $\Omega$ of distinct observationally equivalent explanations (Rashomon degeneracy).
+- **F55 (`Min-Cut` Boundaries):** Global NP-hard system/module partitioning — naive surface cuts sever strong internal coupling cores (`21×` leakage in the Lean 4 witness).
+- **F56 (Hypergraph / Sheaf Obstructions):** Locally consistent pairwise patches with no global solution (Condorcet majority cycles) and pure $k \ge 3$ hyperedges (3-way XOR) whose every pairwise marginal is identically `50/50` uniform.

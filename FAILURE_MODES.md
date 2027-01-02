@@ -1,6 +1,6 @@
 # Reasoning failure modes
 
-Categorised by where the principal downstream harm occurs: missed discoveries (false negatives), unsupported accepted claims (false positives), or both. Stable IDs F01–F32 retain the previous catalogue numbering; F33–F53 add dimensionality, perturbation design, oblique identifiability / direct-measurement fixation, imposed-information concerns, transfer, informative partitions, generative complexity, error overestimation / tampering, capability-horizon triage, over-abstraction to unphysical idealisations, scalar-summary compression, unsubtracted smoothing / background-hypersphere contamination, information-theoretic channel-width & maximum-entropy test design, false sphericality, and the four iterative/structural graph-complexity blind spots (**F50–F53**: feedback cycles, Braess's paradox, structural isomorphism blindness, and recursive adversarial / Winner's-Curse depth truncation; see [GRAPH_TO_ERRORS_UNIFIED_THEORY.md](GRAPH_TO_ERRORS_UNIFIED_THEORY.md)). These are operational priorities, not mutually exclusive psychological categories or measured rates. All layers should know the rules relevant to their task; do not require exhaustive expensive verification before a candidate can be proposed.
+Categorised by where the principal downstream harm occurs: missed discoveries (false negatives), unsupported accepted claims (false positives), or both. Stable IDs F01–F32 retain the previous catalogue numbering; F33–F53 add dimensionality, perturbation design, oblique identifiability / direct-measurement fixation, imposed-information concerns, transfer, informative partitions, generative complexity, error overestimation / tampering, capability-horizon triage, over-abstraction to unphysical idealisations, scalar-summary compression, unsubtracted smoothing / background-hypersphere contamination, information-theoretic channel-width & maximum-entropy test design, false sphericality, and the four iterative/structural graph-complexity blind spots (**F50–F53**); **Section E (`F54–F56`)** separates the higher-complexity **Beyond-2-Body Graph Frontier** (`#P` degeneracy counting, NP-hard `Min-Cut` system boundaries, and hypergraph/sheaf obstructions; see [GRAPH_TO_ERRORS_UNIFIED_THEORY.md](GRAPH_TO_ERRORS_UNIFIED_THEORY.md)). These are operational priorities, not mutually exclusive psychological categories or measured rates. All layers should know the rules relevant to their task; do not require exhaustive expensive verification before a candidate can be proposed.
 
 ## Paired format: Rule of thumb + Formal check + Lean 4 proof
 
@@ -351,6 +351,30 @@ These failures can either omit a true possibility or manufacture a false one. Di
   - **Formal check:** Shrink top-ranked effect estimates for selection multiplicity ($K_{\text{eff}}$) and re-estimate on untouched post-selection splits; in interactive/strategic settings, run worst-case regime-shift or counter-response stress tests before deploying a rule.
   - **Math & Lean 4 proof:** `f53_winners_curse_positive_overestimation`, `f53_adversarial_counter_response_breaks_static_rule` in [FailureModes_F50_F53_IterativeGraphErrors.lean](proofs/FailureModes_F50_F53_IterativeGraphErrors.lean).
   - **Priority rationale:** Unshrunk winners and passive-only evaluation overpromise effect sizes and collapse under deployment or strategic adaptation (FP).
+
+---
+
+## E. Beyond-2-Body & Higher-Complexity Graph Frontier (`F54–F56`)
+
+*Separated intentionally from `F01–F53`: these three failure modes sit strictly one complexity tier above everyday 2-body graph and statistical traps — `#P`-hard degeneracy counting, NP-hard global system-boundary cuts, and higher-order hypergraph/sheaf obstructions where even an exact 2-body graph solver fails.*
+
+- **F54. `#P` Witness-vs-Degeneracy / Explanation-Entropy Blindness (higher).** Confusing finding *one* plausible path or hypothesis that fits the data (`NP` witness, cheap to verify) with uniqueness — ignoring the `#P`-hard count $\Omega$ of distinct equally consistent explanations or microstates (Rashomon set / solution degeneracy).
+  - **Rule of thumb:** *Finding one explanation that fits does not mean it is the only one — ask how many distinct models fit the exact same data.*
+  - **Formal check:** Explicitly search for **distinct alternative hypotheses** (Rashomon set / adversarial second solution constrained orthogonal to the first winner) and report whether observational degeneracy $\Omega \ge 2$ remains unresolved before declaring unique mechanism identification.
+  - **Math & Lean 4 proof:** `f54_single_witness_does_not_imply_uniqueness` in [FailureModes_F54_F56_HigherOrderGraphFrontier.lean](proofs/FailureModes_F54_F56_HigherOrderGraphFrontier.lean).
+  - **Priority rationale:** Mistaking a single witness for a unique cause drives overconfident mechanistic claims (FP) and suppresses discriminating experiments (FN).
+
+- **F55. Global System-Boundary / `Min-Cut` Hidden Bridge Blindness (both).** Slicing a coupled network into "independent" modules, subsystems, or experimental splits along convenient surface boundaries while severing high-weight hidden coupling edges (`Min-Cut` failure).
+  - **Rule of thumb:** *Don't draw module boundaries by surface labels — check how much real coupling your cut just sliced through.*
+  - **Formal check:** Measure cross-boundary coupling / residual flow across proposed module or train/test boundaries; compare candidate cuts against a `Min-Cut` / spectral modularity audit so strong internal cores are kept intact rather than split across arbitrary partitions.
+  - **Math & Lean 4 proof:** `f55_naive_boundary_cut_severs_21x_more_coupling` in [FailureModes_F54_F56_HigherOrderGraphFrontier.lean](proofs/FailureModes_F54_F56_HigherOrderGraphFrontier.lean).
+  - **Priority rationale:** Bad system cuts inject cross-module leakage (FP) and destroy intact mechanisms by slicing them in half (FN).
+
+- **F56. Higher-Order Hypergraph & Sheaf Obstruction Blindness (both).** Assuming that because every local pairwise relationship is consistent, a global 2-body graph or linear ranking exists — missing **Condorcet/sheaf obstructions** (locally consistent cycles with no global winner) and **pure $k$-way hyperedges** (such as 3-way XOR where every pairwise marginal is identically 50/50 uniform with zero pairwise information).
+  - **Rule of thumb:** *Pairwise consistency does not guarantee global consistency, and zero pairwise signal does not mean zero higher-order interaction.*
+  - **Formal check:** Test explicitly for global transitivity / cycle obstructions (Condorcet / sheaf gluing checks) and probe higher-order $k \ge 3$ parity/synergy statistics whenever pairwise screens return uniform/null marginals on a residual with remaining variance.
+  - **Math & Lean 4 proof:** `f56_condorcet_sheaf_obstruction_no_global_winner`, `f56_three_way_xor_has_zero_pairwise_marginals` in [FailureModes_F54_F56_HigherOrderGraphFrontier.lean](proofs/FailureModes_F54_F56_HigherOrderGraphFrontier.lean).
+  - **Priority rationale:** 2-body graph myopia completely misses pure higher-order synergies (FN) and forces invalid global rankings onto intransitive systems (FP).
 
 ---
 
