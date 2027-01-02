@@ -54,10 +54,11 @@ Kept intentionally as a separate higher-complexity set beyond everyday 2-body gr
 
 ---
 
-## Separate Tier — Section F: Generating-System Reflections & Multi-Level Mechanistic Frontier (`F57–F58`)
+## Separate Tier — Section F: Generating-System Reflections, Multi-Level Closure & Spandrel Frontier (`F57–F59`)
 
 Extending graph-to-error theory from static single-level graphs to **nested generating systems** (physics and biology):
 - **F57 (Kaleidoscope Blindness & Mirage):** A compact generating system casts sharp *algorithmic reflections* across incompatible representations and scales (which single-view search misses, FN), yet repeating or permuting mirrored reflections of one rule or apparatus symmetry produces *order-invariant kaleidoscope mirages* (which unguarded cross-scale counting mistakes for independent causal laws, FP).
 - **F58 (Multi-Level Mechanistic Mismatch & Non-Closed Abstraction):** In multi-level systems (DNA $\to$ TF motif $\to$ 3D complex $\to$ chromatin $\to$ cell $\to$ tissue), a coarse abstraction $c(X)$ is causally autonomous **iff** it is dynamically closed (`∀ x z, c(x) = c(z) → c(u(x)) = c(u(z))`). Non-closed summaries leak boundary bits (`H(c(u(X)) | c(X)) > 0`), requiring a **minimal seam split** (zooming down one variable — e.g., 3D helical phase or folding $\Delta G_f$ — rather than dropping to raw micro-noise), while higher-level boundary contexts can flip the sign of lower-level interventions (`do(micro)`).
+- **F59 (Phenotypic Independence / Molecular Spandrel Fallacy & Finite Quasi-Cycle Error):** Treating $M \gg G$ phenotypes emitted by a finite $G$-bit generator as uncorrelated, independently tuned traits ignores that $2^G < 2^M$ forces massive co-determination (molecular spandrels) — while guarding against the inverse overcorrection (correlated oblique phenotypes still invert the generator via `F48`) and distinguishing finite-energy covering-helix quasi-cycles from exact $S^1$ circles.
 
-Machine-verified Lean 4 proofs live in [proofs/FailureModes_F57_F58_KaleidoscopeAndMultiLevelClosure.lean](proofs/FailureModes_F57_F58_KaleidoscopeAndMultiLevelClosure.lean).
+Machine-verified Lean 4 proofs live in [proofs/FailureModes_F57_F58_KaleidoscopeAndMultiLevelClosure.lean](proofs/FailureModes_F57_F58_KaleidoscopeAndMultiLevelClosure.lean) and [proofs/FailureModes_F59_SpandrelIndependenceAndQuasiCycles.lean](proofs/FailureModes_F59_SpandrelIndependenceAndQuasiCycles.lean).
